@@ -1,0 +1,375 @@
+import json
+import os
+import shutil
+import sqlite3
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse, parse_qs
+
+from logger import BASE_DIR, DB_PATH, ENV_PATH, load_env
+
+HOST = "127.0.0.1"
+PORT = 8099
+APP_DIR = os.path.join(BASE_DIR, "app")
+APP_IPA = os.path.join(APP_DIR, "EcowittWeather.ipa")
+APP_VERSION = os.path.join(APP_DIR, "version.json")
+
+RANGES = {
+    "1d": (86400, 300),
+    "7d": (7 * 86400, 1800),
+    "30d": (30 * 86400, 7200),
+    "1y": (365 * 86400, 43200),
+    "all": (None, 86400),
+}
+
+METRICS = [
+    "temp_out_f", "hum_out", "feels_f", "dew_f", "temp_in_f", "hum_in",
+    "pressure_inhg", "wind_mph", "gust_mph", "wind_dir", "solar_wm2", "uvi",
+    "rain_rate", "rain_daily", "battery_console", "battery_array",
+]
+
+
+def row_to_dict(cur, row):
+    return {d[0]: row[i] for i, d in enumerate(cur.description)}
+
+
+def station_location():
+    env = load_env(ENV_PATH)
+    try:
+        return float(env["STATION_LAT"]), float(env["STATION_LON"]), float(env["STATION_ELEV_M"])
+    except (KeyError, ValueError):
+        return None, None, 0.0
+
+
+STATION_LAT, STATION_LON, STATION_ELEV_M = station_location()
+QNH_FACTOR = (1 - 0.0065 * STATION_ELEV_M / 288.15) ** -5.257
+
+
+def history(conn, range_key):
+    span, bucket = RANGES[range_key]
+    now_ts = conn.execute("SELECT MAX(ts) FROM readings").fetchone()[0]
+    if now_ts is None:
+        return {"range": range_key, "bucket_seconds": bucket, "points": []}
+    start = now_ts - span if span else 0
+    cols = []
+    for m in METRICS:
+        cols.append(f"AVG({m}) AS {m}_avg, MIN({m}) AS {m}_min, MAX({m}) AS {m}_max")
+    sql = f"""
+        SELECT (ts / ?) * ? AS t, {', '.join(cols)}
+        FROM readings
+        WHERE ts >= ?
+        GROUP BY t
+        ORDER BY t
+    """
+    cur = conn.execute(sql, (bucket, bucket, start))
+    points = []
+    for row in cur.fetchall():
+        d = row_to_dict(cur, row)
+        p = {"t": d.pop("t")}
+        for m in METRICS:
+            scale = QNH_FACTOR if m == "pressure_inhg" else 1
+            p[m] = {
+                "avg": None if d[f"{m}_avg"] is None else d[f"{m}_avg"] * scale,
+                "min": None if d[f"{m}_min"] is None else d[f"{m}_min"] * scale,
+                "max": None if d[f"{m}_max"] is None else d[f"{m}_max"] * scale,
+            }
+        points.append(p)
+    return {"range": range_key, "bucket_seconds": bucket, "points": points}
+
+
+def forecast(conn):
+    issue = conn.execute("SELECT MAX(issue_ts) FROM forecast_hours").fetchone()[0]
+    if issue is None:
+        return {"issued": None, "hours": [], "days": []}
+    cur = conn.execute(
+        "SELECT target_ts, hours_ahead, condition, temp, humidity, pressure, precip_prob, precip_amt, wind, bearing "
+        "FROM forecast_hours WHERE issue_ts = ? ORDER BY hours_ahead",
+        (issue,),
+    )
+    hours = [row_to_dict(cur, r) for r in cur.fetchall()]
+    cur = conn.execute(
+        "SELECT date_ord, condition, tmax, tmin, precip_prob, precip_amt, wind "
+        "FROM forecast_days WHERE issue_ts = ? ORDER BY date_ord",
+        (issue,),
+    )
+    days = [row_to_dict(cur, r) for r in cur.fetchall()]
+    return {"issued": issue, "hours": hours, "days": days}
+
+
+def accuracy(conn):
+    """Scores each forecast once per target hour, against one measurement per target hour.
+
+    For each lead bucket, a target hour counts once: the earliest issue that forecast it at a
+    lead inside the bucket.  The measured value is the mean of readings within 30 minutes of
+    the target.  A persistence baseline (the reading closest to when that forecast was issued)
+    is scored on the same hours, so the model can be judged against "same as now".
+    """
+    now = int(time.time())
+    buckets = [("1-3h", 1, 3), ("4-6h", 4, 6), ("7-12h", 7, 12), ("13-24h", 13, 24)]
+
+    def measured(ts):
+        row = conn.execute(
+            "SELECT AVG(temp_out_f) FROM readings WHERE ts BETWEEN ? AND ?", (ts - 1800, ts + 1800)
+        ).fetchone()
+        return None if row[0] is None else (row[0] - 32) * 5 / 9
+
+    def nearest_temp(ts):
+        row = conn.execute(
+            "SELECT temp_out_f FROM readings WHERE ts BETWEEN ? AND ? ORDER BY ABS(ts - ?) LIMIT 1",
+            (ts - 600, ts + 600, ts),
+        ).fetchone()
+        return None if row is None or row[0] is None else (row[0] - 32) * 5 / 9
+
+    temp = {}
+    for label, lo, hi in buckets:
+        rows = conn.execute(
+            """
+            SELECT target_ts, MIN(issue_ts), temp FROM forecast_hours
+            WHERE hours_ahead BETWEEN ? AND ? AND target_ts <= ?
+            GROUP BY target_ts
+            """,
+            (lo, hi, now),
+        ).fetchall()
+        model_err, persist_err, cached = [], [], {}
+        for target, issue, forecast_t in rows:
+            obs = measured(target)
+            if obs is None or forecast_t is None:
+                continue
+            model_err.append(abs(forecast_t - obs))
+            if issue not in cached:
+                cached[issue] = nearest_temp(issue)
+            if cached[issue] is not None:
+                persist_err.append(abs(cached[issue] - obs))
+        temp[label] = {
+            "hours": len(model_err),
+            "mae_c": round(sum(model_err) / len(model_err), 2) if model_err else None,
+            "persistence_mae_c": round(sum(persist_err) / len(persist_err), 2) if persist_err else None,
+        }
+
+    rain = {}
+    for label, lo, hi in [("likely", 50, 100), ("unlikely", 0, 49)]:
+        rows = conn.execute(
+            """
+            SELECT target_ts, MIN(issue_ts), precip_prob FROM forecast_hours
+            WHERE precip_prob BETWEEN ? AND ? AND target_ts <= ?
+            GROUP BY target_ts
+            """,
+            (lo, hi, now),
+        ).fetchall()
+        n = wet = 0
+        for target, _, _ in rows:
+            n += 1
+            hit = conn.execute(
+                "SELECT 1 FROM readings WHERE ts >= ? AND ts < ? AND rain_rate > 0 LIMIT 1", (target, target + 3600)
+            ).fetchone()
+            if hit:
+                wet += 1
+        rain[label] = {"hours": n, "rain_happened_pct": round(100 * wet / n) if n else None}
+    return {"temperature": temp, "rain": rain, "scored_hours_note": "one score per forecast target hour"}
+
+
+def stats(conn):
+    now = int(time.time())
+    row = conn.execute(
+        "SELECT ts, battery_console, battery_array, solar_wm2, uvi FROM readings ORDER BY ts DESC LIMIT 1"
+    ).fetchone()
+    solar = conn.execute(
+        "SELECT MAX(solar_wm2), AVG(solar_wm2) FROM readings WHERE ts >= ? AND solar_wm2 > 0", (now - 86400,)
+    ).fetchone()
+    battery = conn.execute(
+        "SELECT MIN(battery_console), AVG(battery_console), MAX(battery_console), "
+        "SUM(CASE WHEN battery_array IS NOT NULL AND battery_array != 0 THEN 1 ELSE 0 END), "
+        "COUNT(battery_array) FROM readings WHERE ts >= ?", (now - 86400,)
+    ).fetchone()
+    meta = conn.execute("SELECT COUNT(*), MIN(ts), MAX(ts) FROM readings").fetchone()
+    out = {
+        "ts": meta[2],
+        "battery_console": row[1] if row else None,
+        "battery_array": row[2] if row else None,
+        "solar_now": row[3] if row else None,
+        "uvi_now": row[4] if row else None,
+        "solar_peak_24h": solar[0],
+        "solar_avg_24h": None if solar[1] is None else round(solar[1], 1),
+        "battery_min_24h": battery[0],
+        "battery_avg_24h": None if battery[1] is None else round(battery[1], 2),
+        "battery_max_24h": battery[2],
+        "array_low_readings_24h": battery[3] if battery[3] is not None else 0,
+        "array_samples_24h": battery[4] or 0,
+        "readings_24h": conn.execute("SELECT COUNT(*) FROM readings WHERE ts >= ?", (now - 86400,)).fetchone()[0],
+        "readings": meta[0],
+        "first_ts": meta[1],
+    }
+    return out
+
+
+def current(conn):
+    conn.row_factory = sqlite3.Row
+    row = conn.execute("SELECT * FROM readings ORDER BY ts DESC LIMIT 1").fetchone()
+    conn.row_factory = None
+    if not row:
+        return None
+    data = dict(row)
+    if data.get("pressure_inhg") is not None:
+        data["pressure_inhg"] = round(data["pressure_inhg"] * QNH_FACTOR, 2)
+    return data
+
+
+def verify(conn, hours):
+    """Forecast against measurement for each hour in the window, using the freshest forecast for each hour."""
+    now = int(time.time())
+    start = now - hours * 3600
+    rows = conn.execute(
+        """
+        SELECT target_ts, MIN(hours_ahead), temp FROM forecast_hours
+        WHERE target_ts BETWEEN ? AND ?
+        GROUP BY target_ts ORDER BY target_ts
+        """,
+        (start, now),
+    ).fetchall()
+    points = []
+    for target, lead, forecast_t in rows:
+        row = conn.execute(
+            "SELECT AVG(temp_out_f) FROM readings WHERE ts BETWEEN ? AND ?", (target - 1800, target + 1800)
+        ).fetchone()
+        measured_c = None if row[0] is None else round((row[0] - 32) * 5 / 9, 2)
+        points.append({
+            "t": target,
+            "lead_hours": lead,
+            "forecast_c": None if forecast_t is None else round(forecast_t, 2),
+            "measured_c": measured_c,
+        })
+    return {"hours": hours, "points": points}
+
+
+def daily(conn, days):
+    """One row per local calendar day, newest first."""
+    rows = conn.execute(
+        """
+        SELECT date(ts, 'unixepoch', 'localtime') AS d,
+               MAX(temp_out_f), MIN(temp_out_f), AVG(hum_out), MAX(gust_mph), MAX(wind_mph),
+               MAX(rain_daily), MAX(solar_wm2), COUNT(*)
+        FROM readings GROUP BY d ORDER BY d DESC LIMIT ?
+        """,
+        (days,),
+    ).fetchall()
+    out = []
+    for r in rows:
+        out.append({
+            "date": r[0],
+            "high_c": None if r[1] is None else round((r[1] - 32) * 5 / 9, 1),
+            "low_c": None if r[2] is None else round((r[2] - 32) * 5 / 9, 1),
+            "humidity": None if r[3] is None else round(r[3], 0),
+            "gust_mph": r[4],
+            "wind_mph": r[5],
+            "rain_in": r[6],
+            "peak_solar": r[7],
+            "readings": r[8],
+            "complete": r[8] >= 1000,
+        })
+    return {"days": out}
+
+
+def health(conn):
+    now = int(time.time())
+    last = conn.execute("SELECT MAX(ts) FROM readings").fetchone()[0]
+    issued = conn.execute("SELECT MAX(issue_ts) FROM forecast_hours").fetchone()[0]
+    disk = shutil.disk_usage("/")
+    try:
+        with open("/proc/uptime") as f:
+            uptime = float(f.read().split()[0])
+    except OSError:
+        uptime = None
+    return {
+        "ts": now,
+        "last_reading_ts": last,
+        "reading_age_s": None if last is None else now - last,
+        "forecast_issued_ts": issued,
+        "forecast_age_s": None if issued is None else now - issued,
+        "readings_total": conn.execute("SELECT COUNT(*) FROM readings").fetchone()[0],
+        "latitude": STATION_LAT,
+        "longitude": STATION_LON,
+        "database_bytes": os.path.getsize(DB_PATH),
+        "disk_free_bytes": disk.free,
+        "disk_total_bytes": disk.total,
+        "load_1m": round(os.getloadavg()[0], 2),
+        "system_uptime_s": None if uptime is None else int(uptime),
+    }
+
+
+class Handler(BaseHTTPRequestHandler):
+    token = None
+
+    def _send(self, code, body):
+        data = json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _send_file(self, path, content_type):
+        with open(path, "rb") as f:
+            data = f.read()
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Content-Disposition", 'attachment; filename="EcowittWeather.ipa"')
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        url = urlparse(self.path)
+        query = parse_qs(url.query)
+        if url.path == "/api/health":
+            return self._send(200, {"ok": True})
+        if url.path == "/api/app/ipa":
+            if query.get("t", [""])[0] != self.token:
+                return self._send(401, {"error": "unauthorized"})
+            return self._send_file(APP_IPA, "application/octet-stream")
+        if self.headers.get("X-Token") != self.token:
+            return self._send(401, {"error": "unauthorized"})
+        if url.path == "/api/app/manifest":
+            with open(APP_VERSION) as f:
+                info = json.load(f)
+            info["ipa_url"] = f"https://{self.headers.get('Host')}/api/app/ipa?t={self.token}"
+            return self._send(200, info)
+        conn = sqlite3.connect(DB_PATH)
+        try:
+            if url.path == "/api/current":
+                data = current(conn)
+                return self._send(200 if data else 404, data or {"error": "no data yet"})
+            if url.path == "/api/stats":
+                return self._send(200, stats(conn))
+            if url.path == "/api/forecast":
+                return self._send(200, forecast(conn))
+            if url.path == "/api/forecast/accuracy":
+                return self._send(200, accuracy(conn))
+            if url.path == "/api/verify":
+                hours = min(max(int(query.get("hours", ["24"])[0]), 1), 168)
+                return self._send(200, verify(conn, hours))
+            if url.path == "/api/daily":
+                days = min(max(int(query.get("days", ["30"])[0]), 1), 365)
+                return self._send(200, daily(conn, days))
+            if url.path == "/api/status":
+                return self._send(200, health(conn))
+            if url.path == "/api/history":
+                rng = parse_qs(url.query).get("range", ["1d"])[0]
+                if rng not in RANGES:
+                    return self._send(400, {"error": "range must be one of " + ", ".join(RANGES)})
+                return self._send(200, history(conn, rng))
+            return self._send(404, {"error": "not found"})
+        finally:
+            conn.close()
+
+    def log_message(self, fmt, *args):
+        pass
+
+
+def main():
+    Handler.token = load_env(ENV_PATH)["WEATHER_TOKEN"]
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
+
+
+if __name__ == "__main__":
+    main()

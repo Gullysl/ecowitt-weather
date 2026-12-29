@@ -1,0 +1,26 @@
+# Secrets and live data (never commit)
+keys.env
+*.env
+weather.db
+weather.db-*
+forecast_state.json
+upload_status.json
+*.log
+pass.txt
+
+# Build output
+app/build/
+app/Payload/
+app/EcowittWeather.ipa
+*.ipa
+DerivedData/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Xcode / macOS
+xcuserdata/
+*.xcuserstate
+.DS_Store

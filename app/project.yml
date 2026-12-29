@@ -1,0 +1,69 @@
+name: EcowittWeather
+options:
+  bundleIdPrefix: com.gullysl
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  EcowittWeather:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Shared
+      - path: Resources
+    dependencies:
+      - target: WeatherWidget
+        embed: true
+    info:
+      path: Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Weather
+        CFBundleName: Weather
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleExecutable: "$(EXECUTABLE_NAME)"
+        CFBundleIdentifier: "$(PRODUCT_BUNDLE_IDENTIFIER)"
+        CFBundlePackageType: APPL
+        CFBundleInfoDictionaryVersion: "6.0"
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - fetch
+        BGTaskSchedulerPermittedIdentifiers:
+          - com.gullysl.ecowittweather.refresh
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather
+        PRODUCT_NAME: Weather
+        MARKETING_VERSION: "1.3.9"
+        CURRENT_PROJECT_VERSION: "22"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.10"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGN_ENTITLEMENTS: Resources/Weather.entitlements
+  WeatherWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: WidgetExtension
+      - path: Shared
+    info:
+      path: WidgetExtension/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather.widget
+        PRODUCT_NAME: WeatherWidget
+        MARKETING_VERSION: "1.3.9"
+        CURRENT_PROJECT_VERSION: "22"
+        SWIFT_VERSION: "5.10"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGN_ENTITLEMENTS: WidgetExtension/Widget.entitlements
+        SKIP_INSTALL: YES

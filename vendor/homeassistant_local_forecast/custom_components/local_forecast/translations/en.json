@@ -1,0 +1,106 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Local Weather Forecast",
+        "description": "Configure the sensor sources of your weather station for the local forecaster.",
+        "data": {
+          "pressure_sensor": "Pressure sensor",
+          "temperature_sensor": "Temperature sensor",
+          "humidity_sensor": "Humidity sensor (optional)",
+          "wind_speed_sensor": "Wind speed sensor (optional)",
+          "wind_direction_sensor": "Wind direction sensor (optional)",
+          "solar_radiation_sensor": "Solar radiation sensor (optional)",
+          "rain_rate_sensor": "Rain rate sensor (optional)",
+          "elevation": "Station elevation (m)",
+          "pressure_type": "Pressure type",
+          "enable_map": "Enable satellite map (pan/zoom view)"
+        }
+      }
+    },
+    "error": {
+      "sensor_not_found": "Sensor entity not found",
+      "invalid_elevation": "Elevation must be between -500 and 9000 m",
+      "rain_not_a_rate": "Pick a rain rate sensor (mm/h), not an accumulated rain amount (mm)"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Local Weather Forecast",
+        "description": "Update the sensor sources and station settings.",
+        "data": {
+          "pressure_sensor": "Pressure sensor",
+          "temperature_sensor": "Temperature sensor",
+          "humidity_sensor": "Humidity sensor (optional)",
+          "wind_speed_sensor": "Wind speed sensor (optional)",
+          "wind_direction_sensor": "Wind direction sensor (optional)",
+          "solar_radiation_sensor": "Solar radiation sensor (optional)",
+          "rain_rate_sensor": "Rain rate sensor (optional)",
+          "elevation": "Station elevation (m)",
+          "pressure_type": "Pressure type",
+          "enable_map": "Enable satellite map (pan/zoom view)"
+        }
+      }
+    },
+    "error": {
+      "sensor_not_found": "Sensor entity not found",
+      "invalid_elevation": "Elevation must be between -500 and 9000 m",
+      "rain_not_a_rate": "Pick a rain rate sensor (mm/h), not an accumulated rain amount (mm)"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "precipitation_probability": {
+        "name": "Precipitation probability"
+      },
+      "forecast_1h": {
+        "name": "1h forecast"
+      },
+      "next_hour_precipitation_probability": {
+        "name": "Next hour precipitation probability"
+      },
+      "sea_level_pressure": {
+        "name": "Sea level pressure"
+      },
+      "pressure_tendency": {
+        "name": "Pressure tendency"
+      },
+      "pressure_synoptic": {
+        "name": "Pressure synoptic"
+      },
+      "hourly_forecast": {
+        "name": "Hourly forecast"
+      },
+      "barometer": {
+        "name": "Barometer",
+        "state": {
+          "stormy": "Stormy",
+          "rain": "Rain",
+          "change": "Change",
+          "fair": "Fair",
+          "very_dry": "Very dry"
+        }
+      },
+      "pressure_tendency_direction": {
+        "name": "Pressure tendency direction",
+        "state": {
+          "falling_fast": "Falling fast",
+          "falling": "Falling",
+          "steady": "Steady",
+          "rising": "Rising",
+          "rising_fast": "Rising fast"
+        }
+      },
+      "front": {
+        "name": "Front",
+        "state": {
+          "none": "None",
+          "warm": "Warm front",
+          "cold": "Cold front",
+          "occluded": "Occluded front"
+        }
+      }
+    }
+  }
+}

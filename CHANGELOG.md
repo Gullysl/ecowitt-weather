@@ -1,0 +1,50 @@
+# Changelog
+
+Versions are listed newest first. Only versions with a recorded build number are listed; earlier
+builds were not kept, so they cannot be rebuilt.
+
+## 1.3.9 (build 22)
+- The station's location (latitude, longitude, elevation) now lives in `keys.env` on the Pi, not in the code.
+  The app reads it from the server, so sunrise, sunset and day/night follow your station.
+- Initial public release.
+
+## 1.3.8 (build 21)
+- Removed the weather-network sharing feature (not available in our region).
+- Fixed the widget gallery entry: the app and widget are sandboxed and carry the App Group entitlement.
+- Lock Screen widgets (inline, circular, rectangular) added.
+- Daily outlook settings: rain timing and frost warning options, and a preview button.
+- Server status section in Settings (reading age, forecast age, Pi disk, load, uptime).
+- Forecast vs measured chart, rain timing card, daily summary and records on History.
+- Sunrise and sunset card on Home.
+- Battery alerts for console voltage and outdoor array.
+- Siri shortcuts: "What's the temperature in Weather" and "How's the weather in Weather".
+
+## 1.3.7 (build 20)
+- Met Office WOW removed from the sharing options (the service is closing).
+- Weather Underground rain field corrected to the hourly rate.
+
+## 1.3.6 (build 19)
+- Widget sandbox and App Group entitlements; Lock Screen widget sizes.
+- Daily outlook options and sharing status.
+
+## 1.3.5 (build 18)
+- Home screen widget, Siri shortcuts, daily outlook notification, sunrise and sunset, rain timing,
+  battery alerts, server status on the Pi.
+
+## 1.3.4 (build 17)
+- Forecast accuracy compared with a "same as now" baseline; Home pressure trend uses the 24-hour window.
+- Station data coverage uses logged readings.
+
+## 1.3.3 (build 16)
+- Station health graphs (console battery, outdoor array flag, solar, UV).
+- Alert defaults reviewed: per-alert cooldowns, rain and pressure windows use the 24-hour series.
+
+## 1.3.2 (build 15)
+- Pull-to-refresh no longer shows "Request cancelled"; cached data shown on launch.
+- Night sky stays dark regardless of the forecast.
+
+## 1.3.1 (build 14)
+- Station screen with console battery and solar panel; night-sky fix.
+
+## Earlier
+- Forecast model (local, on the Pi), alert engine and notifications, sky and wind visuals, history charts.

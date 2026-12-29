@@ -1,0 +1,13 @@
+{
+  "domain": "local_forecast",
+  "name": "Local Weather Forecast",
+  "after_dependencies": ["recorder"],
+  "codeowners": ["@leonardpitzu"],
+  "config_flow": true,
+  "dependencies": ["http"],
+  "documentation": "https://github.com/leonardpitzu/homeassistant_local_forecast",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/leonardpitzu/homeassistant_local_forecast/issues",
+  "requirements": ["defusedxml"],
+  "version": "2.3.0"
+}

@@ -1,0 +1,206 @@
+import Foundation
+
+struct Current: Codable {
+    let ts: Int
+    let temp_out_f: Double?
+    let hum_out: Double?
+    let feels_f: Double?
+    let dew_f: Double?
+    let temp_in_f: Double?
+    let hum_in: Double?
+    let pressure_inhg: Double?
+    let wind_mph: Double?
+    let gust_mph: Double?
+    let wind_dir: Double?
+    let solar_wm2: Double?
+    let uvi: Double?
+    let rain_rate: Double?
+    let rain_daily: Double?
+    let battery_console: Double?
+    let battery_array: Double?
+}
+
+struct Stat: Codable {
+    let avg: Double?
+    let min: Double?
+    let max: Double?
+}
+
+struct HistoryPoint: Decodable {
+    let t: Int
+    let metrics: [String: Stat]
+
+    private struct AnyKey: CodingKey {
+        var stringValue: String
+        var intValue: Int? { nil }
+        init?(stringValue: String) { self.stringValue = stringValue }
+        init?(intValue: Int) { nil }
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: AnyKey.self)
+        let t = try container.decode(Int.self, forKey: AnyKey(stringValue: "t")!)
+        var metrics: [String: Stat] = [:]
+        for key in container.allKeys where key.stringValue != "t" {
+            metrics[key.stringValue] = try container.decode(Stat.self, forKey: key)
+        }
+        self.t = t
+        self.metrics = metrics
+    }
+}
+
+struct History: Decodable {
+    let range: String
+    let bucket_seconds: Int
+    let points: [HistoryPoint]
+}
+
+struct ForecastHour: Codable, Identifiable {
+    let target_ts: Int
+    let hours_ahead: Int
+    let condition: String
+    let temp: Double
+    let humidity: Double?
+    let pressure: Double?
+    let precip_prob: Int
+    let precip_amt: Double?
+    let wind: Double?
+    let bearing: Double?
+
+    var id: Int { target_ts }
+}
+
+struct ForecastDay: Codable, Identifiable {
+    let date_ord: Int
+    let condition: String
+    let tmax: Double
+    let tmin: Double
+    let precip_prob: Int
+    let precip_amt: Double?
+    let wind: Double?
+
+    var id: Int { date_ord }
+
+    var date: Date {
+        let comps = DateComponents(calendar: .current, year: 1, month: 1, day: 1)
+        let base = Calendar(identifier: .gregorian).date(from: comps) ?? Date()
+        let days = date_ord - 1
+        return Calendar.current.date(byAdding: .day, value: days, to: base) ?? Date()
+    }
+}
+
+struct Forecast: Codable {
+    let issued: Int?
+    let hours: [ForecastHour]
+    let days: [ForecastDay]
+}
+
+struct AccuracyBucket: Codable {
+    let hours: Int
+    let mae_c: Double?
+    let persistence_mae_c: Double?
+}
+
+struct RainBucket: Codable {
+    let hours: Int
+    let rain_happened_pct: Int?
+}
+
+struct StationStats: Codable {
+    let ts: Int?
+    let battery_console: Double?
+    let battery_array: Double?
+    let solar_now: Double?
+    let uvi_now: Double?
+    let solar_peak_24h: Double?
+    let solar_avg_24h: Double?
+    let battery_min_24h: Double?
+    let battery_avg_24h: Double?
+    let battery_max_24h: Double?
+    let array_low_readings_24h: Int?
+    let array_samples_24h: Int?
+    let readings_24h: Int?
+    let readings: Int
+    let first_ts: Int?
+}
+
+struct Accuracy: Codable {
+    let temperature: [String: AccuracyBucket]
+    let rain: [String: RainBucket]
+}
+
+struct AppManifest: Decodable {
+    let version: String
+    let build: Int
+    let notes: String?
+    let ipa_url: String
+}
+
+enum HistoryRange: String, CaseIterable, Identifiable {
+    case day = "1d"
+    case week = "7d"
+    case month = "30d"
+    case year = "1y"
+    case all = "all"
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .day: return "1D"
+        case .week: return "1W"
+        case .month: return "1M"
+        case .year: return "1Y"
+        case .all: return "All"
+        }
+    }
+}
+
+struct VerifyPoint: Codable, Identifiable {
+    let t: Int
+    let lead_hours: Int
+    let forecast_c: Double?
+    let measured_c: Double?
+
+    var id: Int { t }
+}
+
+struct Verify: Codable {
+    let hours: Int
+    let points: [VerifyPoint]
+}
+
+struct DailyDay: Codable, Identifiable {
+    let date: String
+    let high_c: Double?
+    let low_c: Double?
+    let humidity: Double?
+    let gust_mph: Double?
+    let wind_mph: Double?
+    let rain_in: Double?
+    let peak_solar: Double?
+    let readings: Int
+    let complete: Bool
+
+    var id: String { date }
+}
+
+struct DailyList: Codable {
+    let days: [DailyDay]
+}
+
+struct ServerStatus: Codable {
+    let ts: Int
+    let last_reading_ts: Int?
+    let reading_age_s: Int?
+    let forecast_issued_ts: Int?
+    let forecast_age_s: Int?
+    let readings_total: Int
+    let database_bytes: Int
+    let disk_free_bytes: Int
+    let disk_total_bytes: Int
+    let load_1m: Double
+    let system_uptime_s: Int?
+    let latitude: Double?
+    let longitude: Double?
+}

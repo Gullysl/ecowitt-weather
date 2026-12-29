@@ -1,0 +1,14 @@
+[Unit]
+Description=Ecowitt local forecaster
+After=network-online.target ecowitt-logger.service
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/ecowitt-logger
+ExecStart=/usr/bin/python3 /home/pi/ecowitt-logger/forecaster.py
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,232 @@
+import Foundation
+import SwiftUI
+
+@MainActor
+final class WeatherStore: ObservableObject {
+    @Published var current: Current? = nil
+    @Published var history: History? = nil
+    @Published var forecast: Forecast? = nil
+    @Published var accuracy: Accuracy? = nil
+    @Published var verify: Verify? = nil
+    @Published var stats: StationStats? = nil
+    @Published var update: AppManifest? = nil
+    @Published var error: String? = nil
+    @Published var lastUpdated: Date? = nil
+    @Published var range: HistoryRange = .day
+
+    private var refreshTask: Task<Void, Never>?
+    @Published private(set) var recentHistory: History?
+    private var currentFresh = false
+
+    var skyCondition: String {
+        if let rate = current?.rain_rate, rate > 0 { return "rainy" }
+        let now = Date()
+        if let solar = current?.solar_wm2, let sky = SkyReading.condition(solarWm2: solar, at: now) {
+            return sky
+        }
+        let first = forecast?.hours.first?.condition
+        if DayPhase.at(now) == .night {
+            switch first {
+            case "cloudy", "exceptional": return "cloudy"
+            case "partlycloudy": return "partlycloudy"
+            case "rainy", "pouring", "lightning-rainy", "snowy", "snowy-rainy": return first ?? "cloudy"
+            default: return "clear-night"
+            }
+        }
+        return first ?? "cloudy"
+    }
+
+    init() {
+        current = Self.cached(Current.self, "cache.current")
+        forecast = Self.cached(Forecast.self, "cache.forecast")
+        stats = Self.cached(StationStats.self, "cache.stats")
+        accuracy = Self.cached(Accuracy.self, "cache.accuracy")
+    }
+
+    private var client: APIClient {
+        let c = ServerConfig.load()
+        return APIClient(baseURL: c.baseURL, token: c.token)
+    }
+
+    /// Runs the refresh detached from the caller's task so a cancelled pull gesture or a
+    /// disappearing view can never abort requests halfway and surface a bogus error.
+    func refresh() async {
+        if let existing = refreshTask {
+            await existing.value
+            return
+        }
+        let task = Task { await self.performRefresh() }
+        refreshTask = task
+        await task.value
+        refreshTask = nil
+    }
+
+    private func performRefresh() async {
+        currentFresh = false
+        await loadCurrent()
+        await loadHistory()
+        await loadRecentHistory()
+        await loadForecast()
+        await loadAccuracy()
+        await loadVerify()
+        await loadStats()
+        await loadLocation()
+        WidgetBridge.publish(current: current, forecast: forecast, stats: stats)
+        if currentFresh {
+            Notifier.updateMorningSummary(forecast: forecast, units: Units.saved())
+        }
+        // Only judge alerts (especially station offline) on a reading fetched just now.
+        // A cached reading plus a phone-offline error must not look like a dead station.
+        if currentFresh {
+            evaluateAlerts()
+        }
+        if error == nil {
+            lastUpdated = Date()
+        }
+    }
+
+    func loadCurrent() async {
+        do {
+            let value = try await attempt { try await self.client.current() }
+            current = value
+            currentFresh = true
+            Self.store(value, "cache.current")
+            error = nil
+        } catch APIError.cancelled {
+        } catch {
+            self.error = message(for: error, hasData: current != nil)
+        }
+    }
+
+    func loadHistory() async {
+        let requested = range
+        do {
+            let value = try await attempt { try await self.client.history(requested) }
+            if range == requested { history = value }
+        } catch APIError.cancelled {
+        } catch {
+            if history == nil && error == nil {
+                self.error = message(for: error, hasData: false)
+            }
+        }
+    }
+
+    /// Always the last 24 hours at 5-minute resolution, independent of the History tab's range,
+    /// so rain-start and pressure-drop alerts see consistent recent data.
+    private func loadRecentHistory() async {
+        do {
+            recentHistory = try await attempt { try await self.client.history(.day) }
+        } catch {
+        }
+    }
+
+    func loadForecast() async {
+        do {
+            let value = try await attempt { try await self.client.forecast() }
+            forecast = value
+            Self.store(value, "cache.forecast")
+        } catch APIError.cancelled {
+        } catch {
+            if forecast == nil && error == nil {
+                self.error = message(for: error, hasData: false)
+            }
+        }
+    }
+
+    func loadAccuracy() async {
+        do {
+            let value = try await attempt { try await self.client.accuracy() }
+            accuracy = value
+            Self.store(value, "cache.accuracy")
+        } catch {
+        }
+    }
+
+    func loadVerify() async {
+        do {
+            verify = try await attempt { try await self.client.verify(hours: 24) }
+        } catch {
+        }
+    }
+
+    /// The station's position, used for sunrise, sunset and day/night.
+    func loadLocation() async {
+        do {
+            let value = try await attempt { try await self.client.status() }
+            let defaults = UserDefaults.standard
+            if let lat = value.latitude, let lon = value.longitude {
+                defaults.set(lat, forKey: "stationLatitude")
+                defaults.set(lon, forKey: "stationLongitude")
+            }
+        } catch {
+        }
+    }
+
+    func loadStats() async {
+        do {
+            let value = try await attempt { try await self.client.stationStats() }
+            stats = value
+            Self.store(value, "cache.stats")
+        } catch APIError.cancelled {
+        } catch {
+            if stats == nil && error == nil {
+                self.error = message(for: error, hasData: false)
+            }
+        }
+    }
+
+    func checkUpdate() async {
+        guard let m = try? await client.manifest(), m.build > Updater.installedBuild else {
+            update = nil
+            return
+        }
+        update = m
+    }
+
+    func setRange(_ r: HistoryRange) async {
+        range = r
+        await loadHistory()
+    }
+
+    /// One quick retry for dropped connections. Cancellation is passed through without retrying.
+    private func attempt<T>(_ operation: () async throws -> T) async throws -> T {
+        do {
+            return try await operation()
+        } catch APIError.cancelled {
+            throw APIError.cancelled
+        } catch {
+            if Task.isCancelled { throw APIError.cancelled }
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            if Task.isCancelled { throw APIError.cancelled }
+            return try await operation()
+        }
+    }
+
+    private func message(for error: Error, hasData: Bool) -> String {
+        switch error {
+        case APIError.notConfigured:
+            return "Set your server address and token in Settings."
+        case APIError.badStatus(let code):
+            return "Server returned \(code)."
+        default:
+            return hasData ? "Can't reach the server. Showing the last update." : "Can't reach the server. Pull down to try again."
+        }
+    }
+
+    private static func store<T: Encodable>(_ value: T, _ key: String) {
+        if let data = try? JSONEncoder().encode(value) {
+            UserDefaults.standard.set(data, forKey: key)
+        }
+    }
+
+    private static func cached<T: Decodable>(_ type: T.Type, _ key: String) -> T? {
+        guard let data = UserDefaults.standard.data(forKey: key) else { return nil }
+        return try? JSONDecoder().decode(type, from: data)
+    }
+
+    private func evaluateAlerts() {
+        guard let current else { return }
+        let events = AlertEngine.evaluate(current: current, history: recentHistory ?? history, forecast: forecast, settings: AlertStore.load())
+        Notifier.send(events)
+    }
+}

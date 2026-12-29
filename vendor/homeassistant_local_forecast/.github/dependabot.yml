@@ -1,0 +1,32 @@
+# One pull request per ecosystem, so CI runs once for the lot.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
+    labels:
+      - dependencies
+      - automated
+
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      python:
+        patterns: ["*"]
+    # Both belong to the minimum Home Assistant version in hacs.json: raise them
+    # by hand together with it. Newer ones would test against a Home Assistant
+    # that is newer than the one this integration promises to run on.
+    ignore:
+      - dependency-name: pytest-homeassistant
+      - dependency-name: habluetooth
+    labels:
+      - dependencies
+      - automated
