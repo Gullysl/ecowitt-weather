@@ -3,6 +3,9 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.4.2 (build 30)
+- The day summary starts with a capital letter in both English and French.
+
 ## 1.4.1 (build 29)
 - Settings has a Language section: Phone language, English or Français. The change applies across the app straight away.
 - Home and Forecast explanations, the Insight guide and the summary line are translated to French.

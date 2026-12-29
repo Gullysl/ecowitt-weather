@@ -64,7 +64,7 @@ enum Explainer {
         if !extras.isEmpty {
             text += ", " + extras.joined(separator: L10n.tr(" and "))
         }
-        return text + "."
+        return text.capitalizedFirst + "."
     }
 
     static func patterns(_ c: Current, history: History?, forecast: Forecast?, units: Units) -> [Pattern] {
