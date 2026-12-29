@@ -3,6 +3,10 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.3.12 (build 25)
+- Widget night sky is a lighter navy, so it no longer looks black.
+- Widget shows "Updated X min ago" in grey when the data is more than 30 minutes old, instead of a status that looks live.
+
 ## 1.3.11 (build 24)
 - Widgets redesigned. The sky colour follows the sun at the station, as in the app, and updates through the day.
 - Medium widget shows the next 12 hours as a temperature trend, with rain timing and station status.

@@ -72,7 +72,7 @@ struct WeatherWidgetView: View {
         let phase = DayPhase.at(entry.date,
                                 latitude: snapshot?.latitude ?? 51.5,
                                 longitude: snapshot?.longitude ?? -0.1)
-        let colors = SkyPalette.colors(phase: phase, condition: snapshot?.conditionKey ?? "partlycloudy")
+        let colors = widgetColors(phase: phase, condition: snapshot?.conditionKey ?? "partlycloudy")
         return Group {
             if let s = snapshot {
                 if medium {
@@ -88,6 +88,27 @@ struct WeatherWidgetView: View {
         .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom))
+    }
+
+    /// The app's night sky is almost black, which reads as a broken widget, so the widget uses a lighter navy.
+    private func widgetColors(phase: DayPhase, condition: String) -> [Color] {
+        if phase == .night {
+            return [Color(red: 0.12, green: 0.19, blue: 0.38), Color(red: 0.22, green: 0.32, blue: 0.56)]
+        }
+        return SkyPalette.colors(phase: phase, condition: condition)
+    }
+
+    /// Minutes since the app last wrote the snapshot, or nil if it is fresh.
+    private func staleMinutes(_ s: WidgetSnapshot) -> Int? {
+        let age = entry.date.timeIntervalSince1970 - s.updated
+        return age > 30 * 60 ? Int(age / 60) : nil
+    }
+
+    private func stationLine(_ s: WidgetSnapshot) -> (text: String, level: String?) {
+        if let minutes = staleMinutes(s) {
+            return ("Updated \(minutes) min ago", "stale")
+        }
+        return (s.station, s.stationLevel)
     }
 
     private func smallContent(_ s: WidgetSnapshot) -> some View {
@@ -135,9 +156,10 @@ struct WeatherWidgetView: View {
                 Label(s.rain, systemImage: "drop.fill")
                     .font(.caption.weight(.semibold))
                     .lineLimit(1)
+                let line = stationLine(s)
                 HStack(spacing: 6) {
-                    StatusDot(level: s.stationLevel)
-                    Text(s.station).font(.caption2).opacity(0.85).lineLimit(1)
+                    StatusDot(level: line.level)
+                    Text(line.text).font(.caption2).opacity(0.85).lineLimit(1)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -168,6 +190,7 @@ struct StatusDot: View {
         switch level {
         case "warn": return .orange
         case "offline": return .red
+        case "stale": return .gray
         default: return .green
         }
     }
