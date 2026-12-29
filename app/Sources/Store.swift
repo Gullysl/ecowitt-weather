@@ -18,23 +18,11 @@ final class WeatherStore: ObservableObject {
     @Published private(set) var recentHistory: History?
     private var currentFresh = false
 
-    var skyCondition: String {
-        if let rate = current?.rain_rate, rate > 0 { return "rainy" }
-        let now = Date()
-        if let solar = current?.solar_wm2, let sky = SkyReading.condition(solarWm2: solar, at: now) {
-            return sky
-        }
-        let first = forecast?.hours.first?.condition
-        if DayPhase.at(now) == .night {
-            switch first {
-            case "cloudy", "exceptional": return "cloudy"
-            case "partlycloudy": return "partlycloudy"
-            case "rainy", "pouring", "lightning-rainy", "snowy", "snowy-rainy": return first ?? "cloudy"
-            default: return "clear-night"
-            }
-        }
-        return first ?? "cloudy"
+    var currentCondition: String {
+        CurrentWeather.condition(current: current, forecast: forecast)
     }
+
+    var skyCondition: String { currentCondition }
 
     init() {
         current = Self.cached(Current.self, "cache.current")
@@ -63,14 +51,16 @@ final class WeatherStore: ObservableObject {
 
     private func performRefresh() async {
         currentFresh = false
-        await loadCurrent()
-        await loadHistory()
-        await loadRecentHistory()
-        await loadForecast()
-        await loadAccuracy()
-        await loadVerify()
-        await loadStats()
-        await loadLocation()
+        // All independent: run them together so the screen updates as soon as the first reply arrives.
+        async let a: Void = loadCurrent()
+        async let b: Void = loadHistory()
+        async let c: Void = loadRecentHistory()
+        async let d: Void = loadForecast()
+        async let e: Void = loadAccuracy()
+        async let f: Void = loadVerify()
+        async let g: Void = loadStats()
+        async let h: Void = loadLocation()
+        _ = await (a, b, c, d, e, f, g, h)
         WidgetBridge.publish(current: current, forecast: forecast, stats: stats)
         if currentFresh {
             Notifier.updateMorningSummary(forecast: forecast, units: Units.saved())
@@ -90,6 +80,7 @@ final class WeatherStore: ObservableObject {
             let value = try await attempt { try await self.client.current() }
             current = value
             currentFresh = true
+            if let factor = value.qnh_factor { PressureSettings.save(qnhFactor: factor) }
             Self.store(value, "cache.current")
             error = nil
         } catch APIError.cancelled {
@@ -158,6 +149,7 @@ final class WeatherStore: ObservableObject {
                 defaults.set(lat, forKey: "stationLatitude")
                 defaults.set(lon, forKey: "stationLongitude")
             }
+            if let factor = value.qnh_factor { PressureSettings.save(qnhFactor: factor) }
         } catch {
         }
     }

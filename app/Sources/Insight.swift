@@ -47,14 +47,23 @@ enum Insights {
             )
 
         case .pressure:
+            // The usual 29.5 / 30.2 inHg thresholds are sea-level values; scale them for station pressure.
+            let f = units.pressureScaleFromSeaLevel
+            let low = 29.5 * f
+            let high = 30.2 * f
             let bands: [Band] = [
-                (29.5, L10n.tr("Low"), L10n.tr("Low pressure often brings cloud and rain."), L10n.tr("Below 29.5 inHg (1000 hPa)")),
-                (30.2, L10n.tr("Normal"), L10n.tr("Typical for this time. Weather is not changing much."), L10n.tr("29.5–30.2 inHg (1000–1023 hPa)")),
-                (.infinity, L10n.tr("High"), L10n.tr("High pressure usually means settled, drier weather."), L10n.tr("Above 30.2 inHg (1023 hPa)")),
+                (low, L10n.tr("Low"), L10n.tr("Low pressure often brings cloud and rain."),
+                 String(format: L10n.tr("Below %.1f inHg (%.0f hPa)"), low, 1000 * f)),
+                (high, L10n.tr("Normal"), L10n.tr("Typical for this time. Weather is not changing much."),
+                 String(format: L10n.tr("%.1f–%.1f inHg (%.0f–%.0f hPa)"), low, high, 1000 * f, 1023 * f)),
+                (.infinity, L10n.tr("High"), L10n.tr("High pressure usually means settled, drier weather."),
+                 String(format: L10n.tr("Above %.1f inHg (%.0f hPa)"), high, 1023 * f)),
             ]
             var insight = build(
-                what: L10n.tr("Air pressure, adjusted to sea level so it can be compared with forecasts. Falling pressure usually means the weather is changing."),
-                value: c?.pressure_inhg, bands: bands
+                what: units.pressureReference == .station
+                    ? L10n.tr("Air pressure as measured at the station, without adjusting to sea level. Falling pressure usually means the weather is changing.")
+                    : L10n.tr("Air pressure, adjusted to sea level so it can be compared with forecasts. Falling pressure usually means the weather is changing."),
+                value: c?.pressure_inhg.map { units.pressureFromSeaLevel($0) }, bands: bands
             )
             if let trend = pressureTrend(history) {
                 insight = Insight(what: insight.what, status: insight.status, detail: insight.detail + " " + trend, guide: insight.guide)

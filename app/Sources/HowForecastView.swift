@@ -6,7 +6,9 @@ struct HowForecastView: View {
     var condition: String = "partlycloudy"
     @State private var explain: Explain?
     @State private var failed = false
-    private let units = Units.saved()
+    @AppStorage(UnitKey.pressureReference) private var pressureReference = PressureReference.station.rawValue
+    @AppStorage(UnitKey.pressure) private var pressureUnit = PressureUnit.inHg.rawValue
+    private var units: Units { Units.saved() }
 
     var body: some View {
         WeatherPage(title: L10n.tr("How it was made"), condition: condition, onRefresh: { await load() }) {
@@ -214,10 +216,8 @@ struct HowForecastView: View {
 
     private func pressureChange(_ inHg: Double?) -> String {
         guard let inHg else { return "—" }
-        if units.pressure == .hPa {
-            return String(format: "%+.1f hPa", inHg * 33.8639)
-        }
-        return String(format: "%+.2f inHg", inHg)
+        let v = units.pressureValueFromSeaLevel(inHg)
+        return String(format: "%+.\(units.pressure.digits)f %@", v, units.pressure.rawValue)
     }
 
     private func clock(_ ts: Int) -> String {

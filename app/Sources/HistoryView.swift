@@ -4,6 +4,7 @@ struct HistoryView: View {
     @ObservedObject var store: WeatherStore
     @AppStorage(UnitKey.temp) private var tempUnit = TempUnit.fahrenheit.rawValue
     @AppStorage(UnitKey.pressure) private var pressureUnit = PressureUnit.inHg.rawValue
+    @AppStorage(UnitKey.pressureReference) private var pressureReference = PressureReference.station.rawValue
     @AppStorage(UnitKey.wind) private var windUnit = WindUnit.mph.rawValue
     @AppStorage(UnitKey.rain) private var rainUnit = RainUnit.inches.rawValue
 
@@ -45,8 +46,9 @@ struct HistoryView: View {
                                 }, decimals: 1)
                     MetricChart(title: "Humidity", unit: "%", color: .teal,
                                 points: points(h, "hum_out", band: true) { $0 }, decimals: 0)
-                    MetricChart(title: "Pressure", unit: pressure.rawValue, color: .purple,
-                                points: points(h, "pressure_inhg", band: false) { pressure.convert($0) },
+                    MetricChart(title: L10n.tr(units.pressureReference == .station ? "Station pressure" : "Sea-level pressure"),
+                                unit: pressure.rawValue, color: .purple,
+                                points: points(h, "pressure_inhg", band: false) { units.pressureValueFromSeaLevel($0) },
                                 decimals: pressure.digits)
                     MetricChart(title: "Wind", unit: wind.rawValue, color: .blue,
                                 points: points(h, "wind_mph", band: true) { wind.convert($0) }, decimals: 1)

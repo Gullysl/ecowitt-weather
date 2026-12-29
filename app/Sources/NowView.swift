@@ -10,7 +10,8 @@ struct NowView: View {
     private var units: Units { Units(temp: tempUnit, pressure: pressureUnit, wind: windUnit, rain: rainUnit) }
     @AppStorage(DisplayKey.windDirection) private var windDirection = "words"
 
-    private var condition: String { store.forecast?.hours.first?.condition ?? "cloudy" }
+    private var condition: String { store.currentCondition }
+    @AppStorage(UnitKey.pressureReference) private var pressureReference = PressureReference.station.rawValue
 
     var body: some View {
         NavigationStack {
@@ -204,7 +205,8 @@ struct NowView: View {
             tile(.wind, "Wind", units.windMph(c.wind_mph, digits: 1),
                  c.wind_dir.map { "From the \(Compass.label($0, words: windDirection == "words")) · Gusts \(units.windMph(c.gust_mph, digits: 0))" } ?? "Gusts \(units.windMph(c.gust_mph, digits: 0))",
                  "wind", arrow: c.wind_dir)
-            tile(.pressure, "Pressure", units.pressureInHg(c.pressure_inhg), "Sea level", "gauge.medium")
+            tile(.pressure, "Pressure", units.pressureInHg(c.pressure_inhg),
+                 L10n.tr(units.pressureReference == .station ? "At station" : "Sea level"), "gauge.medium")
             tile(.humidity, "Humidity", c.hum_out.map { String(format: "%.0f%%", $0) } ?? "—", "Dew point \(units.tempF(c.dew_f))", "humidity.fill")
             tile(.rain, "Rain today", units.rainInches(c.rain_daily), "Rate \(units.rainInches(c.rain_rate, perHour: true))", "cloud.rain.fill")
             tile(.uv, "UV index", c.uvi.map { String(format: "%.0f", $0) } ?? "—", "Solar \(c.solar_wm2.map { String(format: "%.0f W/m²", $0) } ?? "—")", "sun.max.fill")

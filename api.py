@@ -303,6 +303,7 @@ def current(conn):
     data = dict(row)
     if data.get("pressure_inhg") is not None:
         data["pressure_inhg"] = round(data["pressure_inhg"] * QNH_FACTOR, 2)
+    data["qnh_factor"] = round(QNH_FACTOR, 6)
     return data
 
 
@@ -380,6 +381,7 @@ def health(conn):
         "readings_total": conn.execute("SELECT COUNT(*) FROM readings").fetchone()[0],
         "latitude": STATION_LAT,
         "longitude": STATION_LON,
+        "qnh_factor": round(QNH_FACTOR, 6),
         "database_bytes": os.path.getsize(DB_PATH),
         "disk_free_bytes": disk.free,
         "disk_total_bytes": disk.total,

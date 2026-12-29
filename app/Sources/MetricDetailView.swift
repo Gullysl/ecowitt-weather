@@ -1,3 +1,4 @@
+import Charts
 import SwiftUI
 
 enum DetailKind: String, Identifiable {
@@ -23,6 +24,7 @@ struct MetricDetailView: View {
     @ObservedObject var store: WeatherStore
     @AppStorage(UnitKey.temp) private var tempUnit = TempUnit.fahrenheit.rawValue
     @AppStorage(UnitKey.pressure) private var pressureUnit = PressureUnit.inHg.rawValue
+    @AppStorage(UnitKey.pressureReference) private var pressureReference = PressureReference.station.rawValue
     @AppStorage(UnitKey.wind) private var windUnit = WindUnit.mph.rawValue
     @AppStorage(UnitKey.rain) private var rainUnit = RainUnit.inches.rawValue
 
@@ -44,6 +46,7 @@ struct MetricDetailView: View {
 
     var body: some View {
         WeatherPage(title: kind.title, condition: store.skyCondition, onRefresh: { await load() }) {
+            if kind == .rain { rainNowCard() }
             insightCard(insight)
 
             Picker("Range", selection: $range) {
@@ -64,6 +67,78 @@ struct MetricDetailView: View {
         .task(id: range) { await load() }
         .sheet(isPresented: $showInfo) {
             InsightSheet(title: kind.title, insight: insight)
+        }
+    }
+
+    /// At the top of the rain page: whether it is raining right now, and bars of rain rate over
+    /// the last 24 hours. Bars only exist for the periods when rain was actually falling.
+    private func rainNowCard() -> some View {
+        let rate = store.current?.rain_rate ?? 0
+        let raining = rate > 0
+        let source = store.recentHistory ?? history
+        let bars: [(date: Date, value: Double)] = (source?.points ?? []).compactMap { p in
+            guard let r = p.metrics["rain_rate"]?.avg, r > 0 else { return nil }
+            return (Date(timeIntervalSince1970: TimeInterval(p.t)), units.rain.convert(r))
+        }
+        let hoursAgo = Date().addingTimeInterval(-24 * 3600)
+        return Card {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Label(raining ? L10n.tr("Raining now") : L10n.tr("Not raining now"),
+                          systemImage: raining ? "cloud.rain.fill" : "cloud.fill")
+                        .font(.headline)
+                    Spacer()
+                    if raining {
+                        Text(units.rainInches(rate, perHour: true))
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(.cyan)
+                    }
+                }
+                .foregroundStyle(.white)
+                if bars.isEmpty {
+                    Text(L10n.tr("No rain in the last 24 hours."))
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.8))
+                } else {
+                    HStack {
+                        Text(L10n.tr("Rain in the last 24 hours"))
+                        Spacer()
+                        Text(units.rain.rawValue + "/h")
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.7))
+                    Chart {
+                        ForEach(Array(bars.enumerated()), id: \.offset) { _, bar in
+                            BarMark(
+                                x: .value("Time", bar.date),
+                                y: .value("Rate", bar.value)
+                            )
+                            .foregroundStyle(Color.cyan.gradient)
+                            .cornerRadius(2)
+                        }
+                    }
+                    .chartXScale(domain: hoursAgo...Date().addingTimeInterval(300))
+                    .chartYAxis {
+                        AxisMarks(position: .leading) { value in
+                            AxisGridLine().foregroundStyle(.white.opacity(0.2))
+                            AxisValueLabel {
+                                if let v = value.as(Double.self) {
+                                    Text(String(format: "%.\(units.rain.digits + 1)f", v))
+                                }
+                            }
+                        }
+                    }
+                    .chartXAxis {
+                        AxisMarks(values: .stride(by: .hour, count: 6)) { _ in
+                            AxisValueLabel(format: .dateTime.hour())
+                        }
+                    }
+                    .frame(height: 120)
+                    Text(L10n.tr("Bars show how hard rain was falling. No bar means it was dry."))
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
+                }
+            }
         }
     }
 
@@ -137,11 +212,12 @@ struct MetricDetailView: View {
                           points: hours.compactMap { h in h.bearing.map { (h.target_ts, $0) } })
 
         case .pressure:
-            MetricChart(title: "Sea-level pressure", unit: units.pressure.rawValue, color: .purple,
-                        points: ChartPoint.from(h, "pressure_inhg", band: false) { units.pressure.convert($0) },
+            MetricChart(title: L10n.tr(units.pressureReference == .station ? "Station pressure" : "Sea-level pressure"),
+                        unit: units.pressure.rawValue, color: .purple,
+                        points: ChartPoint.from(h, "pressure_inhg", band: false) { units.pressureValueFromSeaLevel($0) },
                         decimals: units.pressure.digits)
             forecastChart("Forecast pressure", unit: units.pressure.rawValue, color: .purple, decimals: units.pressure.digits,
-                          points: hours.compactMap { h in h.pressure.map { (h.target_ts, units.pressure.convert($0 / 33.8639)) } })
+                          points: hours.compactMap { h in h.pressure.map { (h.target_ts, units.pressureValueFromSeaLevelHPa($0)) } })
 
         case .humidity:
             MetricChart(title: "Humidity", unit: "%", color: .teal,
@@ -234,7 +310,7 @@ struct InsightSheet: View {
                 .padding()
             }
             .background(WeatherBackground(condition: "cloudy").ignoresSafeArea())
-            .navigationTitle("About \(title)")
+            .navigationTitle(L10n.tr("About %@", title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {

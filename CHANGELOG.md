@@ -6,6 +6,15 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.5 (build 33)
+- Pressure is shown at the station by default (the reading as measured, not adjusted to sea level). Settings > Units has a new "Pressure shows" choice to switch back to sea level. Pressure insights, charts and thresholds follow the choice.
+- The current condition on the Home screen, the sky background and the widget now come from the station's readings, so rain forecast for the next hour no longer says it is raining now. Rain from the next hour is only used for cloud and fog.
+- Removed the drawn sun from the animated sky background; daytime still has the sky gradient.
+- Faster updates: the app polls every 30 seconds instead of 60, refreshes all endpoints in parallel, and checks for app updates in the background so it no longer delays the first reading.
+- Rain detail page: new top card showing whether it is raining now and a 24-hour rain-rate bar chart. Bars only appear for periods when rain was actually falling.
+- French translations for condition names, the new pressure labels and the rain card.
+- Server: `/api/current` and `/api/status` include `qnh_factor` (the station's sea-level reduction factor) so the app can show station pressure.
+
 ## 1.4.4 (build 32)
 - Fixes the accuracy ranges on the "How this forecast was made" page, which came out empty in 1.4.3.
 

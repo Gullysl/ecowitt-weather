@@ -25,10 +25,13 @@ struct ContentView: View {
     }
 
     private func loop() async {
-        await store.checkUpdate()
+        // Check for an app update in the background so it never delays the first reading.
+        Task { await store.checkUpdate() }
         while !Task.isCancelled {
             await store.refresh()
-            try? await Task.sleep(nanoseconds: 60_000_000_000)
+            // The station logs a reading every minute; polling twice a minute keeps the
+            // screen within about half a minute of the latest reading.
+            try? await Task.sleep(nanoseconds: 30_000_000_000)
         }
     }
 }

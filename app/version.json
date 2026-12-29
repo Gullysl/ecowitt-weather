@@ -1,1 +1,1 @@
-{"version": "1.4.4", "build": 32, "notes": "Fix accuracy ranges on the How this forecast was made page"}
+{"version": "1.4.5", "build": 33, "notes": "Station pressure by default, current-condition fix, no sun background, faster updates, rain chart"}

@@ -33,7 +33,7 @@ struct SkyAnimation: View {
     static func draw(_ kind: SkyKind, in ctx: inout GraphicsContext, size: CGSize, t: Double) {
         switch kind {
         case .sun:
-            drawSun(&ctx, size: size)
+            break
         case .night:
             drawStars(&ctx, size: size, t: t)
         case .clouds:
@@ -45,23 +45,6 @@ struct SkyAnimation: View {
         case .fog:
             drawFog(&ctx, size: size, t: t)
         }
-    }
-
-    private static func drawSun(_ ctx: inout GraphicsContext, size: CGSize) {
-        let center = CGPoint(x: size.width * 0.85, y: size.height * 0.1)
-        let halo: CGFloat = 170
-        ctx.fill(
-            Path(ellipseIn: CGRect(x: center.x - halo, y: center.y - halo, width: halo * 2, height: halo * 2)),
-            with: .radialGradient(
-                Gradient(colors: [Color.white.opacity(0.35), Color.white.opacity(0)]),
-                center: center, startRadius: 30, endRadius: halo
-            )
-        )
-        let disc: CGFloat = 38
-        ctx.fill(
-            Path(ellipseIn: CGRect(x: center.x - disc, y: center.y - disc, width: disc * 2, height: disc * 2)),
-            with: .color(Color(red: 1, green: 0.94, blue: 0.7))
-        )
     }
 
     private static func drawRain(_ ctx: inout GraphicsContext, size: CGSize, t: Double) {

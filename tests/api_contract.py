@@ -16,7 +16,7 @@ TOKEN = os.environ.get("WEATHER_TOKEN", "")
 CONTRACTS = [
     ("/api/current", ["ts", "temp_out_f", "hum_out", "feels_f", "dew_f", "temp_in_f", "hum_in", "pressure_inhg",
                       "wind_mph", "gust_mph", "wind_dir", "solar_wm2", "uvi", "rain_rate", "rain_daily",
-                      "battery_console", "battery_array"], {}),
+                      "battery_console", "battery_array", "qnh_factor"], {}),
     ("/api/history?range=1d", ["range", "bucket_seconds", "points"], {"points": ["t"]}),
     ("/api/forecast", ["issued", "hours", "days"], {
         "hours": ["target_ts", "hours_ahead", "condition", "temp", "humidity", "pressure", "precip_prob",
@@ -32,7 +32,8 @@ CONTRACTS = [
                     "array_low_readings_24h", "array_samples_24h", "readings_24h", "readings", "first_ts"], {}),
     ("/api/verify?hours=24", ["hours", "points"], {"points": ["t", "lead_hours", "forecast_c", "measured_c"]}),
     ("/api/daily?days=30", ["days"], {"days": ["date", "readings", "complete"]}),
-    ("/api/status", ["ts", "readings_total", "database_bytes", "disk_free_bytes", "disk_total_bytes", "load_1m"], {}),
+    ("/api/status", ["ts", "readings_total", "database_bytes", "disk_free_bytes", "disk_total_bytes", "load_1m",
+                     "qnh_factor"], {}),
     ("/api/app/manifest", ["version", "build", "ipa_url"], {}),
 ]
 

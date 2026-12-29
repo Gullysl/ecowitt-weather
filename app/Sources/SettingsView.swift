@@ -7,6 +7,7 @@ struct SettingsView: View {
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system.rawValue
     @AppStorage(UnitKey.temp) private var tempUnit = TempUnit.fahrenheit.rawValue
     @AppStorage(UnitKey.pressure) private var pressureUnit = PressureUnit.inHg.rawValue
+    @AppStorage(UnitKey.pressureReference) private var pressureReference = PressureReference.station.rawValue
     @AppStorage(UnitKey.wind) private var windUnit = WindUnit.mph.rawValue
     @AppStorage(UnitKey.rain) private var rainUnit = RainUnit.inches.rawValue
     @AppStorage(DisplayKey.windDirection) private var windDirection = "words"
@@ -57,6 +58,12 @@ struct SettingsView: View {
                     Picker("Pressure", selection: $pressureUnit) {
                         ForEach(PressureUnit.allCases) { Text($0.rawValue).tag($0.rawValue) }
                     }
+                    Picker("Pressure shows", selection: $pressureReference) {
+                        ForEach(PressureReference.allCases) { Text($0.title).tag($0.rawValue) }
+                    }
+                    Text("Station pressure is the reading at your sensor. Sea level is adjusted so it can be compared with forecasts.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                     Picker("Wind", selection: $windUnit) {
                         ForEach(WindUnit.allCases) { Text($0.rawValue).tag($0.rawValue) }
                     }

@@ -5,7 +5,7 @@ enum WidgetBridge {
     static func publish(current: Current?, forecast: Forecast?, stats: StationStats?) {
         guard let current else { return }
         let units = Units.saved()
-        let conditionKey = forecast?.hours.first?.condition ?? "cloudy"
+        let conditionKey = CurrentWeather.condition(current: current, forecast: forecast)
         let temps = forecast?.hours.prefix(24).map(\.temp) ?? []
         let highLow = temps.isEmpty ? "" : "H \(units.tempC(temps.max())) · L \(units.tempC(temps.min()))"
         let rain: String

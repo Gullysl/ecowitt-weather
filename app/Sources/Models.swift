@@ -18,6 +18,7 @@ struct Current: Codable {
     let rain_daily: Double?
     let battery_console: Double?
     let battery_array: Double?
+    let qnh_factor: Double?
 }
 
 struct Stat: Codable {
@@ -205,6 +206,7 @@ struct ServerStatus: Codable {
     let system_uptime_s: Int?
     let latitude: Double?
     let longitude: Double?
+    let qnh_factor: Double?
 }
 
 struct ExplainInputs: Codable {

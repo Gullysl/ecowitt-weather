@@ -50,6 +50,36 @@ enum UnitKey {
     static let pressure = "unitPressure"
     static let wind = "unitWind"
     static let rain = "unitRain"
+    static let pressureReference = "pressureReference"
+    static let qnhFactor = "qnhFactor"
+}
+
+/// Whether pressure is shown as measured at the station (default) or adjusted to sea level.
+enum PressureReference: String, CaseIterable, Identifiable {
+    case station, seaLevel
+    var id: String { rawValue }
+
+    var title: String {
+        self == .station ? L10n.tr("At station") : L10n.tr("Sea level")
+    }
+
+    static var saved: PressureReference {
+        PressureReference(rawValue: UserDefaults.standard.string(forKey: UnitKey.pressureReference) ?? "") ?? .station
+    }
+}
+
+/// The station's sea-level reduction factor, learned from the server, kept on the phone so pressure
+/// can be shown at the station without another request.
+enum PressureSettings {
+    static var qnhFactor: Double {
+        let v = UserDefaults.standard.double(forKey: UnitKey.qnhFactor)
+        return (0.5...1.5).contains(v) ? v : 1.0
+    }
+
+    static func save(qnhFactor: Double) {
+        guard qnhFactor.isFinite, (0.5...1.5).contains(qnhFactor) else { return }
+        UserDefaults.standard.set(qnhFactor, forKey: UnitKey.qnhFactor)
+    }
 }
 
 extension Units {

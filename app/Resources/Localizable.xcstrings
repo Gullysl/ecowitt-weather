@@ -3830,6 +3830,246 @@
           }
         }
       }
+    },
+    "Sunny": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensoleillé"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dégagé"
+          }
+        }
+      }
+    },
+    "Partly cloudy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partiellement nuageux"
+          }
+        }
+      }
+    },
+    "Cloudy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuageux"
+          }
+        }
+      }
+    },
+    "Fog": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brouillard"
+          }
+        }
+      }
+    },
+    "Snow": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neige"
+          }
+        }
+      }
+    },
+    "Sleet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grésil"
+          }
+        }
+      }
+    },
+    "Thunderstorm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orage"
+          }
+        }
+      }
+    },
+    "Severe": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sévère"
+          }
+        }
+      }
+    },
+    "Sea level": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau de la mer"
+          }
+        }
+      }
+    },
+    "At station": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À la station"
+          }
+        }
+      }
+    },
+    "Pressure shows": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affichage de la pression"
+          }
+        }
+      }
+    },
+    "Station pressure": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression à la station"
+          }
+        }
+      }
+    },
+    "Sea-level pressure": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression au niveau de la mer"
+          }
+        }
+      }
+    },
+    "Station pressure is the reading at your sensor. Sea level is adjusted so it can be compared with forecasts.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pression à la station est la mesure de votre capteur. Le niveau de la mer est ajusté pour être comparé aux prévisions."
+          }
+        }
+      }
+    },
+    "Raining now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pleut en ce moment"
+          }
+        }
+      }
+    },
+    "Not raining now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il ne pleut pas en ce moment"
+          }
+        }
+      }
+    },
+    "Rain in the last 24 hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie sur les 24 dernières heures"
+          }
+        }
+      }
+    },
+    "No rain in the last 24 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune pluie au cours des 24 dernières heures."
+          }
+        }
+      }
+    },
+    "Bars show how hard rain was falling. No bar means it was dry.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les barres indiquent l'intensité de la pluie. Pas de barre = temps sec."
+          }
+        }
+      }
+    },
+    "Air pressure as measured at the station, without adjusting to sea level. Falling pressure usually means the weather is changing.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression atmosphérique mesurée à la station, sans ajustement au niveau de la mer. Une pression en baisse annonce en général un changement de temps."
+          }
+        }
+      }
+    },
+    "Below %.1f inHg (%.0f hPa)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous %.1f inHg (%.0f hPa)"
+          }
+        }
+      }
+    },
+    "%.1f–%.1f inHg (%.0f–%.0f hPa)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.1f–%.1f inHg (%.0f–%.0f hPa)"
+          }
+        }
+      }
+    },
+    "Above %.1f inHg (%.0f hPa)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus de %.1f inHg (%.0f hPa)"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
