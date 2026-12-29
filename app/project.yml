@@ -1,6 +1,7 @@
 name: EcowittWeather
 options:
   bundleIdPrefix: com.gullysl
+  developmentLanguage: en
   deploymentTarget:
     iOS: "16.0"
 targets:
@@ -39,11 +40,13 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather
         PRODUCT_NAME: Weather
-        MARKETING_VERSION: "1.3.14"
-        CURRENT_PROJECT_VERSION: "27"
+        MARKETING_VERSION: "1.4.0"
+        CURRENT_PROJECT_VERSION: "28"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "5.10"
         TARGETED_DEVICE_FAMILY: "1"
+        LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGN_IDENTITY: ""
         CODE_SIGN_ENTITLEMENTS: Resources/Weather.entitlements
@@ -72,8 +75,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather.widget
         PRODUCT_NAME: WeatherWidget
-        MARKETING_VERSION: "1.3.14"
-        CURRENT_PROJECT_VERSION: "27"
+        MARKETING_VERSION: "1.4.0"
+        CURRENT_PROJECT_VERSION: "28"
         SWIFT_VERSION: "5.10"
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGNING_ALLOWED: NO

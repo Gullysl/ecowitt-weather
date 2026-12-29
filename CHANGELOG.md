@@ -3,6 +3,12 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.4.0 (build 28)
+- French: all screen text, buttons and settings are in French when the iPhone is set to French.
+- French Siri phrases: "Demande à Weather la température à la maison" and "Demande à Weather un résumé de la météo".
+- Not yet translated: the explanations, the guide, alert messages and notifications (still English).
+- Strings are kept in `app/Resources/Localizable.xcstrings`; Siri phrases in `app/Resources/<lang>.lproj/AppShortcuts.strings`.
+
 ## 1.3.14 (build 27)
 - Siri phrases now start with "Ask Weather", so Apple's Weather app doesn't answer them. For example: "Ask Weather for the temperature at home".
 

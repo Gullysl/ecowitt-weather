@@ -1,0 +1,7 @@
+/* Siri phrases in French. Keys are the English phrases from Intents.swift. */
+"Ask ${applicationName} for the temperature at home" = "Demande à ${applicationName} la température à la maison";
+"Ask ${applicationName} what it's like at home" = "Demande à ${applicationName} comment il fait à la maison";
+"Ask ${applicationName} for a weather summary" = "Demande à ${applicationName} un résumé de la météo";
+"Ask ${applicationName} how the weather is at home" = "Demande à ${applicationName} le temps qu'il fait à la maison";
+"Temperature" = "Température";
+"Weather summary" = "Résumé météo";
