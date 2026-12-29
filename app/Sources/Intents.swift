@@ -42,13 +42,13 @@ struct WeatherShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: CurrentTemperatureIntent(),
-            phrases: ["What's the temperature in \(.applicationName)", "Temperature at home in \(.applicationName)"],
+            phrases: ["Ask \(.applicationName) for the temperature at home", "Ask \(.applicationName) what it's like at home"],
             shortTitle: "Temperature",
             systemImageName: "thermometer.medium"
         )
         AppShortcut(
             intent: WeatherSummaryIntent(),
-            phrases: ["How's the weather in \(.applicationName)", "Weather summary in \(.applicationName)"],
+            phrases: ["Ask \(.applicationName) for a weather summary", "Ask \(.applicationName) how the weather is at home"],
             shortTitle: "Weather summary",
             systemImageName: "cloud.sun.fill"
         )

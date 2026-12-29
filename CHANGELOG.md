@@ -3,6 +3,9 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.3.14 (build 27)
+- Siri phrases now start with "Ask Weather", so Apple's Weather app doesn't answer them. For example: "Ask Weather for the temperature at home".
+
 ## 1.3.13 (build 26)
 - Siri shortcuts say what went wrong in plain words: a message when the server isn't set up, and when the station can't be reached.
 - Release steps are in `app/tools/release.sh`.
