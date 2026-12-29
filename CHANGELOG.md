@@ -3,6 +3,11 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.4.1 (build 29)
+- Settings has a Language section: Phone language, English or Français. The change applies across the app straight away.
+- Home and Forecast explanations, the Insight guide and the summary line are translated to French.
+- Still English for now: alert messages, notifications, the widget and compass directions on some screens.
+
 ## 1.4.0 (build 28)
 - French: all screen text, buttons and settings are in French when the iPhone is set to French.
 - French Siri phrases: "Demande à Weather la température à la maison" and "Demande à Weather un résumé de la météo".

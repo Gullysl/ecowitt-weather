@@ -4,6 +4,7 @@ struct SettingsView: View {
     @ObservedObject var store: WeatherStore
     @AppStorage("serverURL") private var serverURL = ""
     @AppStorage("token") private var token = ""
+    @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system.rawValue
     @AppStorage(UnitKey.temp) private var tempUnit = TempUnit.fahrenheit.rawValue
     @AppStorage(UnitKey.pressure) private var pressureUnit = PressureUnit.inHg.rawValue
     @AppStorage(UnitKey.wind) private var windUnit = WindUnit.mph.rawValue
@@ -42,6 +43,13 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section("Language") {
+                    Picker("Language", selection: $language) {
+                        ForEach(AppLanguage.allCases) { option in
+                            Text(option.title).tag(option.rawValue)
+                        }
+                    }
+                }
                 Section("Units") {
                     Picker("Temperature", selection: $tempUnit) {
                         ForEach(TempUnit.allCases) { Text($0.rawValue).tag($0.rawValue) }

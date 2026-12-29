@@ -21,9 +21,13 @@ struct EcowittWeatherApp: App {
         Notifier.registerBackgroundTask()
     }
 
+    @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system.rawValue
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environment(\.locale, (AppLanguage(rawValue: language) ?? .system).locale)
+                .id(language)
         }
         .onChange(of: scenePhase) { phase in
             if phase == .background {

@@ -2,7 +2,6 @@
   "sourceLanguage": "en",
   "strings": {
     " / ": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -12,8 +11,27 @@
         }
       }
     },
+    " and ": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " et "
+          }
+        }
+      }
+    },
+    " from the %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " du %@"
+          }
+        }
+      }
+    },
     "%@": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -23,8 +41,37 @@
         }
       }
     },
+    "%@ %@ day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée %2$@, temps %1$@"
+          }
+        }
+      }
+    },
+    "%@ day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée %@"
+          }
+        }
+      }
+    },
+    "%@%@, about %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@%2$@, environ %3$@."
+          }
+        }
+      }
+    },
     "%lld%%": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -35,7 +82,6 @@
       }
     },
     "* day still in progress. Year-on-year comparisons appear after a year of readings.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -45,8 +91,47 @@
         }
       }
     },
+    ", ": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", "
+          }
+        }
+      }
+    },
+    "0.1–0.2 in/h (2.5–5 mm/h)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0,1 à 0,2 po/h (2,5 à 5 mm/h)"
+          }
+        }
+      }
+    },
+    "0–2": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 à 2"
+          }
+        }
+      }
+    },
+    "0–8°C (32–46°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 à 8 °C (32 à 46 °F)"
+          }
+        }
+      }
+    },
     "1 hour": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -56,8 +141,17 @@
         }
       }
     },
+    "11 and above": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "11 et plus"
+          }
+        }
+      }
+    },
     "12 hours": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -67,8 +161,57 @@
         }
       }
     },
+    "15–22°C (59–72°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 à 22 °C (59 à 72 °F)"
+          }
+        }
+      }
+    },
+    "18–24°C (64–75°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "18 à 24 °C (64 à 75 °F)"
+          }
+        }
+      }
+    },
+    "19–38 mph (31–61 km/h)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "19 à 38 mph (31 à 61 km/h)"
+          }
+        }
+      }
+    },
+    "1–7 mph (2–11 km/h)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 à 7 mph (2 à 11 km/h)"
+          }
+        }
+      }
+    },
+    "22–28°C (72–82°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "22 à 28 °C (72 à 82 °F)"
+          }
+        }
+      }
+    },
     "24 hours": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -78,8 +221,17 @@
         }
       }
     },
+    "29.5–30.2 inHg (1000–1023 hPa)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "29,5 à 30,2 inHg (1000 à 1023 hPa)"
+          }
+        }
+      }
+    },
     "3 hours": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -89,8 +241,37 @@
         }
       }
     },
+    "30–60%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 à 60 %"
+          }
+        }
+      }
+    },
+    "39 mph (63 km/h) and over": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "39 mph (63 km/h) et plus"
+          }
+        }
+      }
+    },
+    "3–5": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 à 5"
+          }
+        }
+      }
+    },
     "6 hours": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -100,8 +281,87 @@
         }
       }
     },
+    "60–75%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "60 à 75 %"
+          }
+        }
+      }
+    },
+    "6–7": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 à 7"
+          }
+        }
+      }
+    },
+    "8–10": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 à 10"
+          }
+        }
+      }
+    },
+    "8–15°C (46–59°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 à 15 °C (46 à 59 °F)"
+          }
+        }
+      }
+    },
+    "8–18 mph (13–29 km/h)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 à 18 mph (13 à 29 km/h)"
+          }
+        }
+      }
+    },
+    "A good indoor temperature.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une bonne température intérieure."
+          }
+        }
+      }
+    },
+    "A little damp. Ventilate when cooking or showering.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un peu humide. Aérez pendant la cuisine ou la douche."
+          }
+        }
+      }
+    },
+    "A waterproof coat is enough.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un imperméable suffit."
+          }
+        }
+      }
+    },
     "About": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -112,7 +372,6 @@
       }
     },
     "About %@": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -123,7 +382,6 @@
       }
     },
     "About this station": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -133,8 +391,47 @@
         }
       }
     },
+    "Above 24°C (75°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus de 24 °C (75 °F)"
+          }
+        }
+      }
+    },
+    "Above 28°C (82°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus de 28 °C (82 °F)"
+          }
+        }
+      }
+    },
+    "Above 30.2 inHg (1023 hPa)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus de 30,2 inHg (1023 hPa)"
+          }
+        }
+      }
+    },
+    "Above 75%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus de 75 %"
+          }
+        }
+      }
+    },
     "Access token": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -144,8 +441,27 @@
         }
       }
     },
+    "Air is nearly saturated. Mist or fog likely, especially at dawn.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'air est presque saturé. Brume ou brouillard probable, surtout à l'aube."
+          }
+        }
+      }
+    },
+    "Air pressure, adjusted to sea level so it can be compared with forecasts. Falling pressure usually means the weather is changing.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression atmosphérique, ramenée au niveau de la mer pour être comparée aux prévisions. Une pression en baisse annonce en général un changement de temps."
+          }
+        }
+      }
+    },
     "Alerts": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -156,7 +472,6 @@
       }
     },
     "Allow notifications": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -167,7 +482,6 @@
       }
     },
     "Average": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -177,8 +491,17 @@
         }
       }
     },
+    "Avoid the sun in the middle of the day.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Évitez le soleil au milieu de la journée."
+          }
+        }
+      }
+    },
     "Background checks run about every 30 minutes when iOS allows. Open the app for the latest readings.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -189,7 +512,6 @@
       }
     },
     "Battery status reported by the outdoor array (rain, wind and temperature sensors).": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -200,7 +522,6 @@
       }
     },
     "Battery: good is above 4.3 V. Below 4.0 V, change or charge the console's backup battery. The outdoor array reports a simple OK or low flag. Rain, wind and temperature sensors share its batteries, and its small solar panel keeps it topped up.\n\nSolar: a clear summer noon can reach about 1000 W/m². A grey winter day is often under 50 W/m². The solar panel also charges the outdoor array's batteries, so higher readings mean better charging.\n\nGraphs: stored on the Pi at one reading a minute and grouped for longer ranges (5 minutes for 1D, 30 minutes for 1W, 2 hours for 1M, 12 hours for 1Y, daily for All). The shaded band shows the lowest to highest reading in each group. Data coverage compares the groups logged with the groups expected since the first one in this range.\n\nOnly the console voltage and array flag are available through Ecowitt's cloud API. Individual sensor battery levels are not reported.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -210,8 +531,47 @@
         }
       }
     },
+    "Below 0°C (32°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous 0 °C (32 °F)"
+          }
+        }
+      }
+    },
+    "Below 18°C (64°F)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous 18 °C (64 °F)"
+          }
+        }
+      }
+    },
+    "Below 29.5 inHg (1000 hPa)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous 29,5 inHg (1000 hPa)"
+          }
+        }
+      }
+    },
+    "Below 30%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sous 30 %"
+          }
+        }
+      }
+    },
     "Blowing towards the %@": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -221,8 +581,47 @@
         }
       }
     },
+    "Branches and loose items at risk. Avoid exposed places.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Branches et objets mal fixés en danger. Évitez les endroits exposés."
+          }
+        }
+      }
+    },
+    "Calm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calme"
+          }
+        }
+      }
+    },
+    "Calm and cold. Frost likely on grass and cars.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calme et froid. Gel probable sur l'herbe et les voitures."
+          }
+        }
+      }
+    },
+    "Can burn in under half an hour. Use sunscreen.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peut brûler en moins d'une demi-heure. Utilisez une crème solaire."
+          }
+        }
+      }
+    },
     "Cancel": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -233,7 +632,6 @@
       }
     },
     "Chance": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -244,7 +642,6 @@
       }
     },
     "Check for updates": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -255,7 +652,6 @@
       }
     },
     "Checked against your station. Gets more reliable as more forecasts are checked.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -266,7 +662,6 @@
       }
     },
     "Checking forecasts against your station…": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -276,8 +671,67 @@
         }
       }
     },
+    "Cold": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Froid"
+          }
+        }
+      }
+    },
+    "Comfortable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agréable"
+          }
+        }
+      }
+    },
+    "Comfortable for most people and homes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agréable pour la plupart des gens et des logements."
+          }
+        }
+      }
+    },
+    "Comfortable for most people.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agréable pour la plupart des gens."
+          }
+        }
+      }
+    },
+    "Comfortable humidity.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité agréable."
+          }
+        }
+      }
+    },
+    "Comfortable in light clothes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agréable en vêtements légers."
+          }
+        }
+      }
+    },
     "Console battery": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -287,8 +741,17 @@
         }
       }
     },
+    "Cool": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frais"
+          }
+        }
+      }
+    },
     "Cooldown": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -298,8 +761,27 @@
         }
       }
     },
+    "Cooler than most people like indoors.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus frais que ce qu'aiment la plupart des gens à l'intérieur."
+          }
+        }
+      }
+    },
+    "Cooling down": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refroidissement"
+          }
+        }
+      }
+    },
     "Daily outlook": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -310,7 +792,6 @@
       }
     },
     "Daily summary": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -321,7 +802,6 @@
       }
     },
     "Daily totals appear as the station logs each day.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -331,8 +811,47 @@
         }
       }
     },
+    "Damp air": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air humide"
+          }
+        }
+      }
+    },
+    "Damp. Mould can grow on walls and windows. Ventilate and dry clothes outside if you can.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humide. Les moisissures peuvent apparaître sur les murs et les fenêtres. Aérez et faites sécher le linge dehors si possible."
+          }
+        }
+      }
+    },
+    "Damp. Ventilate to stop mould.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humide. Aérez pour éviter les moisissures."
+          }
+        }
+      }
+    },
+    "Dangerous outdoors. Secure loose items.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dangereux en extérieur. Fixez les objets mobiles."
+          }
+        }
+      }
+    },
     "Database": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -343,7 +862,6 @@
       }
     },
     "Done": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -353,8 +871,97 @@
         }
       }
     },
+    "Down to about %@ around %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu'à environ %@ vers %@."
+          }
+        }
+      }
+    },
+    "Down to about %@ in the next 12 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu'à environ %@ dans les 12 prochaines heures."
+          }
+        }
+      }
+    },
+    "Drink plenty of water and take breaks in the shade.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buvez beaucoup d'eau et faites des pauses à l'ombre."
+          }
+        }
+      }
+    },
+    "Drink water and stay in the shade.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buvez de l'eau et restez à l'ombre."
+          }
+        }
+      }
+    },
+    "Drizzle possible. Washing will be slow to dry.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruine possible. Le linge séchera lentement."
+          }
+        }
+      }
+    },
+    "Dry": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sec"
+          }
+        }
+      }
+    },
+    "Dry air. A humidifier may help.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air sec. Un humidificateur peut aider."
+          }
+        }
+      }
+    },
+    "Dry air. Can irritate skin, eyes and throat. A humidifier helps.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air sec. Peut irriter la peau, les yeux et la gorge. Un humidificateur aide."
+          }
+        }
+      }
+    },
+    "Dry and windy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sec et venteux"
+          }
+        }
+      }
+    },
     "Dry for the next 24 hours.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -365,7 +972,6 @@
       }
     },
     "E": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -376,7 +982,6 @@
       }
     },
     "Each alert fires at most once per cooldown period, so you won't be flooded. Frost alerts always get through quiet hours.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -386,8 +991,57 @@
         }
       }
     },
+    "Expect puddles and slippery roads.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attendez-vous à des flaques et à des routes glissantes."
+          }
+        }
+      }
+    },
+    "Extreme": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrême"
+          }
+        }
+      }
+    },
+    "Falling from %@ to %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En baisse, de %@ à %@."
+          }
+        }
+      }
+    },
+    "Feels damp and sticky. Mould is more likely indoors.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humide et collant. Les moisissures sont plus probables à l'intérieur."
+          }
+        }
+      }
+    },
+    "Feels hotter than the thermometer says.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il fait plus chaud que ne l'indique le thermomètre."
+          }
+        }
+      }
+    },
     "Feels like %@": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -397,8 +1051,37 @@
         }
       }
     },
+    "Feels muggy, especially in warm weather.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lourd, surtout par temps chaud."
+          }
+        }
+      }
+    },
+    "Feels oppressive, even at moderate temperatures.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étouffant, même à des températures modérées."
+          }
+        }
+      }
+    },
+    "Fog or mist likely": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brouillard ou brume probable"
+          }
+        }
+      }
+    },
     "Forecast": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -408,8 +1091,17 @@
         }
       }
     },
+    "Freezing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glacial"
+          }
+        }
+      }
+    },
     "From": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -420,7 +1112,6 @@
       }
     },
     "From the %@": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -430,8 +1121,87 @@
         }
       }
     },
+    "Frost is likely on clear nights. Cover plants.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gel probable les nuits claires. Couvrez les plantes."
+          }
+        }
+      }
+    },
+    "Frost later": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gel plus tard"
+          }
+        }
+      }
+    },
+    "Frost possible": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gel possible"
+          }
+        }
+      }
+    },
+    "Frost risk": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risque de gel"
+          }
+        }
+      }
+    },
+    "Gale": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coup de vent"
+          }
+        }
+      }
+    },
+    "Good chance of rain in the next few hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonnes chances de pluie dans les prochaines heures."
+          }
+        }
+      }
+    },
+    "Gusts are much stronger than the average wind.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les rafales sont nettement plus fortes que le vent moyen."
+          }
+        }
+      }
+    },
+    "Gusty": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rafales"
+          }
+        }
+      }
+    },
     "H:%@  L:%@": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -441,8 +1211,27 @@
         }
       }
     },
+    "Heat escapes quickly. Nights may be colder than forecast.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chaleur s'échappe vite. Les nuits peuvent être plus froides que prévu."
+          }
+        }
+      }
+    },
+    "Heavy rain": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie forte"
+          }
+        }
+      }
+    },
     "High": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -453,7 +1242,6 @@
       }
     },
     "High %@, low %@ over the next 24 hours.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -463,8 +1251,27 @@
         }
       }
     },
+    "High pressure keeps skies clear and winds light.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'anticyclone garde le ciel dégagé et le vent faible."
+          }
+        }
+      }
+    },
+    "High pressure usually means settled, drier weather.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La haute pression signifie en général un temps stable et plus sec."
+          }
+        }
+      }
+    },
     "History": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -474,8 +1281,127 @@
         }
       }
     },
+    "Hot": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaud"
+          }
+        }
+      }
+    },
+    "Hot and dry": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaud et sec"
+          }
+        }
+      }
+    },
+    "How fast rain is falling right now, and how much has fallen today.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensité actuelle de la pluie, et quantité tombée aujourd'hui."
+          }
+        }
+      }
+    },
+    "How fast the wind is blowing, averaged over the last few minutes. Gusts are short bursts that are stronger.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse du vent, moyennée sur les dernières minutes. Les rafales sont des coups de vent plus brefs et plus forts."
+          }
+        }
+      }
+    },
+    "How much water is in the air, as a percentage of the most it could hold at this temperature.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantité d'eau dans l'air, en pourcentage du maximum qu'il peut contenir à cette température."
+          }
+        }
+      }
+    },
+    "How reliable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiabilité"
+          }
+        }
+      }
+    },
+    "Humid": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humide"
+          }
+        }
+      }
+    },
+    "Humidity 30–60%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité de 30 à 60 %"
+          }
+        }
+      }
+    },
+    "Humidity 60–70%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité de 60 à 70 %"
+          }
+        }
+      }
+    },
+    "Humidity above 70%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité au-dessus de 70 %"
+          }
+        }
+      }
+    },
+    "Humidity below 30%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité sous 30 %"
+          }
+        }
+      }
+    },
+    "Humidity is %lld%%.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité : %lld %%."
+          }
+        }
+      }
+    },
     "I couldn't reach your weather station just now. Try again in a minute.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -486,7 +1412,6 @@
       }
     },
     "Include frost warning": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -497,7 +1422,6 @@
       }
     },
     "Include rain timing": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -508,7 +1432,6 @@
       }
     },
     "Install": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -519,7 +1442,6 @@
       }
     },
     "Install version %@": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -530,7 +1452,6 @@
       }
     },
     "It's %@ at home, and feels like %@.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -540,8 +1461,27 @@
         }
       }
     },
+    "Language": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue"
+          }
+        }
+      }
+    },
+    "Large branches move. Hard to walk into it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les grosses branches bougent. Difficile de marcher face au vent."
+          }
+        }
+      }
+    },
     "Last reading": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -551,8 +1491,57 @@
         }
       }
     },
+    "Leaves rustle. Pleasant for most activities.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les feuilles bruissent. Agréable pour la plupart des activités."
+          }
+        }
+      }
+    },
+    "Light breeze": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Petite brise"
+          }
+        }
+      }
+    },
+    "Light jacket weather.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps de veste légère."
+          }
+        }
+      }
+    },
+    "Light rain": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie légère"
+          }
+        }
+      }
+    },
+    "Limit time in the sun between 11am and 3pm.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limitez l'exposition au soleil entre 11 h et 15 h."
+          }
+        }
+      }
+    },
     "Load": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -563,7 +1552,6 @@
       }
     },
     "Low": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -573,8 +1561,27 @@
         }
       }
     },
+    "Low pressure": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basse pression"
+          }
+        }
+      }
+    },
+    "Low pressure often brings cloud and rain.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La basse pression apporte souvent nuages et pluie."
+          }
+        }
+      }
+    },
     "Lowest to highest": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -585,7 +1592,6 @@
       }
     },
     "Measured": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -595,8 +1601,67 @@
         }
       }
     },
+    "Mild": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doux"
+          }
+        }
+      }
+    },
+    "Moderate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modéré"
+          }
+        }
+      }
+    },
+    "Moderate breeze": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jolie brise"
+          }
+        }
+      }
+    },
+    "Moderate rain": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie modérée"
+          }
+        }
+      }
+    },
+    "Most likely from %@ to %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus probable de %@ à %@."
+          }
+        }
+      }
+    },
+    "Most people feel comfortable at this level.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La plupart des gens se sentent bien à ce niveau."
+          }
+        }
+      }
+    },
     "Mostly from the %@ (%lld%% of this period)": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -606,8 +1671,17 @@
         }
       }
     },
+    "Muggy and warm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lourd et chaud"
+          }
+        }
+      }
+    },
     "N": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -618,7 +1692,6 @@
       }
     },
     "No data for this range yet.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -629,7 +1702,6 @@
       }
     },
     "No history yet for this range.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -639,8 +1711,47 @@
         }
       }
     },
+    "No hour above 25% chance of rain.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune heure avec plus de 25 % de chance de pluie."
+          }
+        }
+      }
+    },
+    "No protection needed for most people.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de protection nécessaire pour la plupart des gens."
+          }
+        }
+      }
+    },
+    "No rain is falling right now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il ne pleut pas en ce moment."
+          }
+        }
+      }
+    },
+    "No reading": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de relevé"
+          }
+        }
+      }
+    },
     "No wind direction yet": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -651,7 +1762,6 @@
       }
     },
     "Non-urgent alerts are held back during quiet hours.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -661,8 +1771,47 @@
         }
       }
     },
+    "None": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normale"
+          }
+        }
+      }
+    },
+    "Not raining": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de pluie"
+          }
+        }
+      }
+    },
+    "Not raining now, but the ground is still wet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il ne pleut plus, mais le sol reste mouillé."
+          }
+        }
+      }
+    },
     "Notifications are allowed.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -673,7 +1822,6 @@
       }
     },
     "Notifications are blocked. Turn them on in Settings › Notifications.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -684,7 +1832,6 @@
       }
     },
     "Now": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -694,8 +1841,17 @@
         }
       }
     },
+    "Often means cloud and rain within a day.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annonce souvent nuages et pluie dans la journée."
+          }
+        }
+      }
+    },
     "One notification each morning with the day's high and low, rain timing and any frost. It's worked out when the app last refreshed, so open the app now and then to keep it current.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -706,7 +1862,6 @@
       }
     },
     "Open Weather and add your station server in Settings first.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -717,7 +1872,6 @@
       }
     },
     "Outdoor sensor array": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -727,8 +1881,27 @@
         }
       }
     },
+    "Over 0.2 in/h (5 mm/h)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus de 0,2 po/h (5 mm/h)"
+          }
+        }
+      }
+    },
+    "Phone language": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Langue du téléphone"
+          }
+        }
+      }
+    },
     "Pi disk free": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -739,7 +1912,6 @@
       }
     },
     "Pi uptime": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -749,8 +1921,27 @@
         }
       }
     },
+    "Plants and grass dry out fast. Watch fire risk.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les plantes et l'herbe sèchent vite. Attention aux risques d'incendie."
+          }
+        }
+      }
+    },
+    "Plants and skin dry out quickly.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les plantes et la peau sèchent rapidement."
+          }
+        }
+      }
+    },
     "Pressure": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -760,8 +1951,67 @@
         }
       }
     },
+    "Pressure dropped over 0.1 inHg in 3 hours. Strong wind or rain may follow.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pression a baissé de plus de 0,1 inHg en 3 heures. Vent fort ou pluie possibles."
+          }
+        }
+      }
+    },
+    "Pressure falling": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression en baisse"
+          }
+        }
+      }
+    },
+    "Pressure has been falling over the last 3 hours, so the weather may be changing.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pression baisse depuis 3 heures : le temps risque de changer."
+          }
+        }
+      }
+    },
+    "Pressure has been rising over the last 3 hours, so conditions are likely to improve.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pression monte depuis 3 heures : le temps devrait s'améliorer."
+          }
+        }
+      }
+    },
+    "Pressure has been steady over the last 3 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pression est stable depuis 3 heures."
+          }
+        }
+      }
+    },
+    "Pressure rising": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression en hausse"
+          }
+        }
+      }
+    },
     "Preview sent": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -771,8 +2021,17 @@
         }
       }
     },
+    "Puddles and roads may ice over.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les flaques et les routes peuvent geler."
+          }
+        }
+      }
+    },
     "Quiet hours": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -783,7 +2042,6 @@
       }
     },
     "Rain": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -793,8 +2051,17 @@
         }
       }
     },
+    "Rain coming": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie à venir"
+          }
+        }
+      }
+    },
     "Rain forecast 50% or more": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -804,8 +2071,47 @@
         }
       }
     },
+    "Rain is blowing sideways. Covered paths stay drier.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pluie est poussée de côté. Les chemins couverts restent plus secs."
+          }
+        }
+      }
+    },
+    "Rain likely": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie probable"
+          }
+        }
+      }
+    },
+    "Rain possible": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie possible"
+          }
+        }
+      }
+    },
+    "Rain today so far: %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie aujourd'hui jusqu'ici : %@."
+          }
+        }
+      }
+    },
     "Range": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -815,8 +2121,17 @@
         }
       }
     },
+    "Rarely lasts long, but will wet you.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dure rarement longtemps, mais mouille."
+          }
+        }
+      }
+    },
     "Read from the Raspberry Pi. A reading older than a few minutes means the logger has stopped.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -827,7 +2142,6 @@
       }
     },
     "Readings logged": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -837,8 +2151,17 @@
         }
       }
     },
+    "Recent forecasts for the next 3 hours were off by about %.1f%@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les prévisions récentes pour les 3 prochaines heures ont eu un écart d'environ %.1f %@."
+          }
+        }
+      }
+    },
     "Reset alerts to defaults": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -849,7 +2172,6 @@
       }
     },
     "Reset all alerts to the recommended defaults?": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -860,7 +2182,6 @@
       }
     },
     "Reset to defaults": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -870,8 +2191,17 @@
         }
       }
     },
+    "Rising from %@ to %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En hausse, de %@ à %@."
+          }
+        }
+      }
+    },
     "S": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -881,8 +2211,17 @@
         }
       }
     },
+    "Secure bins, furniture and washing.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixez les poubelles, les meubles et le linge."
+          }
+        }
+      }
+    },
     "Selected": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -893,7 +2232,6 @@
       }
     },
     "Send a preview now": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -904,7 +2242,6 @@
       }
     },
     "Send at": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -915,7 +2252,6 @@
       }
     },
     "Send test notification": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -926,7 +2262,6 @@
       }
     },
     "Series": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -937,7 +2272,6 @@
       }
     },
     "Server": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -948,7 +2282,6 @@
       }
     },
     "Settings": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -958,8 +2291,17 @@
         }
       }
     },
+    "Settled, dry weather": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps stable et sec"
+          }
+        }
+      }
+    },
     "Short (NW)": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -969,8 +2311,47 @@
         }
       }
     },
+    "Showers have passed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Averses passées"
+          }
+        }
+      }
+    },
+    "Skin and lips dry out. Static is more likely.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La peau et les lèvres se dessèchent. L'électricité statique est plus probable."
+          }
+        }
+      }
+    },
+    "Small branches move. Noticeable outdoors.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les petites branches bougent. Sensible en extérieur."
+          }
+        }
+      }
+    },
+    "Smoke rises straight up. Barely a breeze.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fumée monte droit. À peine une brise."
+          }
+        }
+      }
+    },
     "Solar panel": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -981,7 +2362,6 @@
       }
     },
     "Station health": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -991,8 +2371,97 @@
         }
       }
     },
+    "Stay dry and take care on the roads.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restez au sec et prudence sur la route."
+          }
+        }
+      }
+    },
+    "Steady around %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stable autour de %@."
+          }
+        }
+      }
+    },
+    "Steady rain. Expect wet roads.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie régulière. Attendez-vous à des routes mouillées."
+          }
+        }
+      }
+    },
+    "Sticky air": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air lourd"
+          }
+        }
+      }
+    },
+    "Still learning. Accuracy appears once forecasts have been checked.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apprentissage en cours. La précision apparaîtra une fois les prévisions vérifiées."
+          }
+        }
+      }
+    },
+    "Still night": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuit calme"
+          }
+        }
+      }
+    },
+    "Strong sun": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soleil fort"
+          }
+        }
+      }
+    },
+    "Strong wind": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vent fort"
+          }
+        }
+      }
+    },
+    "Strongest wind": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vent le plus fort"
+          }
+        }
+      }
+    },
     "Sunrise %@  ·  Sunset %@": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1003,7 +2472,6 @@
       }
     },
     "Tells you the temperature at home from your station.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1014,7 +2482,6 @@
       }
     },
     "Tells you what the weather is like at home.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1025,7 +2492,6 @@
       }
     },
     "Temperature": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1036,7 +2502,6 @@
       }
     },
     "Temperature at home": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1046,8 +2511,37 @@
         }
       }
     },
+    "Temperature has dropped fast. A colder air mass may be arriving.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La température a chuté rapidement. Une masse d'air plus froide arrive peut-être."
+          }
+        }
+      }
+    },
+    "Temperature has risen fast. Skies may be clearing.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La température a monté rapidement. Le ciel peut s'éclaircir."
+          }
+        }
+      }
+    },
+    "Temperature over 24 hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Température sur 24 heures"
+          }
+        }
+      }
+    },
     "Temperature, %@ ahead": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1058,7 +2552,6 @@
       }
     },
     "Test connection": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1068,8 +2561,27 @@
         }
       }
     },
+    "The air feels dry. Drink water and use moisturiser if needed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'air est sec. Buvez de l'eau et hydratez-vous si besoin."
+          }
+        }
+      }
+    },
+    "The air temperature outside, measured at your station.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La température de l'air à l'extérieur, mesurée par votre station."
+          }
+        }
+      }
+    },
     "The forecast is being prepared. It updates every hour once the station has a full hour of readings.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1079,8 +2591,27 @@
         }
       }
     },
+    "The station hasn't sent a reading for this yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La station n'a pas encore envoyé de relevé."
+          }
+        }
+      }
+    },
+    "The temperature and humidity inside your home, measured by the station's indoor sensor.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La température et l'humidité à l'intérieur de votre logement, mesurées par le capteur intérieur de la station."
+          }
+        }
+      }
+    },
     "This chart fills in as forecasts are checked against measurements over the day.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1091,7 +2622,6 @@
       }
     },
     "Threshold": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1102,7 +2632,6 @@
       }
     },
     "Time": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1112,8 +2641,57 @@
         }
       }
     },
+    "Tiède": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiède"
+          }
+        }
+      }
+    },
+    "Typical for this time. Weather is not changing much.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal pour la saison. Le temps change peu."
+          }
+        }
+      }
+    },
+    "UV index measures how strong the sun's skin-damaging rays are. Solar radiation is the total sunlight energy reaching the ground.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'indice UV mesure la force des rayons qui abîment la peau. Le rayonnement solaire est l'énergie totale du soleil qui atteint le sol."
+          }
+        }
+      }
+    },
+    "Under 0.1 in/h (2.5 mm/h)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins de 0,1 po/h (2,5 mm/h)"
+          }
+        }
+      }
+    },
+    "Under 1 mph (1.6 km/h)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moins de 1 mph (1,6 km/h)"
+          }
+        }
+      }
+    },
     "Units": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1124,7 +2702,6 @@
       }
     },
     "Until": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1134,8 +2711,17 @@
         }
       }
     },
+    "Up to %lld%% at %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu'à %lld %% à %@."
+          }
+        }
+      }
+    },
     "Up to %lld%% over the next 24 hours.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1146,7 +2732,6 @@
       }
     },
     "Update available": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1157,7 +2742,6 @@
       }
     },
     "Updates": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1168,7 +2752,6 @@
       }
     },
     "Updates open in TrollStore, which asks you to confirm the install. Your settings and alert rules are kept.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1178,8 +2761,27 @@
         }
       }
     },
+    "Use sunscreen, a hat and shade in the middle of the day.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crème solaire, chapeau et ombre au milieu de la journée."
+          }
+        }
+      }
+    },
+    "Usually brings cloud, wind and rain.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apporte généralement nuages, vent et pluie."
+          }
+        }
+      }
+    },
     "Value": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1190,7 +2792,6 @@
       }
     },
     "Version": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1200,8 +2801,37 @@
         }
       }
     },
+    "Very dry, cold air": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air très sec et froid"
+          }
+        }
+      }
+    },
+    "Very high": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Très élevé"
+          }
+        }
+      }
+    },
+    "Very humid": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Très humide"
+          }
+        }
+      }
+    },
     "W": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1212,7 +2842,6 @@
       }
     },
     "W/m²": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1222,8 +2851,97 @@
         }
       }
     },
+    "Warm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiède"
+          }
+        }
+      }
+    },
+    "Warmer than most people like indoors.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus chaud que ce qu'aiment la plupart des gens à l'intérieur."
+          }
+        }
+      }
+    },
+    "Warming up": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réchauffement"
+          }
+        }
+      }
+    },
+    "Wear sunscreen if you're outside for a long time.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettez de la crème solaire si vous restez longtemps dehors."
+          }
+        }
+      }
+    },
+    "Wear warm layers outdoors.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habillez-vous chaudement en extérieur."
+          }
+        }
+      }
+    },
+    "Weather changing fast": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temps qui change vite"
+          }
+        }
+      }
+    },
+    "Weather is settling and clearing.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le temps se stabilise et s'éclaircit."
+          }
+        }
+      }
+    },
+    "Weather may turn unsettled.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le temps risque de se dégrader."
+          }
+        }
+      }
+    },
+    "Weather should settle.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le temps devrait se stabiliser."
+          }
+        }
+      }
+    },
     "Weather summary": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1234,7 +2952,6 @@
       }
     },
     "What the readings mean": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1245,7 +2962,6 @@
       }
     },
     "Wind": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1256,7 +2972,6 @@
       }
     },
     "Wind direction": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1266,8 +2981,27 @@
         }
       }
     },
+    "Wind-driven rain": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie poussée par le vent"
+          }
+        }
+      }
+    },
+    "Windy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venteux"
+          }
+        }
+      }
+    },
     "Words (north-west)": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1278,7 +3012,6 @@
       }
     },
     "Your station's history began on 28 Dec 2026. Longer ranges fill in as the logger keeps running.": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1288,8 +3021,107 @@
         }
       }
     },
+    "autumn": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "d'automne"
+          }
+        }
+      }
+    },
+    "breezy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "un peu venteux"
+          }
+        }
+      }
+    },
+    "colder than usual": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plus froid que d'habitude"
+          }
+        }
+      }
+    },
+    "comfortable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "agréable"
+          }
+        }
+      }
+    },
+    "damp": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "humide"
+          }
+        }
+      }
+    },
+    "dry": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sec"
+          }
+        }
+      }
+    },
+    "east": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "est"
+          }
+        }
+      }
+    },
+    "gale": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "coup de vent"
+          }
+        }
+      }
+    },
+    "heavily": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fortement"
+          }
+        }
+      }
+    },
+    "humid": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "humide"
+          }
+        }
+      }
+    },
     "learning": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
@@ -1299,13 +3131,212 @@
         }
       }
     },
+    "light breeze": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "petite brise"
+          }
+        }
+      }
+    },
+    "lightly": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "légèrement"
+          }
+        }
+      }
+    },
+    "moderate breeze": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jolie brise"
+          }
+        }
+      }
+    },
+    "north": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nord"
+          }
+        }
+      }
+    },
+    "north-east": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nord-est"
+          }
+        }
+      }
+    },
+    "north-west": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nord-ouest"
+          }
+        }
+      }
+    },
     "rain %lld%% of the time": {
-      "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "pluie %lld %% du temps"
+          }
+        }
+      }
+    },
+    "south": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sud"
+          }
+        }
+      }
+    },
+    "south-east": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sud-est"
+          }
+        }
+      }
+    },
+    "south-west": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sud-ouest"
+          }
+        }
+      }
+    },
+    "spring": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "de printemps"
+          }
+        }
+      }
+    },
+    "steadily": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "régulièrement"
+          }
+        }
+      }
+    },
+    "strong wind": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vent fort"
+          }
+        }
+      }
+    },
+    "summer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "d'été"
+          }
+        }
+      }
+    },
+    "sunny": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ensoleillé"
+          }
+        }
+      }
+    },
+    "very humid": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "très humide"
+          }
+        }
+      }
+    },
+    "warmer than usual": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "plus chaud que d'habitude"
+          }
+        }
+      }
+    },
+    "west": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ouest"
+          }
+        }
+      }
+    },
+    "wet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pluvieux"
+          }
+        }
+      }
+    },
+    "windy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "venteux"
+          }
+        }
+      }
+    },
+    "winter": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "d'hiver"
           }
         }
       }

@@ -24,22 +24,22 @@ enum Explainer {
         let season: String
         let baseline: Double
         switch month {
-        case 12, 1, 2: season = "winter"; baseline = 6
-        case 3...5: season = "spring"; baseline = 11
-        case 6...8: season = "summer"; baseline = 17
-        default: season = "autumn"; baseline = 11
+        case 12, 1, 2: season = L10n.tr("winter"); baseline = 6
+        case 3...5: season = L10n.tr("spring"); baseline = 11
+        case 6...8: season = L10n.tr("summer"); baseline = 17
+        default: season = L10n.tr("autumn"); baseline = 11
         }
 
         let tempC = c.temp_out_f.map { ($0 - 32) * 5 / 9 }
-        var adjective = ""
+        var feel = ""
         if let t = tempC {
             let diff = t - baseline
             if diff >= 3 {
-                adjective = "warmer than usual "
+                feel = L10n.tr("warmer than usual")
             } else if diff <= -3 {
-                adjective = "colder than usual "
+                feel = L10n.tr("colder than usual")
             } else {
-                adjective = temperatureWord(t).lowercased() + " "
+                feel = temperatureWord(t).lowercased()
             }
         }
 
@@ -47,24 +47,22 @@ enum Explainer {
         let rate = c.rain_rate ?? 0
         let wind = c.wind_mph ?? 0
         if rate > 0 {
-            extras.append("wet")
+            extras.append(L10n.tr("wet"))
         } else if (c.hum_out ?? 0) >= 85 {
-            extras.append("damp")
+            extras.append(L10n.tr("damp"))
         }
         if wind >= 15 {
-            extras.append("windy")
+            extras.append(L10n.tr("windy"))
         } else if wind >= 8 {
-            extras.append("breezy")
+            extras.append(L10n.tr("breezy"))
         }
         if rate == 0 && (c.solar_wm2 ?? 0) > 250 {
-            extras.append("sunny")
+            extras.append(L10n.tr("sunny"))
         }
 
-        let firstWord = adjective.isEmpty ? season : adjective
-        let article = "aeiou".contains(firstWord.first ?? "x") ? "An" : "A"
-        var text = "\(article) \(adjective)\(season)'s day"
+        var text = feel.isEmpty ? L10n.tr("%@ day", season) : L10n.tr("%@ %@ day", feel, season)
         if !extras.isEmpty {
-            text += ", " + extras.joined(separator: " and ")
+            text += ", " + extras.joined(separator: L10n.tr(" and "))
         }
         return text + "."
     }
@@ -85,116 +83,116 @@ enum Explainer {
         let night = hour < 6 || hour >= 20
 
         if let t = tempC, let d = dewC, t - d < 1.5, rh >= 92, wind < 5 {
-            out.append(Pattern(icon: "cloud.fog.fill", title: "Fog or mist likely",
-                               explanation: "Air is nearly saturated. Mist or fog likely, especially at dawn."))
+            out.append(Pattern(icon: "cloud.fog.fill", title: L10n.tr("Fog or mist likely"),
+                               explanation: L10n.tr("Air is nearly saturated. Mist or fog likely, especially at dawn.")))
         }
         if let t = tempC, t <= 0 {
-            out.append(Pattern(icon: "snowflake", title: "Freezing",
-                               explanation: "Puddles and roads may ice over."))
+            out.append(Pattern(icon: "snowflake", title: L10n.tr("Freezing"),
+                               explanation: L10n.tr("Puddles and roads may ice over.")))
         } else if let t = tempC, t <= 2, wind < 5, rate == 0 {
-            out.append(Pattern(icon: "snowflake", title: "Frost risk",
-                               explanation: "Calm and cold. Frost likely on grass and cars."))
+            out.append(Pattern(icon: "snowflake", title: L10n.tr("Frost risk"),
+                               explanation: L10n.tr("Calm and cold. Frost likely on grass and cars.")))
         }
         if let p = pressureTrend {
             if p <= -0.1 {
-                out.append(Pattern(icon: "gauge.medium", title: "Weather changing fast",
-                                   explanation: "Pressure dropped over 0.1 inHg in 3 hours. Strong wind or rain may follow."))
+                out.append(Pattern(icon: "gauge.medium", title: L10n.tr("Weather changing fast"),
+                                   explanation: L10n.tr("Pressure dropped over 0.1 inHg in 3 hours. Strong wind or rain may follow.")))
             } else if p <= -0.05 {
-                out.append(Pattern(icon: "gauge.medium", title: "Pressure falling",
-                                   explanation: "Often means cloud and rain within a day."))
+                out.append(Pattern(icon: "gauge.medium", title: L10n.tr("Pressure falling"),
+                                   explanation: L10n.tr("Often means cloud and rain within a day.")))
             } else if p >= 0.05 {
-                out.append(Pattern(icon: "gauge.medium", title: "Pressure rising",
-                                   explanation: "Weather is settling and clearing."))
+                out.append(Pattern(icon: "gauge.medium", title: L10n.tr("Pressure rising"),
+                                   explanation: L10n.tr("Weather is settling and clearing.")))
             }
         }
         if let p = pressure, p < 29.5 {
-            out.append(Pattern(icon: "cloud.bolt.rain.fill", title: "Low pressure",
-                               explanation: "Usually brings cloud, wind and rain."))
+            out.append(Pattern(icon: "cloud.bolt.rain.fill", title: L10n.tr("Low pressure"),
+                               explanation: L10n.tr("Usually brings cloud, wind and rain.")))
         }
         if let p = pressure, p > 30.2, rh < 60 {
-            out.append(Pattern(icon: "sun.max.fill", title: "Settled, dry weather",
-                               explanation: "High pressure keeps skies clear and winds light."))
+            out.append(Pattern(icon: "sun.max.fill", title: L10n.tr("Settled, dry weather"),
+                               explanation: L10n.tr("High pressure keeps skies clear and winds light.")))
         }
         if let t = tempTrend {
             if t >= 3 {
-                out.append(Pattern(icon: "thermometer.sun.fill", title: "Warming up",
-                                   explanation: "Temperature has risen fast. Skies may be clearing."))
+                out.append(Pattern(icon: "thermometer.sun.fill", title: L10n.tr("Warming up"),
+                                   explanation: L10n.tr("Temperature has risen fast. Skies may be clearing.")))
             } else if t <= -3 {
-                out.append(Pattern(icon: "thermometer.snowflake", title: "Cooling down",
-                                   explanation: "Temperature has dropped fast. A colder air mass may be arriving."))
+                out.append(Pattern(icon: "thermometer.snowflake", title: L10n.tr("Cooling down"),
+                                   explanation: L10n.tr("Temperature has dropped fast. A colder air mass may be arriving.")))
             }
         }
         if rate > 0 && rate < 0.1 {
-            out.append(Pattern(icon: "cloud.drizzle.fill", title: "Light rain",
-                               explanation: "Rarely lasts long, but will wet you."))
+            out.append(Pattern(icon: "cloud.drizzle.fill", title: L10n.tr("Light rain"),
+                               explanation: L10n.tr("Rarely lasts long, but will wet you.")))
         }
         if rate >= 0.2 {
-            out.append(Pattern(icon: "cloud.heavyrain.fill", title: "Heavy rain",
-                               explanation: "Expect puddles and slippery roads."))
+            out.append(Pattern(icon: "cloud.heavyrain.fill", title: L10n.tr("Heavy rain"),
+                               explanation: L10n.tr("Expect puddles and slippery roads.")))
         }
         if rate > 0 && gust >= 25 {
-            out.append(Pattern(icon: "wind", title: "Wind-driven rain",
-                               explanation: "Rain is blowing sideways. Covered paths stay drier."))
+            out.append(Pattern(icon: "wind", title: L10n.tr("Wind-driven rain"),
+                               explanation: L10n.tr("Rain is blowing sideways. Covered paths stay drier.")))
         }
         if rate == 0 && (c.rain_daily ?? 0) > 0 {
-            out.append(Pattern(icon: "drop.fill", title: "Showers have passed",
-                               explanation: "Not raining now, but the ground is still wet."))
+            out.append(Pattern(icon: "drop.fill", title: L10n.tr("Showers have passed"),
+                               explanation: L10n.tr("Not raining now, but the ground is still wet.")))
         }
         if rh >= 85 && rate == 0 {
-            out.append(Pattern(icon: "humidity.fill", title: "Damp air",
-                               explanation: "Drizzle possible. Washing will be slow to dry."))
+            out.append(Pattern(icon: "humidity.fill", title: L10n.tr("Damp air"),
+                               explanation: L10n.tr("Drizzle possible. Washing will be slow to dry.")))
         }
         if let d = dewC, d >= 18 {
-            out.append(Pattern(icon: "thermometer.sun.fill", title: "Sticky air",
-                               explanation: "Feels oppressive, even at moderate temperatures."))
+            out.append(Pattern(icon: "thermometer.sun.fill", title: L10n.tr("Sticky air"),
+                               explanation: L10n.tr("Feels oppressive, even at moderate temperatures.")))
         }
         if let d = dewC, d < 0 {
-            out.append(Pattern(icon: "snowflake", title: "Very dry, cold air",
-                               explanation: "Skin and lips dry out. Static is more likely."))
+            out.append(Pattern(icon: "snowflake", title: L10n.tr("Very dry, cold air"),
+                               explanation: L10n.tr("Skin and lips dry out. Static is more likely.")))
         }
         if gust - wind >= 12 {
-            out.append(Pattern(icon: "wind", title: "Gusty",
-                               explanation: "Gusts are much stronger than the average wind."))
+            out.append(Pattern(icon: "wind", title: L10n.tr("Gusty"),
+                               explanation: L10n.tr("Gusts are much stronger than the average wind.")))
         }
         if wind >= 25 {
-            out.append(Pattern(icon: "wind", title: "Windy",
-                               explanation: "Secure bins, furniture and washing."))
+            out.append(Pattern(icon: "wind", title: L10n.tr("Windy"),
+                               explanation: L10n.tr("Secure bins, furniture and washing.")))
         }
         if wind >= 39 {
-            out.append(Pattern(icon: "exclamationmark.triangle.fill", title: "Gale",
-                               explanation: "Branches and loose items at risk. Avoid exposed places."))
+            out.append(Pattern(icon: "exclamationmark.triangle.fill", title: L10n.tr("Gale"),
+                               explanation: L10n.tr("Branches and loose items at risk. Avoid exposed places.")))
         }
         if wind < 1 && night && rate == 0 {
-            out.append(Pattern(icon: "moon.stars.fill", title: "Still night",
-                               explanation: "Heat escapes quickly. Nights may be colder than forecast."))
+            out.append(Pattern(icon: "moon.stars.fill", title: L10n.tr("Still night"),
+                               explanation: L10n.tr("Heat escapes quickly. Nights may be colder than forecast.")))
         }
         if let t = tempC, t >= 25, rh >= 60 {
-            out.append(Pattern(icon: "sun.max.fill", title: "Muggy and warm",
-                               explanation: "Feels hotter than the thermometer says."))
+            out.append(Pattern(icon: "sun.max.fill", title: L10n.tr("Muggy and warm"),
+                               explanation: L10n.tr("Feels hotter than the thermometer says.")))
         } else if let t = tempC, t >= 28 {
-            out.append(Pattern(icon: "sun.max.fill", title: "Hot",
-                               explanation: "Drink water and stay in the shade."))
+            out.append(Pattern(icon: "sun.max.fill", title: L10n.tr("Hot"),
+                               explanation: L10n.tr("Drink water and stay in the shade.")))
         } else if let t = tempC, t >= 25, rh < 40 {
-            out.append(Pattern(icon: "flame.fill", title: "Hot and dry",
-                               explanation: "Plants and grass dry out fast. Watch fire risk."))
+            out.append(Pattern(icon: "flame.fill", title: L10n.tr("Hot and dry"),
+                               explanation: L10n.tr("Plants and grass dry out fast. Watch fire risk.")))
         }
         if rh < 35 && wind >= 15 {
-            out.append(Pattern(icon: "wind", title: "Dry and windy",
-                               explanation: "Plants and skin dry out quickly."))
+            out.append(Pattern(icon: "wind", title: L10n.tr("Dry and windy"),
+                               explanation: L10n.tr("Plants and skin dry out quickly.")))
         }
         if uv >= 6 {
-            out.append(Pattern(icon: "sun.max.trianglebadge.exclamationmark", title: "Strong sun",
-                               explanation: "Can burn in under half an hour. Use sunscreen."))
+            out.append(Pattern(icon: "sun.max.trianglebadge.exclamationmark", title: L10n.tr("Strong sun"),
+                               explanation: L10n.tr("Can burn in under half an hour. Use sunscreen.")))
         }
         if let f = forecast {
             if (f.hours.prefix(3).map(\.precip_prob).max() ?? 0) >= 50 && rate == 0 {
-                out.append(Pattern(icon: "cloud.rain", title: "Rain coming",
-                                   explanation: "Good chance of rain in the next few hours."))
+                out.append(Pattern(icon: "cloud.rain", title: L10n.tr("Rain coming"),
+                                   explanation: L10n.tr("Good chance of rain in the next few hours.")))
             }
             let coldest = f.hours.prefix(12).map(\.temp).min() ?? 10
-            if coldest <= 2 && !out.contains(where: { $0.title == "Frost risk" }) {
-                out.append(Pattern(icon: "snowflake", title: "Frost later",
-                                   explanation: "Down to about \(units.tempC(coldest)) in the next 12 hours."))
+            if coldest <= 2 && !out.contains(where: { $0.title == L10n.tr("Frost risk") }) {
+                out.append(Pattern(icon: "snowflake", title: L10n.tr("Frost later"),
+                                   explanation: L10n.tr("Down to about %@ in the next 12 hours.", units.tempC(coldest))))
             }
         }
         return out
@@ -207,95 +205,95 @@ enum Explainer {
         let delta = last.temp - first.temp
         let tempText: String
         if abs(delta) < 2 {
-            tempText = "Steady around \(units.tempC(first.temp))."
+            tempText = L10n.tr("Steady around %@.", units.tempC(first.temp))
         } else if delta > 0 {
-            tempText = "Rising from \(units.tempC(first.temp)) to \(units.tempC(last.temp))."
+            tempText = L10n.tr("Rising from %@ to %@.", units.tempC(first.temp), units.tempC(last.temp))
         } else {
-            tempText = "Falling from \(units.tempC(first.temp)) to \(units.tempC(last.temp))."
+            tempText = L10n.tr("Falling from %@ to %@.", units.tempC(first.temp), units.tempC(last.temp))
         }
-        out.append(Pattern(icon: "thermometer.medium", title: "Temperature over 24 hours", explanation: tempText))
+        out.append(Pattern(icon: "thermometer.medium", title: L10n.tr("Temperature over 24 hours"), explanation: tempText))
 
         if let start = f.hours.first(where: { $0.precip_prob >= 50 }) {
             let run = f.hours.drop(while: { $0.target_ts != start.target_ts }).prefix(while: { $0.precip_prob >= 40 })
             let endTs = (run.last?.target_ts ?? start.target_ts) + 3600
-            out.append(Pattern(icon: "cloud.rain.fill", title: "Rain likely",
-                               explanation: "Most likely from \(clock(start.target_ts)) to \(clock(endTs))."))
+            out.append(Pattern(icon: "cloud.rain.fill", title: L10n.tr("Rain likely"),
+                               explanation: L10n.tr("Most likely from %@ to %@.", clock(start.target_ts), clock(endTs))))
         } else if let peak = f.hours.max(by: { $0.precip_prob < $1.precip_prob }), peak.precip_prob >= 25 {
-            out.append(Pattern(icon: "cloud.rain", title: "Rain possible",
-                               explanation: "Up to \(peak.precip_prob)% at \(clock(peak.target_ts))."))
+            out.append(Pattern(icon: "cloud.rain", title: L10n.tr("Rain possible"),
+                               explanation: L10n.tr("Up to %lld%% at %@.", peak.precip_prob, clock(peak.target_ts))))
         } else {
-            out.append(Pattern(icon: "sun.max.fill", title: "Dry",
-                               explanation: "No hour above 25% chance of rain."))
+            out.append(Pattern(icon: "sun.max.fill", title: L10n.tr("Dry"),
+                               explanation: L10n.tr("No hour above 25% chance of rain.")))
         }
 
         if let windy = f.hours.compactMap({ h in h.wind.map { (speed: $0, hour: h) } }).max(by: { $0.speed < $1.speed }) {
             let mph = windy.speed * 2.23694
-            let dir = windy.hour.bearing.map { " from the \(Compass.label($0, words: windWords))" } ?? ""
-            out.append(Pattern(icon: "wind", title: "Strongest wind",
-                               explanation: "\(windWord(mph).capitalizedFirst)\(dir), about \(units.windMph(mph))."))
+            let dir = windy.hour.bearing.map { L10n.tr(" from the %@", Compass.label($0, words: windWords)) } ?? ""
+            out.append(Pattern(icon: "wind", title: L10n.tr("Strongest wind"),
+                               explanation: L10n.tr("%@%@, about %@.", windWord(mph).capitalizedFirst, dir, units.windMph(mph))))
         }
 
         if let p1 = first.pressure, let p2 = last.pressure {
             let change = (p2 - p1) / 33.8639
             if change <= -0.1 {
-                out.append(Pattern(icon: "gauge.medium", title: "Pressure falling",
-                                   explanation: "Weather may turn unsettled."))
+                out.append(Pattern(icon: "gauge.medium", title: L10n.tr("Pressure falling"),
+                                   explanation: L10n.tr("Weather may turn unsettled.")))
             } else if change >= 0.1 {
-                out.append(Pattern(icon: "gauge.medium", title: "Pressure rising",
-                                   explanation: "Weather should settle."))
+                out.append(Pattern(icon: "gauge.medium", title: L10n.tr("Pressure rising"),
+                                   explanation: L10n.tr("Weather should settle.")))
             }
         }
 
         if let frost = f.hours.prefix(12).first(where: { $0.temp <= 2 }) {
-            out.append(Pattern(icon: "snowflake", title: "Frost possible",
-                               explanation: "Down to about \(units.tempC(frost.temp)) around \(clock(frost.target_ts))."))
+            out.append(Pattern(icon: "snowflake", title: L10n.tr("Frost possible"),
+                               explanation: L10n.tr("Down to about %@ around %@.", units.tempC(frost.temp), clock(frost.target_ts))))
         }
 
         if let mae = accuracy?.temperature["1-3h"]?.mae_c {
             let value = units.temp == .fahrenheit ? mae * 9 / 5 : mae
-            out.append(Pattern(icon: "checkmark.seal", title: "How reliable",
-                               explanation: String(format: "Recent forecasts for the next 3 hours were off by about %.1f%@.", value, units.temp.rawValue)))
+            out.append(Pattern(icon: "checkmark.seal", title: L10n.tr("How reliable"),
+                               explanation: String(format: L10n.tr("Recent forecasts for the next 3 hours were off by about %.1f%@."), value, units.temp.rawValue)))
         } else {
-            out.append(Pattern(icon: "checkmark.seal", title: "How reliable",
-                               explanation: "Still learning. Accuracy appears once forecasts have been checked."))
+            out.append(Pattern(icon: "checkmark.seal", title: L10n.tr("How reliable"),
+                               explanation: L10n.tr("Still learning. Accuracy appears once forecasts have been checked.")))
         }
         return out
     }
 
     static func temperatureWord(_ celsius: Double) -> String {
         switch celsius {
-        case ..<0: return "Freezing"
-        case ..<8: return "Cold"
-        case ..<15: return "Cool"
-        case ..<22: return "Mild"
-        case ..<28: return "Warm"
-        default: return "Hot"
+        case ..<0: return L10n.tr("Freezing")
+        case ..<8: return L10n.tr("Cold")
+        case ..<15: return L10n.tr("Cool")
+        case ..<22: return L10n.tr("Mild")
+        case ..<28: return L10n.tr("Warm")
+        default: return L10n.tr("Hot")
         }
     }
 
     static func windWord(_ mph: Double) -> String {
         switch mph {
-        case ..<8: return "light breeze"
-        case ..<19: return "moderate breeze"
-        case ..<39: return "strong wind"
-        default: return "gale"
+        case ..<8: return L10n.tr("light breeze")
+        case ..<19: return L10n.tr("moderate breeze")
+        case ..<39: return L10n.tr("strong wind")
+        default: return L10n.tr("gale")
         }
     }
 
     private static func humidityWord(_ rh: Double) -> String {
         switch rh {
-        case ..<30: return "dry"
-        case ..<60: return "comfortable"
-        case ..<75: return "humid"
-        default: return "very humid"
+        case ..<30: return L10n.tr("dry")
+        case ..<60: return L10n.tr("comfortable")
+        case ..<75: return L10n.tr("humid")
+        default: return L10n.tr("very humid")
         }
     }
 
     private static func rainIntensity(_ rate: Double) -> String {
         switch rate {
-        case ..<0.1: return "lightly"
-        case ..<0.2: return "steadily"
-        default: return "heavily"
+        case ..<0.1: return L10n.tr("lightly")
+        case ..<0.2: return L10n.tr("steadily")
+        default: return L10n.tr("heavily")
         }
     }
 
