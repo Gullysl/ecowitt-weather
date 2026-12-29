@@ -3,6 +3,10 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.3.10 (build 23)
+- Widget fix: the widget's Info.plist was generated without its `NSExtension` entry, so iOS never
+  registered the widget. The properties are now defined in `app/project.yml`.
+
 ## 1.3.9 (build 22)
 - The station's location (latitude, longitude, elevation) now lives in `keys.env` on the Pi, not in the code.
   The app reads it from the server, so sunrise, sunset and day/night follow your station.
