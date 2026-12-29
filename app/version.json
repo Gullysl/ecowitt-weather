@@ -1,1 +1,1 @@
-{"version": "1.4.3", "build": 31, "notes": "How this forecast was made screen, with hour-by-hour corrections and faster bias learning"}
+{"version": "1.4.4", "build": 32, "notes": "Fix accuracy ranges on the How this forecast was made page"}

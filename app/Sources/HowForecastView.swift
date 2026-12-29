@@ -141,10 +141,10 @@ struct HowForecastView: View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel(L10n.tr("How accurate it has been"), icon: "checkmark.seal")
-                ForEach(["1–3 h", "4–6 h", "7–12 h", "13–24 h"], id: \.self) { key in
+                ForEach([("1-3h", "1–3 h"), ("4-6h", "4–6 h"), ("7-12h", "7–12 h"), ("13-24h", "13–24 h")], id: \.0) { key, label in
                     if let b = a.temperature[key] {
                         VStack(alignment: .leading, spacing: 2) {
-                            row(L10n.tr("Temperature, %@", key),
+                            row(L10n.tr("Temperature, %@", label),
                                 b.mae_c.map { L10n.tr("off by %@", magnitude($0)) } ?? "—")
                             Text(b.persistence_mae_c.map {
                                 L10n.tr("“Same as now” is off by %@  ·  %lld hours checked", magnitude($0), b.hours)

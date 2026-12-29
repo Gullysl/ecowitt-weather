@@ -6,6 +6,9 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.4 (build 32)
+- Fixes the accuracy ranges on the "How this forecast was made" page, which came out empty in 1.4.3.
+
 ## 1.4.3 (build 31)
 - Forecast screen: new "How this forecast was made" page showing the current inputs, what the station has learned, the model value, correction and final value for each hour, recent accuracy and a plain-English method.
 - Server stores each hour's raw model temperature and correction, and serves them from `/api/forecast/explain`.
