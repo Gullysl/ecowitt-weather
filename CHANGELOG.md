@@ -3,6 +3,10 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.3.13 (build 26)
+- Siri shortcuts say what went wrong in plain words: a message when the server isn't set up, and when the station can't be reached.
+- Release steps are in `app/tools/release.sh`.
+
 ## 1.3.12 (build 25)
 - Widget night sky is a lighter navy, so it no longer looks black.
 - Widget shows "Updated X min ago" in grey when the data is more than 30 minutes old, instead of a status that looks live.

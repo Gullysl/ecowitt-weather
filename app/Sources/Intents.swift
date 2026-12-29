@@ -1,14 +1,24 @@
 import AppIntents
 
+enum IntentMessages {
+    static let notConfigured: IntentDialog = "Open Weather and add your station server in Settings first."
+    static let unreachable: IntentDialog = "I couldn't reach your weather station just now. Try again in a minute."
+}
+
 struct CurrentTemperatureIntent: AppIntent {
     static var title: LocalizedStringResource = "Temperature at home"
     static var description = IntentDescription("Tells you the temperature at home from your station.")
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let config = ServerConfig.load()
-        let current = try await APIClient(baseURL: config.baseURL, token: config.token).current()
-        let units = Units.saved()
-        return .result(dialog: "It's \(units.tempF(current.temp_out_f)) at home, and feels like \(units.tempF(current.feels_f)).")
+        guard config.isComplete else { return .result(dialog: IntentMessages.notConfigured) }
+        do {
+            let current = try await APIClient(baseURL: config.baseURL, token: config.token).current()
+            let units = Units.saved()
+            return .result(dialog: "It's \(units.tempF(current.temp_out_f)) at home, and feels like \(units.tempF(current.feels_f)).")
+        } catch {
+            return .result(dialog: IntentMessages.unreachable)
+        }
     }
 }
 
@@ -18,8 +28,13 @@ struct WeatherSummaryIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let config = ServerConfig.load()
-        let current = try await APIClient(baseURL: config.baseURL, token: config.token).current()
-        return .result(dialog: "\(Explainer.summary(current, units: Units.saved()))")
+        guard config.isComplete else { return .result(dialog: IntentMessages.notConfigured) }
+        do {
+            let current = try await APIClient(baseURL: config.baseURL, token: config.token).current()
+            return .result(dialog: "\(Explainer.summary(current, units: Units.saved()))")
+        } catch {
+            return .result(dialog: IntentMessages.unreachable)
+        }
     }
 }
 
