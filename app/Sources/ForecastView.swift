@@ -29,6 +29,23 @@ struct ForecastView: View {
                     precipitationCard(f.hours)
                     verifyCard
                     accuracyCard
+                    NavigationLink {
+                        HowForecastView(condition: store.skyCondition)
+                    } label: {
+                        Card {
+                            HStack(spacing: 12) {
+                                Image(systemName: "list.bullet.rectangle").font(.title3).frame(width: 28)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(L10n.tr("How this forecast was made")).font(.subheadline.weight(.semibold))
+                                    Text(L10n.tr("Inputs, corrections and accuracy, hour by hour")).font(.footnote).foregroundStyle(.white.opacity(0.8))
+                                }
+                                Spacer()
+                                Image(systemName: "chevron.right").foregroundStyle(.white.opacity(0.6))
+                            }
+                            .foregroundStyle(.white)
+                        }
+                    }
+                    .buttonStyle(.plain)
                     Text(issuedText(f.issued))
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))

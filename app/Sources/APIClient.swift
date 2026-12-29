@@ -58,6 +58,10 @@ struct APIClient {
         try JSONDecoder().decode(Forecast.self, from: try await request("/api/forecast"))
     }
 
+    func explain() async throws -> Explain {
+        try JSONDecoder().decode(Explain.self, from: try await request("/api/forecast/explain"))
+    }
+
     func accuracy() async throws -> Accuracy {
         try JSONDecoder().decode(Accuracy.self, from: try await request("/api/forecast/accuracy"))
     }

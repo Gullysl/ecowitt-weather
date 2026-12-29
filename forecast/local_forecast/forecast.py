@@ -95,6 +95,8 @@ class HourForecast:
     wind_speed: float | None  # m/s, None without a wind-speed sensor
     wind_bearing: float | None  # degrees, None without a wind-direction sensor
     is_daytime: bool = True  # day/night flag for icon variants
+    raw_temperature: float | None = None  # °C, the model before self-correction
+    temperature_correction: float | None = None  # °C added by self-correction
 
 
 @dataclass
@@ -339,6 +341,8 @@ class Forecaster:
                 return vals[_lo] + _w * (vals[_hi] - vals[_lo])
 
             temp = issue.t0 + at("t")
+            raw_t = issue.raw["t"]
+            raw_temp = issue.t0 + raw_t[lo] + w * (raw_t[hi] - raw_t[lo])
             humidity = None
             if "td" in issue.leads and issue.td0 == issue.td0:
                 td = min(temp, issue.td0 + at("td"))
@@ -370,6 +374,8 @@ class Forecaster:
                     wind_speed=None if wind is None else round(wind, 1),
                     wind_bearing=wind_bearing if sensors.wind_direction else None,
                     is_daytime=daytime,
+                    raw_temperature=round(raw_temp, 2),
+                    temperature_correction=round(temp - raw_temp, 2),
                 )
             )
         return out

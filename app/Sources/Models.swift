@@ -66,6 +66,8 @@ struct ForecastHour: Codable, Identifiable {
     let precip_amt: Double?
     let wind: Double?
     let bearing: Double?
+    let raw_temp: Double?
+    let correction: Double?
 
     var id: Int { target_ts }
 }
@@ -203,4 +205,52 @@ struct ServerStatus: Codable {
     let system_uptime_s: Int?
     let latitude: Double?
     let longitude: Double?
+}
+
+struct ExplainInputs: Codable {
+    let reading_age_s: Int
+    let temp_c: Double?
+    let feels_c: Double?
+    let dew_point_c: Double?
+    let humidity: Double?
+    let pressure_inhg: Double?
+    let pressure_change_3h_inhg: Double?
+    let wind_mph: Double?
+    let gust_mph: Double?
+    let solar_wm2: Double?
+    let rain_rate_inhr: Double?
+}
+
+struct ExplainLearning: Codable {
+    let verified_hours: Int
+    let temperature_verified_hours: Int
+    let rate_now: Double
+    let rate_settled: Double
+    let settles_after_hours: Int
+    let bucket_names: [String]
+    let bucket_average_c: [Double]
+    let part_hours: Int
+    let max_shift_c: Double
+}
+
+struct ExplainHour: Codable, Identifiable {
+    let target_ts: Int
+    let hours_ahead: Int
+    let condition: String
+    let temp: Double
+    let raw_temp: Double?
+    let correction: Double?
+    let precip_prob: Int
+    let wind: Double?
+
+    var id: Int { target_ts }
+}
+
+struct Explain: Codable {
+    let issued: Int?
+    let inputs: ExplainInputs?
+    let learning: ExplainLearning?
+    let hours: [ExplainHour]
+    let accuracy: Accuracy
+    let method: [String]
 }

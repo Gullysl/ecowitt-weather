@@ -2,17 +2,22 @@ import json
 import os
 import shutil
 import sqlite3
+import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
 from logger import BASE_DIR, DB_PATH, ENV_PATH, load_env
 
+sys.path.insert(0, os.path.join(BASE_DIR, "forecast"))
+from local_forecast.recal import Recalibrator, SHIFT_SETTLE_HOURS, SHIFT_RATE  # noqa: E402
+
 HOST = "127.0.0.1"
 PORT = 8099
 APP_DIR = os.path.join(BASE_DIR, "app")
 APP_IPA = os.path.join(APP_DIR, "EcowittWeather.ipa")
 APP_VERSION = os.path.join(APP_DIR, "version.json")
+STATE_PATH = os.path.join(BASE_DIR, "forecast_state.json")
 
 RANGES = {
     "1d": (86400, 300),
@@ -82,8 +87,8 @@ def forecast(conn):
     if issue is None:
         return {"issued": None, "hours": [], "days": []}
     cur = conn.execute(
-        "SELECT target_ts, hours_ahead, condition, temp, humidity, pressure, precip_prob, precip_amt, wind, bearing "
-        "FROM forecast_hours WHERE issue_ts = ? ORDER BY hours_ahead",
+        "SELECT target_ts, hours_ahead, condition, temp, humidity, pressure, precip_prob, precip_amt, wind, bearing, "
+        "raw_temp, correction FROM forecast_hours WHERE issue_ts = ? ORDER BY hours_ahead",
         (issue,),
     )
     hours = [row_to_dict(cur, r) for r in cur.fetchall()]
@@ -94,6 +99,93 @@ def forecast(conn):
     )
     days = [row_to_dict(cur, r) for r in cur.fetchall()]
     return {"issued": issue, "hours": hours, "days": days}
+
+
+METHOD = [
+    "The station reads temperature, humidity, pressure, wind and rain every minute.",
+    "A Kalman filter smooths those readings into the current state, so one odd reading does not move the forecast.",
+    "Local models, trained on airport observations, predict how the weather will change over the next 24 hours.",
+    "The station then corrects each hour by what it has learned from its own past forecasts. Corrections are kept for each 3-hour part of the day and each forecast range.",
+    "Corrections learn fastest in the first two weeks, then settle to a slower rate so one bad day cannot throw them off.",
+    "Each correction is capped at 3 °C, so a faulty sensor cannot push the forecast far.",
+    "Humidity comes from the forecast temperature and dew point. Rain chance is adjusted by what has happened at this station.",
+]
+BUCKET_NAMES = ["1–3 h", "4–6 h", "7–12 h", "13–24 h"]
+
+
+def learning_state():
+    try:
+        with open(STATE_PATH) as f:
+            saved = json.load(f).get("recal", {})
+    except (OSError, ValueError):
+        return None
+    recal = Recalibrator()
+    recal.load(saved)
+    shift = recal.shift["t"]
+    return {
+        "verified_hours": recal.verified,
+        "temperature_verified_hours": recal.temp_verified,
+        "rate_now": round(recal._shift_rate(), 3),
+        "rate_settled": SHIFT_RATE,
+        "settles_after_hours": SHIFT_SETTLE_HOURS,
+        "bucket_names": BUCKET_NAMES,
+        "bucket_average_c": [round(sum(row) / len(row), 2) for row in shift],
+        "shift_c": [[round(x, 2) for x in row] for row in shift],
+        "part_hours": 3,
+        "max_shift_c": 3.0,
+    }
+
+
+def inputs(conn):
+    conn.row_factory = sqlite3.Row
+    row = conn.execute("SELECT * FROM readings ORDER BY ts DESC LIMIT 1").fetchone()
+    earlier = None
+    if row is not None:
+        earlier = conn.execute(
+            "SELECT pressure_inhg FROM readings WHERE ts <= ? AND pressure_inhg IS NOT NULL ORDER BY ts DESC LIMIT 1",
+            (row["ts"] - 3 * 3600,),
+        ).fetchone()
+    conn.row_factory = None
+    if row is None:
+        return None
+    pressure = row["pressure_inhg"]
+    change = None
+    if pressure is not None and earlier is not None:
+        change = round((pressure - earlier[0]) * QNH_FACTOR, 3)
+    f_to_c = lambda f: None if f is None else round((f - 32) * 5 / 9, 1)
+    return {
+        "reading_age_s": int(time.time()) - row["ts"],
+        "temp_c": f_to_c(row["temp_out_f"]),
+        "feels_c": f_to_c(row["feels_f"]),
+        "dew_point_c": f_to_c(row["dew_f"]),
+        "humidity": row["hum_out"],
+        "pressure_inhg": None if pressure is None else round(pressure * QNH_FACTOR, 2),
+        "pressure_change_3h_inhg": change,
+        "wind_mph": row["wind_mph"],
+        "gust_mph": row["gust_mph"],
+        "solar_wm2": row["solar_wm2"],
+        "rain_rate_inhr": row["rain_rate"],
+    }
+
+
+def explain(conn):
+    issue = conn.execute("SELECT MAX(issue_ts) FROM forecast_hours").fetchone()[0]
+    hours = []
+    if issue is not None:
+        cur = conn.execute(
+            "SELECT target_ts, hours_ahead, condition, temp, raw_temp, correction, precip_prob, wind "
+            "FROM forecast_hours WHERE issue_ts = ? ORDER BY hours_ahead",
+            (issue,),
+        )
+        hours = [row_to_dict(cur, r) for r in cur.fetchall()]
+    return {
+        "issued": issue,
+        "inputs": inputs(conn),
+        "learning": learning_state(),
+        "hours": hours,
+        "accuracy": accuracy(conn),
+        "method": METHOD,
+    }
 
 
 def accuracy(conn):
@@ -343,6 +435,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, stats(conn))
             if url.path == "/api/forecast":
                 return self._send(200, forecast(conn))
+            if url.path == "/api/forecast/explain":
+                return self._send(200, explain(conn))
             if url.path == "/api/forecast/accuracy":
                 return self._send(200, accuracy(conn))
             if url.path == "/api/verify":

@@ -46,7 +46,7 @@ struct WeatherPage<Content: View>: View {
             ScrollView {
                 VStack(spacing: 14) {
                     if isRoot {
-                        Text(title)
+                        Text(L10n.tr(title))
                             .font(.largeTitle.weight(.bold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -59,7 +59,7 @@ struct WeatherPage<Content: View>: View {
             }
             .refreshable { await onRefresh() }
         }
-        .navigationTitle(title)
+        .navigationTitle(L10n.tr(title))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(isRoot ? .hidden : .visible, for: .navigationBar)
         .toolbarBackground(.hidden, for: .navigationBar)

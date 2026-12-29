@@ -20,8 +20,11 @@ CONTRACTS = [
     ("/api/history?range=1d", ["range", "bucket_seconds", "points"], {"points": ["t"]}),
     ("/api/forecast", ["issued", "hours", "days"], {
         "hours": ["target_ts", "hours_ahead", "condition", "temp", "humidity", "pressure", "precip_prob",
-                  "precip_amt", "wind", "bearing"],
+                  "precip_amt", "wind", "bearing", "raw_temp", "correction"],
         "days": ["date_ord", "condition", "tmax", "tmin", "precip_prob", "precip_amt", "wind"],
+    }),
+    ("/api/forecast/explain", ["issued", "inputs", "learning", "hours", "accuracy", "method"], {
+        "hours": ["target_ts", "hours_ahead", "condition", "temp", "raw_temp", "correction", "precip_prob", "wind"],
     }),
     ("/api/forecast/accuracy", ["temperature", "rain"], {}),
     ("/api/stats", ["ts", "battery_console", "battery_array", "solar_now", "uvi_now", "solar_peak_24h",

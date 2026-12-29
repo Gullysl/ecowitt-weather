@@ -3340,6 +3340,496 @@
           }
         }
       }
+    },
+    "How it was made": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment elle a été calculée"
+          }
+        }
+      }
+    },
+    "Couldn't load the forecast details. Pull down to try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de charger les détails de la prévision. Tirez vers le bas pour réessayer."
+          }
+        }
+      }
+    },
+    "Right now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En ce moment"
+          }
+        }
+      }
+    },
+    "Feels like": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ressenti"
+          }
+        }
+      }
+    },
+    "Dew point": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point de rosée"
+          }
+        }
+      }
+    },
+    "Humidity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité"
+          }
+        }
+      }
+    },
+    "Pressure, last 3 hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression, 3 dernières heures"
+          }
+        }
+      }
+    },
+    "Gusts": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rafales"
+          }
+        }
+      }
+    },
+    "Sunlight": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensoleillement"
+          }
+        }
+      }
+    },
+    "Rain rate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensité de la pluie"
+          }
+        }
+      }
+    },
+    "Reading from the last couple of minutes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relevé des deux dernières minutes."
+          }
+        }
+      }
+    },
+    "Last reading %lld min ago.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier relevé il y a %lld min."
+          }
+        }
+      }
+    },
+    "No readings yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun relevé pour le moment."
+          }
+        }
+      }
+    },
+    "What the station has learned": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que la station a appris"
+          }
+        }
+      }
+    },
+    "Still learning fast: %lld of %lld checked hours. Corrections move quicker until this reaches %lld.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apprentissage rapide : %lld heures vérifiées sur %lld. Les corrections évoluent plus vite jusqu'à %lld."
+          }
+        }
+      }
+    },
+    "Settled: corrections now move at the slow, long-term rate.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stabilisé : les corrections évoluent désormais au rythme lent de long terme."
+          }
+        }
+      }
+    },
+    "Learning rate now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rythme d'apprentissage actuel"
+          }
+        }
+      }
+    },
+    "%.2f (settles at %.2f)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%.2f (se stabilise à %.2f)"
+          }
+        }
+      }
+    },
+    "Checked forecast hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heures de prévision vérifiées"
+          }
+        }
+      }
+    },
+    "Average correction, %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction moyenne, %@"
+          }
+        }
+      }
+    },
+    "Each correction is capped at ±%lld %@ and learned separately for each %lld-hour part of the day.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque correction est plafonnée à ±%lld %@ et apprise séparément pour chaque tranche de %lld heures de la journée."
+          }
+        }
+      }
+    },
+    "Not available yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas encore disponible."
+          }
+        }
+      }
+    },
+    "Hour by hour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure par heure"
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle"
+          }
+        }
+      }
+    },
+    "Correction": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correction"
+          }
+        }
+      }
+    },
+    "Shown": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiché"
+          }
+        }
+      }
+    },
+    "Model is the raw output of the local models. Correction is what the station adds from its own history. Shown is the forecast you see.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Modèle » est le résultat brut des modèles locaux. « Correction » est ce que la station ajoute d'après son propre historique. « Affiché » est la prévision que vous voyez."
+          }
+        }
+      }
+    },
+    "How accurate it has been": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sa précision jusqu'ici"
+          }
+        }
+      }
+    },
+    "Temperature, %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Température, %@"
+          }
+        }
+      }
+    },
+    "off by %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "écart de %@"
+          }
+        }
+      }
+    },
+    "“Same as now” is off by %@  ·  %lld hours checked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Comme maintenant » a un écart de %@  ·  %lld heures vérifiées"
+          }
+        }
+      }
+    },
+    "%lld hours checked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld heures vérifiées"
+          }
+        }
+      }
+    },
+    "Rain, when it was unlikely": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie, quand elle était peu probable"
+          }
+        }
+      }
+    },
+    "rain fell %lld%% of the time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "la pluie est tombée %lld %% du temps"
+          }
+        }
+      }
+    },
+    "Each score compares one forecast hour with the station's reading for that hour. Lower is better.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque score compare une heure de prévision au relevé de la station pour cette heure. Plus c'est bas, mieux c'est."
+          }
+        }
+      }
+    },
+    "How it works": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment ça marche"
+          }
+        }
+      }
+    },
+    "How this forecast was made": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment cette prévision a été calculée"
+          }
+        }
+      }
+    },
+    "Inputs, corrections and accuracy, hour by hour": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données, corrections et précision, heure par heure"
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accueil"
+          }
+        }
+      }
+    },
+    "Station": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Station"
+          }
+        }
+      }
+    },
+    "UV & Solar": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UV et soleil"
+          }
+        }
+      }
+    },
+    "Indoor": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intérieur"
+          }
+        }
+      }
+    },
+    "The station reads temperature, humidity, pressure, wind and rain every minute.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La station relève la température, l'humidité, la pression, le vent et la pluie chaque minute."
+          }
+        }
+      }
+    },
+    "A Kalman filter smooths those readings into the current state, so one odd reading does not move the forecast.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un filtre de Kalman lisse ces relevés pour établir l'état actuel : un relevé aberrant ne déplace donc pas la prévision."
+          }
+        }
+      }
+    },
+    "Local models, trained on airport observations, predict how the weather will change over the next 24 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des modèles locaux, entraînés sur des observations d'aéroport, prévoient l'évolution du temps sur les 24 prochaines heures."
+          }
+        }
+      }
+    },
+    "The station then corrects each hour by what it has learned from its own past forecasts. Corrections are kept for each 3-hour part of the day and each forecast range.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La station corrige ensuite chaque heure d'après ce qu'elle a appris de ses propres prévisions passées. Les corrections sont conservées pour chaque tranche de 3 heures de la journée et chaque échéance."
+          }
+        }
+      }
+    },
+    "Corrections learn fastest in the first two weeks, then settle to a slower rate so one bad day cannot throw them off.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les corrections apprennent plus vite pendant les deux premières semaines, puis ralentissent pour qu'une mauvaise journée ne les fausse pas."
+          }
+        }
+      }
+    },
+    "Each correction is capped at 3 °C, so a faulty sensor cannot push the forecast far.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque correction est plafonnée à 3 °C, pour qu'un capteur défaillant ne puisse pas fausser la prévision."
+          }
+        }
+      }
+    },
+    "Humidity comes from the forecast temperature and dew point. Rain chance is adjusted by what has happened at this station.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'humidité découle de la température et du point de rosée prévus. La probabilité de pluie est ajustée selon ce qui s'est passé à cette station."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

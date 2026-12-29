@@ -54,6 +54,11 @@ def init_tables(conn):
         );
         """
     )
+    for column in ("raw_temp REAL", "correction REAL"):
+        try:
+            conn.execute(f"ALTER TABLE forecast_hours ADD COLUMN {column}")
+        except sqlite3.OperationalError:
+            pass  # already added
     conn.commit()
 
 
@@ -108,9 +113,11 @@ def store(conn, issue, now, hourly, daily):
     for h in hourly:
         target = int(now) + h.hours_ahead * 3600
         conn.execute(
-            "INSERT INTO forecast_hours VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO forecast_hours (issue_ts, target_ts, hours_ahead, condition, temp, humidity, pressure, "
+            "precip_prob, precip_amt, wind, bearing, raw_temp, correction) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (issue, target, h.hours_ahead, h.condition, h.temperature, h.humidity, h.pressure,
-             h.precipitation_probability, h.precipitation_amount, h.wind_speed, h.wind_bearing),
+             h.precipitation_probability, h.precipitation_amount, h.wind_speed, h.wind_bearing,
+             h.raw_temperature, h.temperature_correction),
         )
     for d in daily:
         conn.execute(
