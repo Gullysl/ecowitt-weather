@@ -39,6 +39,10 @@ BUCKETS = ((1, 3), (4, 6), (7, 12), (13, 24))
 DAY_PARTS = 8  # temperature bias per 3 h of solar time
 
 SHIFT_RATE = 0.01  # per hour of verified forecasts
+# A new station can start far from the models (a cold bias of 1-2 C is common), so the
+# temperature rate starts fast and eases to SHIFT_RATE over the first two weeks of verified hours.
+SHIFT_RATE_START = 0.3
+SHIFT_SETTLE_HOURS = 336
 SCALE_RATE = 0.005
 LOGIT_RATE = 0.02
 DAILY_RATE = 0.03  # per verified day
@@ -87,8 +91,13 @@ class Recalibrator:
         self.day_shift: dict[str, list[float]] = {"tmax": [0.0, 0.0], "tmin": [0.0, 0.0]}
         self.day_logit: list[float] = [0.0, 0.0]
         self.verified = 0
+        self.temp_verified = 0
 
     # -- apply -------------------------------------------------------------
+
+    def _shift_rate(self) -> float:
+        left = max(0.0, 1.0 - self.temp_verified / SHIFT_SETTLE_HOURS)
+        return SHIFT_RATE + (SHIFT_RATE_START - SHIFT_RATE) * left
 
     def hourly(self, target: str, lead: int, raw: float, solar_hour: float) -> float:
         """Corrected hourly forecast for an hour at ``solar_hour`` (``raw`` = the model's)."""
@@ -124,7 +133,9 @@ class Recalibrator:
             row = self.shift[target][i]
             k = _part(solar_hour)
             err = observed - (raw + row[k])
-            row[k] = _clamp(row[k] + _per_update(SHIFT_RATE, lead) * err, -MAX_SHIFT_C, MAX_SHIFT_C)
+            row[k] = _clamp(row[k] + _per_update(self._shift_rate(), lead) * err, -MAX_SHIFT_C, MAX_SHIFT_C)
+            if target == "t":
+                self.temp_verified += 1
         elif target == "ws":
             if raw > 0.5:  # calm hours say nothing about scale
                 gap = observed / raw - self.scale[i]
@@ -156,6 +167,7 @@ class Recalibrator:
             "day_shift": self.day_shift,
             "day_logit": self.day_logit,
             "verified": self.verified,
+            "temp_verified": self.temp_verified,
         }
 
     def load(self, data: Any) -> None:
@@ -178,3 +190,4 @@ class Recalibrator:
         self.shift, self.scale, self.logit = shift, scale, logit
         self.day_shift, self.day_logit = day_shift, day_logit
         self.verified = int(data.get("verified", 0))
+        self.temp_verified = int(data.get("temp_verified", 0))

@@ -3,6 +3,9 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## Server (Pi), not an app release
+- Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
+
 ## 1.4.2 (build 30)
 - The day summary starts with a capital letter in both English and French.
 
