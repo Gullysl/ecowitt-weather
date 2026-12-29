@@ -1,1 +1,1 @@
-{"version": "1.3.9", "build": 22, "notes": "Station location from server; sunrise and sunset use it"}
+{"version": "1.3.11", "build": 24, "notes": "Redesigned widgets: sun-based sky, 12-hour trend, status dots"}

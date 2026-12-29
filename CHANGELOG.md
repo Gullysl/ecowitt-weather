@@ -3,6 +3,14 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.3.11 (build 24)
+- Widgets redesigned. The sky colour follows the sun at the station, as in the app, and updates through the day.
+- Medium widget shows the next 12 hours as a temperature trend, with rain timing and station status.
+- Lock Screen circular widget shows the temperature on a gauge.
+- Status dot shows green (live), orange (console battery low) or red (station offline).
+- Widget gallery preview shows sample readings.
+- Sun and sky colour code moved to `app/Shared` so the widget and app use the same calculation.
+
 ## 1.3.10 (build 23)
 - Widget fix: the widget's Info.plist was generated without its `NSExtension` entry, so iOS never
   registered the widget. The properties are now defined in `app/project.yml`.
