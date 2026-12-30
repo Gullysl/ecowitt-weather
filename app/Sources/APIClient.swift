@@ -78,6 +78,10 @@ struct APIClient {
         try JSONDecoder().decode(DailyList.self, from: try await request("/api/daily?days=\(days)"))
     }
 
+    func records(_ range: HistoryRange = .all) async throws -> StationRecords {
+        try JSONDecoder().decode(StationRecords.self, from: try await request("/api/records?range=\(range.rawValue)"))
+    }
+
     func status() async throws -> ServerStatus {
         try JSONDecoder().decode(ServerStatus.self, from: try await request("/api/status"))
     }

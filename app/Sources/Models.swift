@@ -192,6 +192,23 @@ struct DailyList: Codable {
     let days: [DailyDay]
 }
 
+struct RecordExtreme: Codable {
+    let value: Double
+    let ts: Int
+}
+
+struct MetricRecord: Codable {
+    let high: RecordExtreme?
+    let low: RecordExtreme?
+}
+
+struct StationRecords: Codable {
+    let range: String
+    let from: Int?
+    let to: Int?
+    let records: [String: MetricRecord]
+}
+
 struct ServerStatus: Codable {
     let ts: Int
     let last_reading_ts: Int?

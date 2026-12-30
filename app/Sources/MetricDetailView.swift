@@ -31,6 +31,7 @@ struct MetricDetailView: View {
     @AppStorage(DisplayKey.windDirection) private var windDirection = "words"
     @State private var range: HistoryRange = .day
     @State private var history: History?
+    @State private var records: StationRecords?
     @State private var loadError: String?
     @State private var showInfo = false
 
@@ -53,6 +54,10 @@ struct MetricDetailView: View {
                 ForEach(HistoryRange.allCases) { Text($0.label).tag($0) }
             }
             .pickerStyle(.segmented)
+
+            if let records, records.range == range.rawValue {
+                recordsCard(records)
+            }
 
             if let loadError {
                 Text(loadError).font(.footnote).foregroundStyle(.orange)
@@ -172,6 +177,27 @@ struct MetricDetailView: View {
         }
     }
 
+    @ViewBuilder
+    private func recordsCard(_ r: StationRecords) -> some View {
+        let entries = RecordEntries.forKind(r, kind: kind, units: units)
+        if !entries.isEmpty {
+            Card {
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(alignment: .firstTextBaseline) {
+                        Label(L10n.tr("Records"), systemImage: "trophy")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.white.opacity(0.7))
+                        Spacer()
+                        Text(range.label)
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.7))
+                    }
+                    RecordGrid(entries: entries)
+                }
+            }
+        }
+    }
+
     private func insightCard(_ i: Insight) -> some View {
         Card {
             HStack(alignment: .top, spacing: 12) {
@@ -273,6 +299,9 @@ struct MetricDetailView: View {
             if range == requested {
                 history = value
                 loadError = nil
+            }
+            if let rec = try? await client.records(requested), range == requested {
+                records = rec
             }
         } catch APIError.cancelled {
         } catch {

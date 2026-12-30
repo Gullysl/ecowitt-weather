@@ -32,6 +32,7 @@ CONTRACTS = [
                     "array_low_readings_24h", "array_samples_24h", "readings_24h", "readings", "first_ts"], {}),
     ("/api/verify?hours=24", ["hours", "points"], {"points": ["t", "lead_hours", "forecast_c", "measured_c"]}),
     ("/api/daily?days=30", ["days"], {"days": ["date", "readings", "complete"]}),
+    ("/api/records?range=all", ["range", "from", "to", "records"], {}),
     ("/api/status", ["ts", "readings_total", "database_bytes", "disk_free_bytes", "disk_total_bytes", "load_1m",
                      "qnh_factor"], {}),
     ("/api/app/manifest", ["version", "build", "ipa_url"], {}),

@@ -4170,6 +4170,206 @@
           }
         }
       }
+    },
+    "Weather records": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records météo"
+          }
+        }
+      }
+    },
+    "All-time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis le début"
+          }
+        }
+      }
+    },
+    "Since %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depuis le %@"
+          }
+        }
+      }
+    },
+    "Records": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records"
+          }
+        }
+      }
+    },
+    "Hottest": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus chaud"
+          }
+        }
+      }
+    },
+    "Coldest": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus froid"
+          }
+        }
+      }
+    },
+    "Highest humidity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité la plus haute"
+          }
+        }
+      }
+    },
+    "Lowest humidity": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité la plus basse"
+          }
+        }
+      }
+    },
+    "Highest pressure": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression la plus haute"
+          }
+        }
+      }
+    },
+    "Lowest pressure": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression la plus basse"
+          }
+        }
+      }
+    },
+    "Strongest gust": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rafale la plus forte"
+          }
+        }
+      }
+    },
+    "Most rain in a day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus de pluie en un jour"
+          }
+        }
+      }
+    },
+    "Heaviest rain rate": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie la plus intense"
+          }
+        }
+      }
+    },
+    "Highest UV": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UV le plus élevé"
+          }
+        }
+      }
+    },
+    "Peak solar": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rayonnement solaire max."
+          }
+        }
+      }
+    },
+    "Warmest indoors": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus chaud à l'intérieur"
+          }
+        }
+      }
+    },
+    "Coolest indoors": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus frais à l'intérieur"
+          }
+        }
+      }
+    },
+    "Most humid inside": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air intérieur le plus humide"
+          }
+        }
+      }
+    },
+    "Driest inside": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air intérieur le plus sec"
+          }
+        }
+      }
+    },
+    "No records yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun record pour l'instant."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -9,6 +9,7 @@ struct HistoryView: View {
     @AppStorage(UnitKey.rain) private var rainUnit = RainUnit.inches.rawValue
 
     @State private var daily: [DailyDay] = []
+    @State private var records: StationRecords?
 
     private var units: Units {
         Units(temp: tempUnit, pressure: pressureUnit, wind: windUnit, rain: rainUnit)
@@ -24,6 +25,7 @@ struct HistoryView: View {
             WeatherPage(title: "History", condition: store.skyCondition, isRoot: true, onRefresh: {
                 await store.loadHistory()
                 await loadDaily()
+                await loadRecords()
             }) {
                 Picker("Range", selection: Binding(
                     get: { store.range },
@@ -38,6 +40,9 @@ struct HistoryView: View {
                     .foregroundStyle(.white.opacity(0.7))
                     .frame(maxWidth: .infinity, alignment: .leading)
 
+                if let records {
+                    recordsCard(records)
+                }
                 dailyCard
                 if let h = store.history, !h.points.isEmpty {
                     MetricChart(title: "Temperature", unit: temp.rawValue, color: .orange,
@@ -66,7 +71,10 @@ struct HistoryView: View {
                     }
                 }
             }
-            .task { await loadDaily() }
+            .task {
+                await loadDaily()
+                await loadRecords()
+            }
         }
     }
 
@@ -81,8 +89,6 @@ struct HistoryView: View {
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.8))
                 } else {
-                    recordsRow
-                    Divider().overlay(Color.white.opacity(0.2))
                     ForEach(daily) { d in
                         HStack(alignment: .firstTextBaseline) {
                             Text(dayLabel(d.date) + (d.complete ? "" : " *"))
@@ -103,25 +109,33 @@ struct HistoryView: View {
         }
     }
 
-    private var recordsRow: some View {
-        let highs = daily.compactMap(\.high_c)
-        let lows = daily.compactMap(\.low_c)
-        let gusts = daily.compactMap(\.gust_mph)
-        let rains = daily.compactMap(\.rain_in)
-        return HStack(alignment: .top, spacing: 14) {
-            recordCell("Highest", highs.max().map { units.tempC($0) } ?? "—")
-            recordCell("Lowest", lows.min().map { units.tempC($0) } ?? "—")
-            recordCell("Strongest gust", gusts.max().map { units.windMph($0) } ?? "—")
-            recordCell("Most rain", rains.max().map { units.rainInches($0) } ?? "—")
+    private func recordsCard(_ r: StationRecords) -> some View {
+        let entries = RecordEntries.all(r, units: units)
+        return Card {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .firstTextBaseline) {
+                    Label(L10n.tr("Weather records"), systemImage: "trophy")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.7))
+                    Spacer()
+                    Text(L10n.tr("All-time"))
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
+                }
+                if let from = r.from {
+                    Text(L10n.tr("Since %@", RecordEntries.day(from)))
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
+                }
+                if entries.isEmpty {
+                    Text(L10n.tr("No records yet."))
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.8))
+                } else {
+                    RecordGrid(entries: entries)
+                }
+            }
         }
-    }
-
-    private func recordCell(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.caption).foregroundStyle(.white.opacity(0.7))
-            Text(value).font(.subheadline.weight(.semibold)).minimumScaleFactor(0.7).lineLimit(1)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func dayLabel(_ iso: String) -> String {
@@ -139,6 +153,14 @@ struct HistoryView: View {
         let client = APIClient(baseURL: config.baseURL, token: config.token)
         if let list = try? await client.daily(days: 30) {
             daily = list.days
+        }
+    }
+
+    private func loadRecords() async {
+        let config = ServerConfig.load()
+        let client = APIClient(baseURL: config.baseURL, token: config.token)
+        if let value = try? await client.records(.all) {
+            records = value
         }
     }
 

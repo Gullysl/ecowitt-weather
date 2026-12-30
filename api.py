@@ -400,6 +400,58 @@ def verify(conn, hours):
     return {"hours": hours, "points": points}
 
 
+# (metric column, whether a low record makes sense)
+RECORD_METRICS = [
+    ("temp_out_f", True),
+    ("feels_f", True),
+    ("dew_f", True),
+    ("hum_out", True),
+    ("pressure_inhg", True),
+    ("wind_mph", True),
+    ("gust_mph", True),
+    ("solar_wm2", True),
+    ("uvi", True),
+    ("temp_in_f", True),
+    ("hum_in", True),
+    ("rain_rate", False),
+    ("rain_daily", False),
+]
+
+
+def records(conn, range_key):
+    """All-time (or in-range) station records with when each was set."""
+    span, _ = RANGES[range_key]
+    data = {"range": range_key, "from": None, "to": None, "records": {}}
+    to_ts = conn.execute("SELECT MAX(ts) FROM readings").fetchone()[0]
+    if to_ts is None:
+        return data
+    start = None if span is None else to_ts - span
+    row = conn.execute("SELECT MIN(ts) FROM readings" + ("" if start is None else " WHERE ts >= ?"),
+                       () if start is None else (start,)).fetchone()
+    data["from"] = row[0]
+    data["to"] = to_ts
+    for metric, has_low in RECORD_METRICS:
+        where = f"{metric} IS NOT NULL" + ("" if start is None else " AND ts >= ?")
+        args = () if start is None else (start,)
+        high = conn.execute(
+            f"SELECT ts, MAX({metric}) FROM readings WHERE {where}", args
+        ).fetchone()
+        entry = {}
+        if high[1] is not None:
+            scale = QNH_FACTOR if metric == "pressure_inhg" else 1
+            entry["high"] = {"value": high[1] * scale, "ts": high[0]}
+        if has_low:
+            low = conn.execute(
+                f"SELECT ts, MIN({metric}) FROM readings WHERE {where}", args
+            ).fetchone()
+            if low[1] is not None:
+                scale = QNH_FACTOR if metric == "pressure_inhg" else 1
+                entry["low"] = {"value": low[1] * scale, "ts": low[0]}
+        if entry:
+            data["records"][metric] = entry
+    return data
+
+
 def daily(conn, days):
     """One row per local calendar day, newest first."""
     rows = conn.execute(
@@ -513,6 +565,11 @@ class Handler(BaseHTTPRequestHandler):
             if url.path == "/api/daily":
                 days = min(max(int(query.get("days", ["30"])[0]), 1), 365)
                 return self._send(200, daily(conn, days))
+            if url.path == "/api/records":
+                rng = query.get("range", ["all"])[0]
+                if rng not in RANGES:
+                    return self._send(400, {"error": "range must be one of " + ", ".join(RANGES)})
+                return self._send(200, records(conn, rng))
             if url.path == "/api/status":
                 return self._send(200, health(conn))
             if url.path == "/api/history":

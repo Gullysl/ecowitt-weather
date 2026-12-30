@@ -6,6 +6,12 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.9 (build 37)
+- New Weather records card in History showing all-time highs and lows (temperature, humidity, pressure, wind and gust, daily rain and rain rate, UV and solar, indoors) with the date and time each was set.
+- Tapping into any variable (Temperature, Wind, Pressure, Humidity, Rain, UV & Solar, Indoor) now shows its records for the selected range, updating with the 1D/1W/1M/1Y/All picker.
+- New server endpoint `/api/records?range=all` (or 1d/7d/30d/1y) returns each record with its timestamp.
+- French translations for the new records labels.
+
 ## 1.4.8 (build 36)
 - New Snow alert: fires when snow or sleet is falling at the station now, or when the latest forecast puts snow/sleet at or above the chosen chance threshold (default 50%) in the next 24 hours. It gets through quiet hours like Frost, has a 6-hour cooldown, and can be changed or turned off in Alerts.
 - Morning summary says "Snow likely from…" when the expected precipitation is wintry.
