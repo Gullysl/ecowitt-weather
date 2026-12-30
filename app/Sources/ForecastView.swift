@@ -226,15 +226,19 @@ struct ForecastView: View {
                 Chart(hours) { h in
                     BarMark(
                         x: .value("Time", Date(timeIntervalSince1970: TimeInterval(h.target_ts))),
-                        y: .value("Chance", h.precip_prob)
+                        y: .value("Chance", h.precip_prob),
+                        width: .fixed(7)
                     )
-                    .foregroundStyle(.cyan.gradient)
+                    .foregroundStyle(
+                        LinearGradient(colors: [.cyan, .cyan.opacity(0.55)],
+                                       startPoint: .top, endPoint: .bottom)
+                    )
                     .cornerRadius(3)
                 }
                 .chartYScale(domain: 0...100)
                 .chartYAxis {
                     AxisMarks(position: .leading, values: [0, 50, 100]) { value in
-                        AxisGridLine().foregroundStyle(.white.opacity(0.2))
+                        AxisGridLine().foregroundStyle(.white.opacity(0.15))
                         AxisValueLabel { if let v = value.as(Int.self) { Text("\(v)%") } }
                     }
                 }

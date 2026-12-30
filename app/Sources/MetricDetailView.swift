@@ -81,11 +81,18 @@ struct MetricDetailView: View {
         let rate = store.current?.rain_rate ?? 0
         let raining = rate > 0
         let source = store.recentHistory ?? history
-        let bars: [(date: Date, value: Double)] = (source?.points ?? []).compactMap { p in
-            guard let r = p.metrics["rain_rate"]?.avg, r > 0 else { return nil }
-            return (Date(timeIntervalSince1970: TimeInterval(p.t)), units.rain.convert(r))
+        let now = Date()
+        let start = now.addingTimeInterval(-24 * 3600)
+        // Combine the 5-minute readings into one bar per hour: the peak rate seen in that hour.
+        var hourlyPeak: [Int: Double] = [:]
+        for p in source?.points ?? [] {
+            guard let r = p.metrics["rain_rate"]?.avg, r > 0 else { continue }
+            let hour = (p.t / 3600) * 3600
+            hourlyPeak[hour] = max(hourlyPeak[hour] ?? 0, r)
         }
-        let hoursAgo = Date().addingTimeInterval(-24 * 3600)
+        let bars: [(date: Date, value: Double)] = hourlyPeak.keys.sorted().map { hour in
+            (Date(timeIntervalSince1970: TimeInterval(hour)), units.rain.convert(hourlyPeak[hour] ?? 0))
+        }
         return Card {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -116,16 +123,20 @@ struct MetricDetailView: View {
                         ForEach(Array(bars.enumerated()), id: \.offset) { _, bar in
                             BarMark(
                                 x: .value("Time", bar.date),
-                                y: .value("Rate", bar.value)
+                                y: .value("Rate", bar.value),
+                                width: .fixed(7)
                             )
-                            .foregroundStyle(Color.cyan.gradient)
-                            .cornerRadius(2)
+                            .foregroundStyle(
+                                LinearGradient(colors: [.cyan, .cyan.opacity(0.55)],
+                                               startPoint: .top, endPoint: .bottom)
+                            )
+                            .cornerRadius(3)
                         }
                     }
-                    .chartXScale(domain: hoursAgo...Date().addingTimeInterval(300))
+                    .chartXScale(domain: start...now.addingTimeInterval(1800))
                     .chartYAxis {
-                        AxisMarks(position: .leading) { value in
-                            AxisGridLine().foregroundStyle(.white.opacity(0.2))
+                        AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
+                            AxisGridLine().foregroundStyle(.white.opacity(0.15))
                             AxisValueLabel {
                                 if let v = value.as(Double.self) {
                                     Text(String(format: "%.\(units.rain.digits + 1)f", v))
@@ -139,7 +150,7 @@ struct MetricDetailView: View {
                         }
                     }
                     .frame(height: 120)
-                    Text(L10n.tr("Bars show how hard rain was falling. No bar means it was dry."))
+                    Text(L10n.tr("Bars show the highest rain rate in each hour. No bar means it was dry."))
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 }

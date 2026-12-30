@@ -6,6 +6,10 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.10 (build 38)
+- Cleaner rain charts: the 24-hour rain card now draws one consistent bar per hour (peak rate in that hour) instead of 5-minute slivers, and both rain bar charts use evenly sized rounded bars with a softer fill and less cluttered axes.
+- French translation for the updated rain chart caption.
+
 ## 1.4.9 (build 37)
 - New Weather records card in History showing all-time highs and lows (temperature, humidity, pressure, wind and gust, daily rain and rain rate, UV and solar, indoors) with the date and time each was set.
 - Tapping into any variable (Temperature, Wind, Pressure, Humidity, Rain, UV & Solar, Indoor) now shows its records for the selected range, updating with the 1D/1W/1M/1Y/All picker.

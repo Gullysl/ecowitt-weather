@@ -4370,6 +4370,16 @@
           }
         }
       }
+    },
+    "Bars show the highest rain rate in each hour. No bar means it was dry.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les barres montrent la pluie la plus intense de chaque heure. Aucune barre signifie qu'il n'a pas plu."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
