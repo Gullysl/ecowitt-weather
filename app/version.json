@@ -1,1 +1,1 @@
-{"version": "1.4.5", "build": 33, "notes": "Station pressure by default, current-condition fix, no sun background, faster updates, rain chart"}
+{"version": "1.4.6", "build": 34, "notes": "Forecast early-hour damping, rain accuracy fixed, aligned forecast hours, equal tile sizes"}

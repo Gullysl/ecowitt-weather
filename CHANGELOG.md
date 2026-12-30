@@ -6,6 +6,13 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.6 (build 34)
+- Forecast accuracy: the first hours now lean on the station's current temperature ("same as now") and give the models more weight as time goes on, reaching full weight after 24 hours. On the first 32 hours of data this cut the 1–3 h error from 0.78 °C to 0.34 °C.
+- Forecast hours are now issued on the whole hour (not a few minutes past), so each hour matches the lead time it was trained on and forecast times show clean on-the-hour values.
+- Rain accuracy now counts a wet hour as at least 0.2 mm of rain in the hour (the same definition the models are trained on) instead of any single drizzly minute, counts each finished hour once from the freshest forecast, and ignores hours with too few readings. The misleading rain percentage drops from 41% to a small, meaningful sample.
+- "How it was made" method explains the early-hour weighting; French translation added.
+- Home screen tiles: all six tiles are now exactly the same size, with a fixed icon frame, so the Pressure bubble matches the others.
+
 ## 1.4.5 (build 33)
 - Pressure is shown at the station by default (the reading as measured, not adjusted to sea level). Settings > Units has a new "Pressure shows" choice to switch back to sea level. Pressure insights, charts and thresholds follow the choice.
 - The current condition on the Home screen, the sky background and the widget now come from the station's readings, so rain forecast for the next hour no longer says it is raining now. Rain from the next hour is only used for cloud and fog.

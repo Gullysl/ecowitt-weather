@@ -1,5 +1,6 @@
 import json
 import os
+from bisect import bisect_left
 import shutil
 import sqlite3
 import sys
@@ -103,6 +104,7 @@ def forecast(conn):
 
 METHOD = [
     "The station reads temperature, humidity, pressure, wind and rain every minute.",
+    "For the first hours the forecast leans on the station's current reading, then gives the models more weight, reaching full weight after 24 hours.",
     "A Kalman filter smooths those readings into the current state, so one odd reading does not move the forecast.",
     "Local models, trained on airport observations, predict how the weather will change over the next 24 hours.",
     "The station then corrects each hour by what it has learned from its own past forecasts. Corrections are kept for each 3-hour part of the day and each forecast range.",
@@ -188,6 +190,42 @@ def explain(conn):
     }
 
 
+WET_HOUR_MM = 0.2  # the model's definition of a wet hour
+WET_HOUR_MINUTES = 30  # readings needed in an hour before it can be judged
+
+
+def rain_hours(conn, hours):
+    """Rain (mm) and reading count in each hour's window [hour - 30 min, hour + 30 min).
+
+    The models learn a wet hour from the same window; rain is the sum of each positive
+    increase of the gauge's daily total (a midnight reset is ignored).  A gap over
+    3 minutes between readings is skipped, so rain missed while the station was offline
+    is not blamed on one hour.
+    """
+    if not hours:
+        return {}
+    lo, hi = min(hours) - 1800, max(hours) + 1800
+    rows = conn.execute(
+        "SELECT ts, rain_daily FROM readings WHERE ts BETWEEN ? AND ? ORDER BY ts",
+        (lo - 300, hi),
+    ).fetchall()
+    times, prefix = [], [0.0]
+    prev_ts = prev_val = None
+    for ts, val in rows:
+        delta = 0.0
+        if val is not None and prev_val is not None and 0 < ts - prev_ts <= 180 and val > prev_val:
+            delta = (val - prev_val) * 25.4
+        prev_ts, prev_val = ts, val
+        times.append(ts)
+        prefix.append(prefix[-1] + delta)
+    out = {}
+    for hour in hours:
+        a = bisect_left(times, hour - 1800)
+        b = bisect_left(times, hour + 1800)
+        out[hour] = (prefix[b] - prefix[a], b - a)
+    return out
+
+
 def accuracy(conn):
     """Scores each forecast once per target hour, against one measurement per target hour.
 
@@ -257,7 +295,35 @@ def accuracy(conn):
             if hit:
                 wet += 1
         rain[label] = {"hours": n, "rain_happened_pct": round(100 * wet / n) if n else None}
-    return {"temperature": temp, "rain": rain, "scored_hours_note": "one score per forecast target hour"}
+
+    # Rain is judged as the model defines a wet hour: at least 0.2 mm in the hour's
+    # window around the hour, not a single drizzly minute.  One forecast per finished
+    # hour: the freshest issue.  Targets are snapped to the whole hour so rows written
+    # with a few seconds' offset still count once.
+    latest = {}
+    for target, issue, prob in conn.execute(
+        "SELECT target_ts, issue_ts, precip_prob FROM forecast_hours "
+        "WHERE precip_prob IS NOT NULL AND target_ts + 1800 <= ? ORDER BY issue_ts",
+        (now,),
+    ):
+        hour = ((target + 1800) // 3600) * 3600
+        if hour + 1800 <= now:
+            latest[hour] = prob
+    windows = rain_hours(conn, list(latest))
+    scored = []
+    for hour, prob in latest.items():
+        mm, n = windows[hour]
+        if n >= WET_HOUR_MINUTES:
+            scored.append((prob, mm >= WET_HOUR_MM))
+    for label, lo, hi in [("likely", 50, 100), ("unlikely", 0, 49)]:
+        group = [wet for prob, wet in scored if lo <= prob <= hi]
+        rain[label] = {"hours": len(group), "rain_happened_pct": round(100 * sum(group) / len(group)) if group else None}
+    return {
+        "temperature": temp,
+        "rain": rain,
+        "scored_hours_note": "one score per forecast target hour",
+        "rain_definition": "a wet hour has at least 0.2 mm of rain (at least 30 minutes of readings)",
+    }
 
 
 def stats(conn):

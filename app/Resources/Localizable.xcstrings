@@ -4070,6 +4070,16 @@
           }
         }
       }
+    },
+    "For the first hours the forecast leans on the station's current reading, then gives the models more weight, reaching full weight after 24 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pendant les premières heures, la prévision s'appuie sur la mesure actuelle de la station, puis donne de plus en plus de poids aux modèles, jusqu'à leur poids complet après 24 heures."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

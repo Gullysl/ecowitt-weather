@@ -217,10 +217,18 @@ struct NowView: View {
     private func tile(_ kind: DetailKind, _ title: String, _ value: String, _ sub: String, _ icon: String, arrow: Double? = nil) -> some View {
         NavigationLink(destination: MetricDetailView(kind: kind, store: store)) {
             Card {
+                // Every tile has the same fixed rows, so all six bubbles are exactly the same
+                // size whatever their icon or how many lines the small print takes.
                 VStack(alignment: .leading, spacing: 6) {
-                    Label(title, systemImage: icon)
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.7))
+                    Label {
+                        Text(title)
+                    } icon: {
+                        Image(systemName: icon)
+                            .frame(width: 18, height: 18)
+                    }
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.7))
+                    .frame(height: 18, alignment: .leading)
                     HStack(spacing: 8) {
                         Text(value)
                             .font(.title.weight(.medium))
@@ -232,9 +240,16 @@ struct NowView: View {
                                 .rotationEffect(.degrees(arrow + 180))
                         }
                     }
+                    .frame(height: 34, alignment: .leading)
                     .foregroundStyle(.white)
-                    Text(sub).font(.caption).foregroundStyle(.white.opacity(0.7)).lineLimit(2)
+                    Text(sub)
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
+                        .lineLimit(2)
+                        .frame(height: 30, alignment: .topLeading)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(height: 94, alignment: .topLeading)
             }
         }
         .buttonStyle(.plain)

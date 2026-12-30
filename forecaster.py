@@ -165,10 +165,13 @@ def main():
                 humidity_now = latest[1] if latest else None
                 if latest and latest[0] is not None:
                     bearing = round((latest[0] + 360) % 360)
-                hourly = forecaster.hours(now, no_tide, SENSORS, bearing, HOURS)
+                # Publish on the whole hour of the issue (not the few minutes after it),
+                # so each hour has the lead it was trained and verified at, and one target
+                # time shared by every issue.
+                hourly = forecaster.hours(issue, no_tide, SENSORS, bearing, HOURS)
                 hour_local = []
                 for h in hourly:
-                    t = datetime.fromtimestamp(now + h.hours_ahead * 3600, TZ)
+                    t = datetime.fromtimestamp(issue + h.hours_ahead * 3600, TZ)
                     hour_local.append((t.date().toordinal(), t.hour))
                 seen = None
                 peaks = todays_observed(hist, datetime.fromtimestamp(now, TZ))
@@ -179,7 +182,7 @@ def main():
                     SENSORS, humidity_now, datetime.fromtimestamp(now, TZ).date().toordinal(),
                     hourly, hour_local, seen,
                 )
-                store(conn, issue, now, hourly, daily)
+                store(conn, issue, issue, hourly, daily)
                 with open(STATE_PATH, "w") as f:
                     json.dump({"recal": forecaster.dump(), "pending": forecaster.dump_pending()}, f)
                 print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} issued {issue} with {len(hourly)} hours", flush=True)
