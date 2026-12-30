@@ -211,6 +211,9 @@ struct ForecastView: View {
                         Divider().overlay(Color.white.opacity(0.2))
                     }
                 }
+                Text(L10n.tr("Rain chance is the chance of rain at some point during the whole day."))
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.7))
             }
         }
     }
@@ -220,7 +223,9 @@ struct ForecastView: View {
         return Card {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("Precipitation chance", icon: "drop.fill")
-                Text(peak >= 10 ? "Up to \(peak)% over the next 24 hours." : "Dry for the next 24 hours.")
+                Text(peak >= 10
+                     ? L10n.tr("Up to %lld%% in any single hour over the next 24 hours.", peak)
+                     : L10n.tr("Dry for the next 24 hours."))
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.8))
                 Chart(hours) { h in
@@ -359,7 +364,12 @@ struct ForecastView: View {
                         }
                         .font(.subheadline)
                     }
-                    Text("Checked against your station. Gets more reliable as more forecasts are checked.")
+                    if let note = a.scored_note {
+                        Text(L10n.tr(note))
+                            .font(.caption)
+                            .foregroundStyle(.white.opacity(0.7))
+                    }
+                    Text(L10n.tr("Checked against your station. Gets more reliable as more forecasts are checked."))
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 } else {

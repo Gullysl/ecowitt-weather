@@ -130,6 +130,8 @@ struct StationStats: Codable {
 struct Accuracy: Codable {
     let temperature: [String: AccuracyBucket]
     let rain: [String: RainBucket]
+    let method_version: Int?
+    let scored_note: String?
 }
 
 struct AppManifest: Decodable {

@@ -6,6 +6,11 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.11 (build 39)
+- Accuracy now scores only forecasts from the current method (versioned from 30 Dec 2026), so pre-blend forecasts no longer drag the short-range score down. The Forecast vs measured chart is cleaned up the same way.
+- Rain wording now makes the difference clear: daily percentages are the chance of rain at some point during the day, while hourly bars show the chance in one hour.
+- French translations for the new accuracy and rain wording.
+
 ## 1.4.10 (build 38)
 - Cleaner rain charts: the 24-hour rain card now draws one consistent bar per hour (peak rate in that hour) instead of 5-minute slivers, and both rain bar charts use evenly sized rounded bars with a softer fill and less cluttered axes.
 - French translation for the updated rain chart caption.

@@ -656,7 +656,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Comparé à votre station. Plus fiable à mesure que davantage de prévisions sont vérifiées."
+            "value": "Vérifié par rapport à votre station. La fiabilité augmente à mesure que les prévisions sont contrôlées."
           }
         }
       }
@@ -966,7 +966,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sec pendant les 24 prochaines heures."
+            "value": "Temps sec pour les prochaines 24 heures."
           }
         }
       }
@@ -4377,6 +4377,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les barres montrent la pluie la plus intense de chaque heure. Aucune barre signifie qu'il n'a pas plu."
+          }
+        }
+      }
+    },
+    "Only forecasts from the current method are scored.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seules les prévisions issues de la méthode actuelle sont évaluées."
+          }
+        }
+      }
+    },
+    "Rain chance is the chance of rain at some point during the whole day.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le risque de pluie correspond à la probabilité qu'il pleuve à un moment de la journée."
+          }
+        }
+      }
+    },
+    "Up to %lld%% in any single hour over the next 24 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu'à %lld%% sur une heure donnée au cours des prochaines 24 heures."
+          }
+        }
+      }
+    },
+    "Model is the forecast before the station's own correction (already weighted toward the current reading in the first 24 hours). Correction is what the station adds from its own history. Shown is the forecast you see.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle correspond à la prévision avant la correction propre à la station (déjà pondérée vers la lecture actuelle pendant les 24 premières heures). Correction est ce que la station ajoute d'après son historique. Affiché est la prévision que vous voyez."
           }
         }
       }

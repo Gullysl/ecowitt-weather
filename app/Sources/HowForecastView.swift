@@ -132,7 +132,7 @@ struct HowForecastView: View {
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(.white)
                 }
-                Text(L10n.tr("Model is the raw output of the local models. Correction is what the station adds from its own history. Shown is the forecast you see."))
+                Text(L10n.tr("Model is the forecast before the station's own correction (already weighted toward the current reading in the first 24 hours). Correction is what the station adds from its own history. Shown is the forecast you see."))
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.7))
             }
@@ -159,6 +159,11 @@ struct HowForecastView: View {
                 if let rain = a.rain["unlikely"] {
                     row(L10n.tr("Rain, when it was unlikely"),
                         rain.rain_happened_pct.map { L10n.tr("rain fell %lld%% of the time", $0) } ?? "—")
+                }
+                if let note = a.scored_note {
+                    Text(L10n.tr(note))
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
                 }
                 Text(L10n.tr("Each score compares one forecast hour with the station's reading for that hour. Lower is better."))
                     .font(.caption)

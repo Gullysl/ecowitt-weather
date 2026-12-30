@@ -32,6 +32,9 @@ HOURS = 24
 SENSORS = Sensors(humidity=True, wind=True, wind_direction=True, rain=True)
 HISTORY_SECONDS = 30 * 86400
 LOOP_SECONDS = 60
+# Bumped when the forecast method changes, so accuracy can score the current method only.
+# 2 = aligned whole-hour issues + early-hour persistence blend.
+FORECAST_VERSION = 2
 
 
 def no_tide(_ts):
@@ -54,7 +57,7 @@ def init_tables(conn):
         );
         """
     )
-    for column in ("raw_temp REAL", "correction REAL"):
+    for column in ("raw_temp REAL", "correction REAL", "model_version INTEGER"):
         try:
             conn.execute(f"ALTER TABLE forecast_hours ADD COLUMN {column}")
         except sqlite3.OperationalError:
@@ -114,10 +117,11 @@ def store(conn, issue, now, hourly, daily):
         target = int(now) + h.hours_ahead * 3600
         conn.execute(
             "INSERT INTO forecast_hours (issue_ts, target_ts, hours_ahead, condition, temp, humidity, pressure, "
-            "precip_prob, precip_amt, wind, bearing, raw_temp, correction) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "precip_prob, precip_amt, wind, bearing, raw_temp, correction, model_version) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (issue, target, h.hours_ahead, h.condition, h.temperature, h.humidity, h.pressure,
              h.precipitation_probability, h.precipitation_amount, h.wind_speed, h.wind_bearing,
-             h.raw_temperature, h.temperature_correction),
+             h.raw_temperature, h.temperature_correction, FORECAST_VERSION),
         )
     for d in daily:
         conn.execute(

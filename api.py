@@ -226,15 +226,29 @@ def rain_hours(conn, hours):
     return out
 
 
+def current_method(conn):
+    """The newest forecast method version stored, or None for databases without the column."""
+    try:
+        row = conn.execute("SELECT MAX(model_version) FROM forecast_hours").fetchone()
+    except sqlite3.OperationalError:
+        return None
+    return None if row is None else row[0]
+
+
 def accuracy(conn):
     """Scores each forecast once per target hour, against one measurement per target hour.
 
+    Only forecasts from the current method version are scored, so old forecasts made before a
+    method change (such as the early-hour persistence blend) do not drag the score down.
     For each lead bucket, a target hour counts once: the earliest issue that forecast it at a
     lead inside the bucket.  The measured value is the mean of readings within 30 minutes of
     the target.  A persistence baseline (the reading closest to when that forecast was issued)
     is scored on the same hours, so the model can be judged against "same as now".
     """
     now = int(time.time())
+    version = current_method(conn)
+    vfilter = "" if version is None else " AND model_version = ?"
+    vargs = () if version is None else (version,)
     buckets = [("1-3h", 1, 3), ("4-6h", 4, 6), ("7-12h", 7, 12), ("13-24h", 13, 24)]
 
     def measured(ts):
@@ -255,10 +269,10 @@ def accuracy(conn):
         rows = conn.execute(
             """
             SELECT target_ts, MIN(issue_ts), temp FROM forecast_hours
-            WHERE hours_ahead BETWEEN ? AND ? AND target_ts <= ?
+            WHERE hours_ahead BETWEEN ? AND ? AND target_ts <= ?{vfilter}
             GROUP BY target_ts
-            """,
-            (lo, hi, now),
+            """.format(vfilter=vfilter),
+            (lo, hi, now) + vargs,
         ).fetchall()
         model_err, persist_err, cached = [], [], {}
         for target, issue, forecast_t in rows:
@@ -281,10 +295,10 @@ def accuracy(conn):
         rows = conn.execute(
             """
             SELECT target_ts, MIN(issue_ts), precip_prob FROM forecast_hours
-            WHERE precip_prob BETWEEN ? AND ? AND target_ts <= ?
+            WHERE precip_prob BETWEEN ? AND ? AND target_ts <= ?{vfilter}
             GROUP BY target_ts
-            """,
-            (lo, hi, now),
+            """.format(vfilter=vfilter),
+            (lo, hi, now) + vargs,
         ).fetchall()
         n = wet = 0
         for target, _, _ in rows:
@@ -303,8 +317,8 @@ def accuracy(conn):
     latest = {}
     for target, issue, prob in conn.execute(
         "SELECT target_ts, issue_ts, precip_prob FROM forecast_hours "
-        "WHERE precip_prob IS NOT NULL AND target_ts + 1800 <= ? ORDER BY issue_ts",
-        (now,),
+        "WHERE precip_prob IS NOT NULL AND target_ts + 1800 <= ?" + vfilter + " ORDER BY issue_ts",
+        (now,) + vargs,
     ):
         hour = ((target + 1800) // 3600) * 3600
         if hour + 1800 <= now:
@@ -321,6 +335,8 @@ def accuracy(conn):
     return {
         "temperature": temp,
         "rain": rain,
+        "method_version": version,
+        "scored_note": "Only forecasts from the current method are scored.",
         "scored_hours_note": "one score per forecast target hour",
         "rain_definition": "a wet hour has at least 0.2 mm of rain (at least 30 minutes of readings)",
     }
@@ -377,13 +393,16 @@ def verify(conn, hours):
     """Forecast against measurement for each hour in the window, using the freshest forecast for each hour."""
     now = int(time.time())
     start = now - hours * 3600
+    version = current_method(conn)
+    vfilter = "" if version is None else " AND model_version = ?"
+    vargs = () if version is None else (version,)
     rows = conn.execute(
         """
         SELECT target_ts, MIN(hours_ahead), temp FROM forecast_hours
-        WHERE target_ts BETWEEN ? AND ?
+        WHERE target_ts BETWEEN ? AND ? AND target_ts % 3600 = 0{vfilter}
         GROUP BY target_ts ORDER BY target_ts
-        """,
-        (start, now),
+        """.format(vfilter=vfilter),
+        (start, now) + vargs,
     ).fetchall()
     points = []
     for target, lead, forecast_t in rows:
