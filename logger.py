@@ -8,7 +8,7 @@ import urllib.parse
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "weather.db")
 ENV_PATH = os.path.join(BASE_DIR, "keys.env")
-POLL_SECONDS = 60
+POLL_SECONDS = 30
 API_URL = "https://api.ecowitt.net/api/v3/device/real_time"
 
 

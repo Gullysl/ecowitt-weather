@@ -29,9 +29,13 @@ struct ContentView: View {
         Task { await store.checkUpdate() }
         while !Task.isCancelled {
             await store.refresh()
-            // The station logs a reading every minute; polling twice a minute keeps the
-            // screen within about half a minute of the latest reading.
-            try? await Task.sleep(nanoseconds: 30_000_000_000)
+            // Poll the live reading every 15 seconds; refresh the heavier forecast, charts,
+            // stats and accuracy data every two minutes.
+            for _ in 0..<8 {
+                try? await Task.sleep(nanoseconds: 15_000_000_000)
+                if Task.isCancelled { return }
+                await store.refresh(light: true)
+            }
         }
     }
 }

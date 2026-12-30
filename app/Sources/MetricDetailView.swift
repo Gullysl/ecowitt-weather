@@ -82,7 +82,13 @@ struct MetricDetailView: View {
         let raining = rate > 0
         let source = store.recentHistory ?? history
         let now = Date()
-        let start = now.addingTimeInterval(-24 * 3600)
+        let start = now.addingTimeInterval(-25 * 3600)
+        let end = now.addingTimeInterval(3600)
+        let gridStart = Int(start.timeIntervalSince1970 / (6 * 3600)) * (6 * 3600)
+        let grid = stride(from: gridStart + 6 * 3600,
+                          through: Int(end.timeIntervalSince1970), by: 6 * 3600)
+            .filter { $0 >= Int(start.timeIntervalSince1970) + 7200 && $0 <= Int(end.timeIntervalSince1970) - 7200 }
+            .map { Date(timeIntervalSince1970: TimeInterval($0)) }
         // Combine the 5-minute readings into one bar per hour: the peak rate seen in that hour.
         var hourlyPeak: [Int: Double] = [:]
         for p in source?.points ?? [] {
@@ -133,7 +139,7 @@ struct MetricDetailView: View {
                             .cornerRadius(3)
                         }
                     }
-                    .chartXScale(domain: start...now.addingTimeInterval(1800))
+                    .chartXScale(domain: start...end)
                     .chartYAxis {
                         AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
                             AxisGridLine().foregroundStyle(.white.opacity(0.15))
@@ -145,8 +151,10 @@ struct MetricDetailView: View {
                         }
                     }
                     .chartXAxis {
-                        AxisMarks(values: .stride(by: .hour, count: 6)) { _ in
-                            AxisValueLabel(format: .dateTime.hour())
+                        AxisMarks(values: grid) { value in
+                            if let date = value.as(Date.self) {
+                                AxisValueLabel { Text(hour24(date)) }
+                            }
                         }
                     }
                     .frame(height: 120)
@@ -299,6 +307,12 @@ struct MetricDetailView: View {
                 decimals: decimals
             )
         }
+    }
+
+    private func hour24(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.dateFormat = "HH"
+        return f.string(from: date)
     }
 
     private func load() async {

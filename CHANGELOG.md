@@ -6,6 +6,11 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.12 (build 40)
+- Forecast rain-chance bars now keep the x-axis labels inside the card with extra room at both ends and clean 24-hour labels; the 24-hour rain chart uses the same treatment.
+- Alerts: "Rain imminent" now warns only in the hour before rain arrives (when it is not already raining), with the expected time. The old "Rain starting" alert is off by default and switched off for existing installs.
+- Faster live updates: the app now checks the current reading every 15 seconds and refreshes the heavier data every 2 minutes; the Pi logger polls every 30 seconds so minutes are no longer skipped.
+
 ## 1.4.11 (build 39)
 - Accuracy now scores only forecasts from the current method (versioned from 30 Dec 2026), so pre-blend forecasts no longer drag the short-range score down. The Forecast vs measured chart is cleaned up the same way.
 - Rain wording now makes the difference clear: daily percentages are the chance of rain at some point during the day, while hourly bars show the chance in one hour.

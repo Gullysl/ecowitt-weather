@@ -38,19 +38,29 @@ final class WeatherStore: ObservableObject {
 
     /// Runs the refresh detached from the caller's task so a cancelled pull gesture or a
     /// disappearing view can never abort requests halfway and surface a bogus error.
-    func refresh() async {
+    func refresh(light: Bool = false) async {
         if let existing = refreshTask {
             await existing.value
-            return
+            if light { return }
         }
-        let task = Task { await self.performRefresh() }
+        let task = Task { await self.performRefresh(light: light) }
         refreshTask = task
         await task.value
         refreshTask = nil
     }
 
-    private func performRefresh() async {
+    private func performRefresh(light: Bool = false) async {
         currentFresh = false
+        if light {
+            // Between full refreshes, keep the live reading and last-24h rain/alerts current.
+            async let a: Void = loadCurrent()
+            async let c: Void = loadRecentHistory()
+            _ = await (a, c)
+            WidgetBridge.publish(current: current, forecast: forecast, stats: stats)
+            if currentFresh { evaluateAlerts() }
+            if error == nil { lastUpdated = Date() }
+            return
+        }
         // All independent: run them together so the screen updates as soon as the first reply arrives.
         async let a: Void = loadCurrent()
         async let b: Void = loadHistory()

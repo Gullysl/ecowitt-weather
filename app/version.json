@@ -1,1 +1,1 @@
-{"version": "1.4.11", "build": 39, "notes": "Accuracy scores only current method; clearer daily vs hourly rain chance wording"}
+{"version": "1.4.12", "build": 40, "notes": "Fix clipped forecast rain axis, imminent-rain alert, faster live updates"}

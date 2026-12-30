@@ -79,7 +79,7 @@ struct AlertsView: View {
             guard rule.kind.thresholdUnit != .none else { return nil }
             return "\(rule.kind.title) \(thresholdLabel(rule.kind, rule.threshold))"
         }
-        return "Recommended defaults: " + parts.joined(separator: ", ") + ". Rain starting fires when rain begins after 15 dry minutes."
+        return "Recommended defaults: " + parts.joined(separator: ", ") + ". Rain imminent warns you in the hour before rain arrives, but not once it has started."
     }
 
     @ViewBuilder

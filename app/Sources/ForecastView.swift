@@ -220,6 +220,15 @@ struct ForecastView: View {
 
     private func precipitationCard(_ hours: [ForecastHour]) -> some View {
         let peak = hours.map(\.precip_prob).max() ?? 0
+        let first = hours.map(\.target_ts).min() ?? 0
+        let last = hours.map(\.target_ts).max() ?? 0
+        // Leave room at both ends so the axis labels never get clipped by the card edge.
+        let domainStart = Date(timeIntervalSince1970: TimeInterval(first - 7200))
+        let domainEnd = Date(timeIntervalSince1970: TimeInterval(last + 7200))
+        let grid = stride(from: ((first + 6 * 3600 - 1) / (6 * 3600)) * (6 * 3600),
+                          through: last, by: 6 * 3600)
+            .filter { $0 >= first && $0 <= last }
+            .map { Date(timeIntervalSince1970: TimeInterval($0)) }
         return Card {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("Precipitation chance", icon: "drop.fill")
@@ -240,6 +249,7 @@ struct ForecastView: View {
                     )
                     .cornerRadius(3)
                 }
+                .chartXScale(domain: domainStart...domainEnd)
                 .chartYScale(domain: 0...100)
                 .chartYAxis {
                     AxisMarks(position: .leading, values: [0, 50, 100]) { value in
@@ -248,8 +258,10 @@ struct ForecastView: View {
                     }
                 }
                 .chartXAxis {
-                    AxisMarks(values: .stride(by: .hour, count: 6)) { _ in
-                        AxisValueLabel(format: .dateTime.hour())
+                    AxisMarks(values: grid) { value in
+                        if let date = value.as(Date.self) {
+                            AxisValueLabel { Text(hour24(date)) }
+                        }
                     }
                 }
                 .frame(height: 120)
@@ -405,6 +417,12 @@ struct ForecastView: View {
         let f = DateFormatter()
         f.setLocalizedDateFormatFromTemplate("EEEE")
         return f.string(from: d.date)
+    }
+
+    private func hour24(_ date: Date) -> String {
+        let f = DateFormatter()
+        f.dateFormat = "HH"
+        return f.string(from: date)
     }
 
     private func issuedText(_ issued: Int?) -> String {

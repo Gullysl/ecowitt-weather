@@ -12,7 +12,7 @@ enum AlertKind: String, Codable, CaseIterable, Identifiable {
         case .heat: return "Heat"
         case .wind: return "Strong wind"
         case .heavyRain: return "Heavy rain"
-        case .rainSoon: return "Rain likely soon"
+        case .rainSoon: return "Rain imminent"
         case .rainStarting: return "Rain starting"
         case .pressureDrop: return "Pressure falling fast"
         case .stationOffline: return "Station offline"
@@ -126,7 +126,7 @@ struct AlertSettings: Codable, Equatable {
     static var `default`: AlertSettings {
         AlertSettings(
             rules: AlertKind.allCases.map {
-                AlertRule(kind: $0, enabled: true, threshold: $0.defaultThreshold, cooldownHours: $0.defaultCooldownHours)
+                AlertRule(kind: $0, enabled: $0 != .rainStarting, threshold: $0.defaultThreshold, cooldownHours: $0.defaultCooldownHours)
             },
             quiet: QuietHours(enabled: true, startHour: 22, endHour: 7)
         )
@@ -141,6 +141,8 @@ struct AlertEvent {
 enum AlertStore {
     private static let settingsKey = "alertSettings"
     private static let firedKey = "alertLastFired"
+    private static let versionKey = "alertSettingsVersion"
+    private static let currentVersion = 2
 
     static func load() -> AlertSettings {
         guard let data = UserDefaults.standard.data(forKey: settingsKey),
@@ -150,7 +152,16 @@ enum AlertStore {
         // Keep any new alert kinds that weren't in the saved settings.
         var rules = decoded.rules
         for kind in AlertKind.allCases where !rules.contains(where: { $0.kind == kind }) {
-            rules.append(AlertRule(kind: kind, enabled: true, threshold: kind.defaultThreshold, cooldownHours: kind.defaultCooldownHours))
+            rules.append(AlertRule(kind: kind, enabled: kind != .rainStarting, threshold: kind.defaultThreshold, cooldownHours: kind.defaultCooldownHours))
+        }
+        // Once only: turn off the old "rain has started" alert; rain imminent replaces it.
+        if UserDefaults.standard.integer(forKey: versionKey) < currentVersion {
+            if let i = rules.firstIndex(where: { $0.kind == .rainStarting }) {
+                rules[i].enabled = false
+            }
+            let migrated = AlertSettings(rules: rules, quiet: decoded.quiet)
+            save(migrated)
+            return migrated
         }
         return AlertSettings(rules: rules, quiet: decoded.quiet)
     }
@@ -159,6 +170,7 @@ enum AlertStore {
         if let data = try? JSONEncoder().encode(settings) {
             UserDefaults.standard.set(data, forKey: settingsKey)
         }
+        UserDefaults.standard.set(currentVersion, forKey: versionKey)
     }
 
     static func lastFired(_ kind: AlertKind) -> Date? {
@@ -202,11 +214,13 @@ enum AlertEngine {
             fire(.heavyRain, "Rain at \(String(format: "%.2f", rate)) in/h.")
         }
         let nowTs = Int(now.timeIntervalSince1970)
-        if let f = forecast, let r = rule(.rainSoon), let issued = f.issued, issued > nowTs - 6 * 3600 {
-            let next3 = f.hours.filter { $0.target_ts > nowTs }.prefix(3).map(\.precip_prob).max() ?? 0
-            if Double(next3) >= r.threshold {
-                fire(.rainSoon, "Chance of rain in the next 3 hours: \(next3)%.")
-            }
+        // Rain imminent: only before rain arrives, and only for the next hour.
+        if let f = forecast, let r = rule(.rainSoon), let issued = f.issued, issued > nowTs - 2 * 3600,
+           (current.rain_rate ?? 0) <= 0,
+           let next = f.hours.first(where: { $0.target_ts > nowTs }),
+           next.target_ts <= nowTs + 5400,
+           Double(next.precip_prob) >= r.threshold {
+            fire(.rainSoon, "Rain likely around \(clock(next.target_ts)). Chance \(next.precip_prob)%.")
         }
         if let r = rule(.snow) {
             var message: String?
