@@ -225,9 +225,9 @@ struct ForecastView: View {
         // Leave room at both ends so the axis labels never get clipped by the card edge.
         let domainStart = Date(timeIntervalSince1970: TimeInterval(first - 7200))
         let domainEnd = Date(timeIntervalSince1970: TimeInterval(last + 7200))
-        let grid = stride(from: ((first + 3 * 3600 - 1) / (3 * 3600)) * (3 * 3600),
-                          through: last, by: 3 * 3600)
-            .filter { $0 >= first && $0 <= last }
+        // Anchor the ticks to the first forecast hour, so no bars are left unlabelled
+        // before the first 3-hourly grid line (midnight may fall part-way through).
+        let grid = stride(from: first, through: last, by: 3 * 3600)
             .map { Date(timeIntervalSince1970: TimeInterval($0)) }
         return Card {
             VStack(alignment: .leading, spacing: 10) {

@@ -1,1 +1,1 @@
-{"version": "1.4.13", "build": 41, "notes": "3-hourly rain axis labels and clearer rain accuracy explanation"}
+{"version": "1.4.14", "build": 42, "notes": "Anchor rain chart x-axis labels to first hour"}

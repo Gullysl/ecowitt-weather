@@ -6,6 +6,9 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.14 (build 42)
+- Rain chart x-axis labels now start at the leftmost forecast/rain hour and step every 3 hours from there, instead of snapping to midnight (which left the first bars unlabelled and made 00 look oddly placed).
+
 ## 1.4.13 (build 41)
 - Rain charts now label the x-axis every 3 hours instead of every 6.
 - Rain accuracy now shows both likely (50%+) and unlikely (<50%) hours with checked-hour counts, what counts as a wet hour, and a plain-English verdict on whether the forecast is separating wet from dry hours yet.
