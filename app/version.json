@@ -1,1 +1,1 @@
-{"version": "1.4.12", "build": 40, "notes": "Fix clipped forecast rain axis, imminent-rain alert, faster live updates"}
+{"version": "1.4.13", "build": 41, "notes": "3-hourly rain axis labels and clearer rain accuracy explanation"}

@@ -156,9 +156,27 @@ struct HowForecastView: View {
                         }
                     }
                 }
-                if let rain = a.rain["unlikely"] {
-                    row(L10n.tr("Rain, when it was unlikely"),
-                        rain.rain_happened_pct.map { L10n.tr("rain fell %lld%% of the time", $0) } ?? "—")
+                Divider().overlay(Color.white.opacity(0.2))
+                Text(L10n.tr("Rain"))
+                    .font(.subheadline.weight(.semibold))
+                ForEach(["likely", "unlikely"], id: \.self) { key in
+                    if let b = a.rain[key] {
+                        VStack(alignment: .leading, spacing: 2) {
+                            row(L10n.tr(key == "likely" ? "Rain forecast 50% or more" : "Rain forecast under 50%"),
+                                b.rain_happened_pct.map { L10n.tr("rain fell %lld%% of the time", $0) } ?? "—")
+                            Text(L10n.tr("%lld hours checked", b.hours))
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.7))
+                        }
+                    }
+                }
+                Text(L10n.tr("An hour counts as wet when at least 0.2 mm of rain falls in it. A good rain forecast should show a much higher wet rate for “likely” hours than “unlikely” hours."))
+                    .font(.caption)
+                    .foregroundStyle(.white.opacity(0.8))
+                if let verdict = a.rainVerdict {
+                    Text(L10n.tr(verdict))
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.9))
                 }
                 if let note = a.scored_note {
                     Text(L10n.tr(note))

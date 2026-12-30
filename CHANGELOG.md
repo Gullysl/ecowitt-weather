@@ -6,6 +6,11 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.13 (build 41)
+- Rain charts now label the x-axis every 3 hours instead of every 6.
+- Rain accuracy now shows both likely (50%+) and unlikely (<50%) hours with checked-hour counts, what counts as a wet hour, and a plain-English verdict on whether the forecast is separating wet from dry hours yet.
+- French translations for the new rain accuracy wording.
+
 ## 1.4.12 (build 40)
 - Forecast rain-chance bars now keep the x-axis labels inside the card with extra room at both ends and clean 24-hour labels; the 24-hour rain chart uses the same treatment.
 - Alerts: "Rain imminent" now warns only in the hour before rain arrives (when it is not already raining), with the expected time. The old "Rain starting" alert is off by default and switched off for existing installs.

@@ -132,6 +132,19 @@ struct Accuracy: Codable {
     let rain: [String: RainBucket]
     let method_version: Int?
     let scored_note: String?
+
+    /// Plain-English verdict on whether rain forecasts are separating wet hours from dry ones.
+    var rainVerdict: String? {
+        guard let likely = rain["likely"], let unlikely = rain["unlikely"],
+              let lp = likely.rain_happened_pct, let up = unlikely.rain_happened_pct else { return nil }
+        if likely.hours + unlikely.hours < 48 {
+            return "Too few hours yet — treat this as provisional."
+        }
+        let gap = lp - up
+        if gap >= 20 { return "The forecast is separating wet and dry hours well." }
+        if gap >= 10 { return "It is separating wet and dry hours a little." }
+        return "It is not yet separating wet and dry hours."
+    }
 }
 
 struct AppManifest: Decodable {

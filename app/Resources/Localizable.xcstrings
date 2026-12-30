@@ -3656,7 +3656,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld heures vérifiées"
+            "value": "%lld heures contrôlées"
           }
         }
       }
@@ -4417,6 +4417,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modèle correspond à la prévision avant la correction propre à la station (déjà pondérée vers la lecture actuelle pendant les 24 premières heures). Correction est ce que la station ajoute d'après son historique. Affiché est la prévision que vous voyez."
+          }
+        }
+      }
+    },
+    "Rain forecast under 50%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie prévue à moins de 50 %"
+          }
+        }
+      }
+    },
+    "Too few hours yet — treat this as provisional.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trop peu d'heures pour l'instant — à considérer comme provisoire."
+          }
+        }
+      }
+    },
+    "The forecast is separating wet and dry hours well.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La prévision distingue bien les heures humides des heures sèches."
+          }
+        }
+      }
+    },
+    "It is separating wet and dry hours a little.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle distingue un peu les heures humides des heures sèches."
+          }
+        }
+      }
+    },
+    "It is not yet separating wet and dry hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elle ne distingue pas encore les heures humides des heures sèches."
+          }
+        }
+      }
+    },
+    "An hour counts as wet when at least 0.2 mm of rain falls in it. A good rain forecast should show a much higher wet rate for “likely” hours than “unlikely” hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une heure est considérée comme humide lorsqu'au moins 0,2 mm de pluie y tombe. Une bonne prévision de pluie devrait afficher un taux d'heures humides bien plus élevé pour les heures « probables » que pour les heures « peu probables »."
           }
         }
       }

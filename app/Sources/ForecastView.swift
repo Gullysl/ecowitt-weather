@@ -225,8 +225,8 @@ struct ForecastView: View {
         // Leave room at both ends so the axis labels never get clipped by the card edge.
         let domainStart = Date(timeIntervalSince1970: TimeInterval(first - 7200))
         let domainEnd = Date(timeIntervalSince1970: TimeInterval(last + 7200))
-        let grid = stride(from: ((first + 6 * 3600 - 1) / (6 * 3600)) * (6 * 3600),
-                          through: last, by: 6 * 3600)
+        let grid = stride(from: ((first + 3 * 3600 - 1) / (3 * 3600)) * (3 * 3600),
+                          through: last, by: 3 * 3600)
             .filter { $0 >= first && $0 <= last }
             .map { Date(timeIntervalSince1970: TimeInterval($0)) }
         return Card {
@@ -367,14 +367,32 @@ struct ForecastView: View {
                             .font(.subheadline)
                         }
                     }
-                    if let likely = a.rain["likely"] {
-                        HStack {
-                            Text("Rain forecast 50% or more")
-                            Spacer()
-                            Text(likely.rain_happened_pct.map { "rain \($0)% of the time" } ?? "learning")
-                                .fontWeight(.semibold)
+                    Divider().overlay(Color.white.opacity(0.2))
+                    Text(L10n.tr("Rain"))
+                        .font(.subheadline.weight(.semibold))
+                    ForEach(["likely", "unlikely"], id: \.self) { key in
+                        if let b = a.rain[key] {
+                            VStack(alignment: .leading, spacing: 2) {
+                                HStack {
+                                    Text(L10n.tr(key == "likely" ? "Rain forecast 50% or more" : "Rain forecast under 50%"))
+                                    Spacer()
+                                    Text(b.rain_happened_pct.map { L10n.tr("rain fell %lld%% of the time", $0) } ?? "—")
+                                        .fontWeight(.semibold)
+                                }
+                                Text(L10n.tr("%lld hours checked", b.hours))
+                                    .font(.caption)
+                                    .foregroundStyle(.white.opacity(0.7))
+                            }
+                            .font(.subheadline)
                         }
-                        .font(.subheadline)
+                    }
+                    Text(L10n.tr("An hour counts as wet when at least 0.2 mm of rain falls in it. A good rain forecast should show a much higher wet rate for “likely” hours than “unlikely” hours."))
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.8))
+                    if let verdict = a.rainVerdict {
+                        Text(L10n.tr(verdict))
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(.white.opacity(0.9))
                     }
                     if let note = a.scored_note {
                         Text(L10n.tr(note))

@@ -84,9 +84,9 @@ struct MetricDetailView: View {
         let now = Date()
         let start = now.addingTimeInterval(-25 * 3600)
         let end = now.addingTimeInterval(3600)
-        let gridStart = Int(start.timeIntervalSince1970 / (6 * 3600)) * (6 * 3600)
-        let grid = stride(from: gridStart + 6 * 3600,
-                          through: Int(end.timeIntervalSince1970), by: 6 * 3600)
+        let gridStart = Int(start.timeIntervalSince1970 / (3 * 3600)) * (3 * 3600)
+        let grid = stride(from: gridStart + 3 * 3600,
+                          through: Int(end.timeIntervalSince1970), by: 3 * 3600)
             .filter { $0 >= Int(start.timeIntervalSince1970) + 7200 && $0 <= Int(end.timeIntervalSince1970) - 7200 }
             .map { Date(timeIntervalSince1970: TimeInterval($0)) }
         // Combine the 5-minute readings into one bar per hour: the peak rate seen in that hour.
