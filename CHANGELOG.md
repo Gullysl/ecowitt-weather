@@ -6,6 +6,11 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.7 (build 35)
+- Snow and sleet now show at the station right now too: when rain is falling, the current condition uses the wet-bulb temperature to say Rain, Sleet or Snow (instead of always Rain), with the snow background animation and widget label.
+- The 24-hour forecast summary now calls out snow or sleet when the likely precipitation hours are wintry, and mentions possible thunder and fog hours.
+- French translations for the new snow, sleet, thunder and fog lines.
+
 ## 1.4.6 (build 34)
 - Forecast accuracy: the first hours now lean on the station's current temperature ("same as now") and give the models more weight as time goes on, reaching full weight after 24 hours. On the first 32 hours of data this cut the 1–3 h error from 0.78 °C to 0.34 °C.
 - Forecast hours are now issued on the whole hour (not a few minutes past), so each hour matches the lead time it was trained on and forecast times show clean on-the-hour values.

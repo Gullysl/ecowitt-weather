@@ -1,1 +1,1 @@
-{"version": "1.4.6", "build": 34, "notes": "Forecast early-hour damping, rain accuracy fixed, aligned forecast hours, equal tile sizes"}
+{"version": "1.4.7", "build": 35, "notes": "Snow and sleet now shown at the station and in the forecast summary; thunder and fog notes"}

@@ -4080,6 +4080,76 @@
           }
         }
       }
+    },
+    "Snow likely": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neige probable"
+          }
+        }
+      }
+    },
+    "Sleet or snow likely": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grésil ou neige probable"
+          }
+        }
+      }
+    },
+    "Snow possible": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neige possible"
+          }
+        }
+      }
+    },
+    "Sleet possible": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grésil possible"
+          }
+        }
+      }
+    },
+    "Thunder possible": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orage possible"
+          }
+        }
+      }
+    },
+    "Fog possible": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brouillard possible"
+          }
+        }
+      }
+    },
+    "Around %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vers %@."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

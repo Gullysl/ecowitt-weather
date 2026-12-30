@@ -10,7 +10,10 @@ enum WidgetBridge {
         let highLow = temps.isEmpty ? "" : "H \(units.tempC(temps.max())) · L \(units.tempC(temps.min()))"
         let rain: String
         if let f = forecast, let window = Explainer.rainWindow(f.hours) {
-            rain = "Rain \(clock(window.start.target_ts))–\(clock(window.end.target_ts))"
+            let wintry = f.hours.contains {
+                ($0.condition == "snowy" || $0.condition == "snowy-rainy") && $0.precip_prob >= 40
+            }
+            rain = "\(wintry ? "Snow" : "Rain") \(clock(window.start.target_ts))–\(clock(window.end.target_ts))"
         } else {
             rain = "No rain likely in 24 h"
         }

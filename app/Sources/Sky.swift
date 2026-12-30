@@ -5,8 +5,8 @@ enum SkyKind {
 
     static func from(condition: String, phase: DayPhase) -> SkyKind {
         switch condition {
-        case "rainy", "pouring", "lightning-rainy", "snowy-rainy": return .rain
-        case "snowy": return .snow
+        case "rainy", "pouring", "lightning-rainy": return .rain
+        case "snowy", "snowy-rainy": return .snow
         case "fog": return .fog
         case "cloudy", "exceptional": return .clouds
         default:

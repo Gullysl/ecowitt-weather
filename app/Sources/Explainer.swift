@@ -214,16 +214,42 @@ enum Explainer {
         out.append(Pattern(icon: "thermometer.medium", title: L10n.tr("Temperature over 24 hours"), explanation: tempText))
 
         if let start = f.hours.first(where: { $0.precip_prob >= 50 }) {
-            let run = f.hours.drop(while: { $0.target_ts != start.target_ts }).prefix(while: { $0.precip_prob >= 40 })
+            let run = Array(f.hours.drop(while: { $0.target_ts != start.target_ts }).prefix(while: { $0.precip_prob >= 40 }))
             let endTs = (run.last?.target_ts ?? start.target_ts) + 3600
-            out.append(Pattern(icon: "cloud.rain.fill", title: L10n.tr("Rain likely"),
+            let snow = run.filter { $0.condition == "snowy" }
+            let wintry = run.filter { $0.condition == "snowy" || $0.condition == "snowy-rainy" }
+            let icon: String
+            let title: String
+            if !wintry.isEmpty && wintry.count * 2 >= run.count {
+                let allSnow = snow.count * 2 >= wintry.count
+                icon = allSnow ? "cloud.snow.fill" : "cloud.sleet.fill"
+                title = allSnow ? L10n.tr("Snow likely") : L10n.tr("Sleet or snow likely")
+            } else {
+                icon = "cloud.rain.fill"
+                title = L10n.tr("Rain likely")
+            }
+            out.append(Pattern(icon: icon, title: title,
                                explanation: L10n.tr("Most likely from %@ to %@.", clock(start.target_ts), clock(endTs))))
         } else if let peak = f.hours.max(by: { $0.precip_prob < $1.precip_prob }), peak.precip_prob >= 25 {
-            out.append(Pattern(icon: "cloud.rain", title: L10n.tr("Rain possible"),
+            let wintry = peak.condition == "snowy" || peak.condition == "snowy-rainy"
+            let icon = wintry ? (peak.condition == "snowy" ? "cloud.snow.fill" : "cloud.sleet.fill") : "cloud.rain"
+            let title = wintry
+                ? L10n.tr(peak.condition == "snowy" ? "Snow possible" : "Sleet possible")
+                : L10n.tr("Rain possible")
+            out.append(Pattern(icon: icon, title: title,
                                explanation: L10n.tr("Up to %lld%% at %@.", peak.precip_prob, clock(peak.target_ts))))
         } else {
             out.append(Pattern(icon: "sun.max.fill", title: L10n.tr("Dry"),
                                explanation: L10n.tr("No hour above 25% chance of rain.")))
+        }
+
+        if let thunder = f.hours.first(where: { $0.condition == "lightning-rainy" }) {
+            out.append(Pattern(icon: "cloud.bolt.rain.fill", title: L10n.tr("Thunder possible"),
+                               explanation: L10n.tr("Around %@.", clock(thunder.target_ts))))
+        }
+        if let fog = f.hours.first(where: { $0.condition == "fog" }) {
+            out.append(Pattern(icon: "cloud.fog.fill", title: L10n.tr("Fog possible"),
+                               explanation: L10n.tr("Around %@.", clock(fog.target_ts))))
         }
 
         if let windy = f.hours.compactMap({ h in h.wind.map { (speed: $0, hour: h) } }).max(by: { $0.speed < $1.speed }) {
