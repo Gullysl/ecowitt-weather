@@ -40,8 +40,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather
         PRODUCT_NAME: Weather
-        MARKETING_VERSION: "1.4.7"
-        CURRENT_PROJECT_VERSION: "35"
+        MARKETING_VERSION: "1.4.8"
+        CURRENT_PROJECT_VERSION: "36"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "5.10"
         TARGETED_DEVICE_FAMILY: "1"
@@ -75,8 +75,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather.widget
         PRODUCT_NAME: WeatherWidget
-        MARKETING_VERSION: "1.4.7"
-        CURRENT_PROJECT_VERSION: "35"
+        MARKETING_VERSION: "1.4.8"
+        CURRENT_PROJECT_VERSION: "36"
         SWIFT_VERSION: "5.10"
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGNING_ALLOWED: NO

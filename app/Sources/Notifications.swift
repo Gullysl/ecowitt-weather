@@ -85,7 +85,13 @@ enum Notifier {
         var text = "High \(units.tempC(temps.max())), low \(units.tempC(temps.min()))."
         if includeRain {
             if let window = Explainer.rainWindow(next24) {
-                text += " Rain likely from \(clock(window.start.target_ts))."
+                let wintry = next24.contains {
+                    $0.target_ts >= window.start.target_ts && $0.target_ts <= window.end.target_ts
+                        && $0.precip_prob >= 40 && ($0.condition == "snowy" || $0.condition == "snowy-rainy")
+                }
+                text += wintry
+                    ? " Snow likely from \(clock(window.start.target_ts))."
+                    : " Rain likely from \(clock(window.start.target_ts))."
             } else {
                 text += " Dry for the day."
             }

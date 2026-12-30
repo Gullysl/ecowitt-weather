@@ -6,6 +6,11 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.8 (build 36)
+- New Snow alert: fires when snow or sleet is falling at the station now, or when the latest forecast puts snow/sleet at or above the chosen chance threshold (default 50%) in the next 24 hours. It gets through quiet hours like Frost, has a 6-hour cooldown, and can be changed or turned off in Alerts.
+- Morning summary says "Snow likely from…" when the expected precipitation is wintry.
+- French translations for the updated alert notes.
+
 ## 1.4.7 (build 35)
 - Snow and sleet now show at the station right now too: when rain is falling, the current condition uses the wet-bulb temperature to say Rain, Sleet or Snow (instead of always Rain), with the snow background animation and widget label.
 - The 24-hour forecast summary now calls out snow or sleet when the likely precipitation hours are wintry, and mentions possible thunder and fog hours.

@@ -24,7 +24,7 @@ struct AlertsView: View {
                 } header: {
                     Text("Alerts")
                 } footer: {
-                    Text("Each alert fires at most once per cooldown period, so you won't be flooded. Frost alerts always get through quiet hours.")
+                    Text("Each alert fires at most once per cooldown period, so you won't be flooded. Frost and snow alerts always get through quiet hours.")
                 }
 
                 Section {

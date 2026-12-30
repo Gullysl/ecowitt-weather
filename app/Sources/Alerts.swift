@@ -1,13 +1,14 @@
 import Foundation
 
 enum AlertKind: String, Codable, CaseIterable, Identifiable {
-    case frost, heat, wind, heavyRain, rainSoon, rainStarting, pressureDrop, stationOffline, consoleBattery, arrayBattery
+    case frost, snow, heat, wind, heavyRain, rainSoon, rainStarting, pressureDrop, stationOffline, consoleBattery, arrayBattery
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .frost: return "Frost"
+        case .snow: return "Snow likely"
         case .heat: return "Heat"
         case .wind: return "Strong wind"
         case .heavyRain: return "Heavy rain"
@@ -23,6 +24,7 @@ enum AlertKind: String, Codable, CaseIterable, Identifiable {
     var icon: String {
         switch self {
         case .frost: return "snowflake"
+        case .snow: return "cloud.snow.fill"
         case .heat: return "sun.max.fill"
         case .wind: return "wind"
         case .heavyRain: return "cloud.heavyrain.fill"
@@ -35,13 +37,14 @@ enum AlertKind: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    /// Frost is always allowed through quiet hours.
-    var urgent: Bool { self == .frost }
+    /// Frost and snow alerts are always allowed through quiet hours.
+    var urgent: Bool { self == .frost || self == .snow }
 
     /// Thresholds are stored in canonical units: °C, mph, in/h, inHg, percent, minutes.
     var defaultThreshold: Double {
         switch self {
         case .frost: return 1
+        case .snow: return 50
         case .heat: return 30
         case .wind: return 30
         case .heavyRain: return 0.2
@@ -58,6 +61,7 @@ enum AlertKind: String, Codable, CaseIterable, Identifiable {
     var defaultCooldownHours: Int {
         switch self {
         case .frost: return 12
+        case .snow: return 6
         case .heat: return 12
         case .wind: return 3
         case .heavyRain: return 3
@@ -73,6 +77,7 @@ enum AlertKind: String, Codable, CaseIterable, Identifiable {
     var thresholdUnit: ThresholdUnit {
         switch self {
         case .frost, .heat: return .temperature
+        case .snow: return .percent
         case .wind: return .wind
         case .heavyRain: return .rain
         case .pressureDrop: return .pressure
@@ -203,6 +208,31 @@ enum AlertEngine {
                 fire(.rainSoon, "Chance of rain in the next 3 hours: \(next3)%.")
             }
         }
+        if let r = rule(.snow) {
+            var message: String?
+            // Snow or sleet falling at the station right now.
+            if let rate = current.rain_rate, rate > 0,
+               let tF = current.temp_out_f, let humidity = current.hum_out {
+                let wb = CurrentWeather.wetBulb(celsius: (tF - 32) * 5 / 9, humidity: humidity)
+                if wb <= 1 {
+                    message = wb <= -2 ? "Snow is falling now." : "Sleet or snow is falling now."
+                }
+            }
+            // Or coming up in the next 24 hours from the latest forecast.
+            if message == nil, let f = forecast, let issued = f.issued, issued > nowTs - 6 * 3600 {
+                let upcoming = f.hours.filter {
+                    $0.target_ts > nowTs && $0.target_ts <= nowTs + 24 * 3600
+                        && ($0.condition == "snowy" || $0.condition == "snowy-rainy")
+                }
+                if let peak = upcoming.max(by: { $0.precip_prob < $1.precip_prob }),
+                   Double(peak.precip_prob) >= r.threshold {
+                    let allSleet = upcoming.allSatisfy { $0.condition == "snowy-rainy" }
+                    let what = allSleet ? "Sleet or snow" : "Snow"
+                    message = "\(what) likely around \(clock(peak.target_ts)). Chance \(peak.precip_prob)%."
+                }
+            }
+            if let message { fire(.snow, message) }
+        }
         if let h = history, let r = rule(.rainStarting) {
             let rates = h.points.compactMap { p -> (Int, Double)? in
                 guard let v = p.metrics["rain_rate"]?.avg else { return nil }
@@ -237,5 +267,12 @@ enum AlertEngine {
             }
         }
         return events
+    }
+
+    private static func clock(_ ts: Int) -> String {
+        let f = DateFormatter()
+        f.timeStyle = .short
+        f.dateStyle = .none
+        return f.string(from: Date(timeIntervalSince1970: TimeInterval(ts)))
     }
 }

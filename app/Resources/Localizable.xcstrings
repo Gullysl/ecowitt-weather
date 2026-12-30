@@ -4150,6 +4150,26 @@
           }
         }
       }
+    },
+    "Frost and snow alerts always get through quiet hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les alertes de gel et de neige passent toujours, même pendant les heures silencieuses."
+          }
+        }
+      }
+    },
+    "Each alert fires at most once per cooldown period, so you won't be flooded. Frost and snow alerts always get through quiet hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque alerte ne se déclenche qu'une fois par délai de répétition, pour éviter les messages en rafale. Les alertes de gel et de neige passent toujours, même pendant les heures silencieuses."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
