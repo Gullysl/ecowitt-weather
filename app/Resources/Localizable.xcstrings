@@ -4790,6 +4790,796 @@
           }
         }
       }
+    },
+    "%@ issued": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Émise %@"
+          }
+        }
+      }
+    },
+    "%@ of %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ sur %@"
+          }
+        }
+      }
+    },
+    "%lld h %lld min of daylight": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld h %lld min de jour"
+          }
+        }
+      }
+    },
+    "%lld h ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il y a %lld h"
+          }
+        }
+      }
+    },
+    "%lld min ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il y a %lld min"
+          }
+        }
+      }
+    },
+    "%lld s ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "il y a %lld s"
+          }
+        }
+      }
+    },
+    "1. Readings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Lectures"
+          }
+        }
+      }
+    },
+    "2. Patterns": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Tendances"
+          }
+        }
+      }
+    },
+    "3. Models": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Modèles"
+          }
+        }
+      }
+    },
+    "4. Self-check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4. Auto-contrôle"
+          }
+        }
+      }
+    },
+    "About 16 separate models each predict one thing, such as temperature in 6 hours or the chance of rain. They are decision-tree models (gradient boosting), trained on roughly ten years of weather records from around 230 airports worldwide.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Environ 16 modèles distincts prévoient chacun un élément, comme la température à 6 heures ou le risque de pluie. Ce sont des arbres de décision (gradient boosting), entraînés sur environ dix ans de relevés météo provenant d'environ 230 aéroports dans le monde."
+          }
+        }
+      }
+    },
+    "Accuracy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Précision"
+          }
+        }
+      }
+    },
+    "Can't load history. Pull down to try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de charger l'historique. Tirez vers le bas pour réessayer."
+          }
+        }
+      }
+    },
+    "Can't reach the server. Pull down to try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de joindre le serveur. Tirez vers le bas pour réessayer."
+          }
+        }
+      }
+    },
+    "Can't reach the server. Showing the last update.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de joindre le serveur. Dernière mise à jour affichée."
+          }
+        }
+      }
+    },
+    "Connected.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecté."
+          }
+        }
+      }
+    },
+    "Console battery low": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batterie de la console faible"
+          }
+        }
+      }
+    },
+    "Couldn't reach the Pi.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de joindre le Pi."
+          }
+        }
+      }
+    },
+    "Dew point %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point de rosée %@"
+          }
+        }
+      }
+    },
+    "Every forecast is compared with what the station measured. Small corrections are learned for your site, such as a garden that runs colder than the airport.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque prévision est comparée à ce que la station a mesuré. De petites corrections sont apprises pour votre site, par exemple un jardin plus froid que l'aéroport."
+          }
+        }
+      }
+    },
+    "Forecast made %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévision établie %@"
+          }
+        }
+      }
+    },
+    "From the %@ · Gusts %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du %@ · Rafales %@"
+          }
+        }
+      }
+    },
+    "Frost": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gel"
+          }
+        }
+      }
+    },
+    "Getting low": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faible"
+          }
+        }
+      }
+    },
+    "Good": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonne"
+          }
+        }
+      }
+    },
+    "Gusts %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rafales %@"
+          }
+        }
+      }
+    },
+    "Heat": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaleur"
+          }
+        }
+      }
+    },
+    "Highest chance %lld%% at %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chance maximale %lld%% à %@."
+          }
+        }
+      }
+    },
+    "Hourly rain chance": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risque de pluie horaire"
+          }
+        }
+      }
+    },
+    "How smart is it?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À quel point est-ce intelligent ?"
+          }
+        }
+      }
+    },
+    "Humidity %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité %@"
+          }
+        }
+      }
+    },
+    "Last reading %lld min ago": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernière lecture il y a %lld min"
+          }
+        }
+      }
+    },
+    "Live · updated just now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En direct · mis à jour à l'instant"
+          }
+        }
+      }
+    },
+    "Local Weather Forecast on GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local Weather Forecast sur GitHub"
+          }
+        }
+      }
+    },
+    "Low, replace batteries": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faible, remplacez les piles"
+          }
+        }
+      }
+    },
+    "Most likely from %@ until %@, peaking at %lld%% around %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le plus probable de %@ à %@, avec un pic à %lld%% vers %@."
+          }
+        }
+      }
+    },
+    "No rain expected in the next 24 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune pluie attendue dans les prochaines 24 heures."
+          }
+        }
+      }
+    },
+    "No stretch of 40%% or more in the next 24 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune période à 40 %% ou plus dans les prochaines 24 heures."
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Outdoor array": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capteur extérieur"
+          }
+        }
+      }
+    },
+    "Outdoor array battery low": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pile du capteur extérieur faible"
+          }
+        }
+      }
+    },
+    "Pressure falling fast": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression en chute rapide"
+          }
+        }
+      }
+    },
+    "Quoted figures": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiffres cités"
+          }
+        }
+      }
+    },
+    "Rain imminent": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie imminente"
+          }
+        }
+      }
+    },
+    "Rain is likely from %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie probable à partir de %@."
+          }
+        }
+      }
+    },
+    "Rain starting": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Début de pluie"
+          }
+        }
+      }
+    },
+    "Rain today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie aujourd'hui"
+          }
+        }
+      }
+    },
+    "Rate %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débit %@"
+          }
+        }
+      }
+    },
+    "Server returned %lld.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le serveur a renvoyé %lld."
+          }
+        }
+      }
+    },
+    "Set your server address and token in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indiquez l'adresse du serveur et le jeton dans Réglages."
+          }
+        }
+      }
+    },
+    "Smarter than a simple 'tomorrow looks like today' guess, because it learns from your station. Not as smart as national forecasts, which use radar, satellites and supercomputers.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus intelligent qu'une simple supposition « demain ressemble à aujourd'hui », car il apprend de votre station. Moins intelligent que les prévisions nationales, qui utilisent radar, satellites et superordinateurs."
+          }
+        }
+      }
+    },
+    "Solar %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solaire %@"
+          }
+        }
+      }
+    },
+    "Station offline": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Station hors ligne"
+          }
+        }
+      }
+    },
+    "Temperature, pressure, humidity, wind, rain and sunshine are logged every minute and averaged each hour.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Température, pression, humidité, vent, pluie et soleil sont enregistrés chaque minute et moyennés toutes les heures."
+          }
+        }
+      }
+    },
+    "The 'How reliable' line shows how far off past forecasts were. It says 'Still learning' until enough forecasts have been checked.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La ligne « Fiabilité » indique l'écart des prévisions passées. Elle affiche « En apprentissage » tant que trop peu de prévisions ont été contrôlées."
+          }
+        }
+      }
+    },
+    "The estimated chance that some rain falls near the station in that hour. It is a probability, not a promise.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La probabilité estimée qu'une certaine pluie tombe près de la station pendant cette heure. C'est une probabilité, pas une promesse."
+          }
+        }
+      }
+    },
+    "The last 30 days show how the weather is moving: pressure trends, temperature swings, wind changes and the time of day.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les 30 derniers jours montrent l'évolution du temps : tendances de pression, variations de température, changements de vent et heure de la journée."
+          }
+        }
+      }
+    },
+    "The model's original tests showed temperatures off by about 1–2°C over the next 12 hours. Your station's own numbers appear in the Accuracy card as they're measured.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les tests d'origine du modèle montraient des températures erronées d'environ 1 à 2 °C sur les 12 prochaines heures. Les chiffres de votre station apparaissent dans la carte Précision à mesure qu'ils sont mesurés."
+          }
+        }
+      }
+    },
+    "The next 12 hours. Beyond a day it gets less certain and leans on typical weather for the time of year.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les 12 prochaines heures. Au-delà d'un jour, l'incertitude augmente et le modèle s'appuie sur le temps habituel de la saison."
+          }
+        }
+      }
+    },
+    "There's a chance of rain later today.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risque de pluie plus tard aujourd'hui."
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd'hui"
+          }
+        }
+      }
+    },
+    "UV index": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice UV"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Where it's strongest": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Là où il est le plus fiable"
+          }
+        }
+      }
+    },
+    "Your forecast is worked out on your Raspberry Pi, from your station's own readings. It is a statistical model, not a full weather simulation, so think of it as a very good pattern-spotter for your location.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre prévision est calculée sur votre Raspberry Pi, à partir des relevés de votre propre station. C'est un modèle statistique, pas une simulation météo complète : voyez-le comme un très bon détecteur de tendances pour votre emplacement."
+          }
+        }
+      }
+    },
+    "https://weather.example.com": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://weather.example.com"
+          }
+        }
+      }
+    },
+    "Peak": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pic"
+          }
+        }
+      }
+    },
+    "Average when lit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyenne lorsqu'il y a du soleil"
+          }
+        }
+      }
+    },
+    "UV": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UV"
+          }
+        }
+      }
+    },
+    "Console": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Console"
+          }
+        }
+      }
+    },
+    "Data": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Données"
+          }
+        }
+      }
+    },
+    "3-day forecast": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévisions à 3 jours"
+          }
+        }
+      }
+    },
+    "Forecast vs measured": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévu vs mesuré"
+          }
+        }
+      }
+    },
+    "Hourly forecast": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévisions horaires"
+          }
+        }
+      }
+    },
+    "How accurate is it?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quelle précision ?"
+          }
+        }
+      }
+    },
+    "Precipitation chance": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risque de précipitations"
+          }
+        }
+      }
+    },
+    "Rain timing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moment de la pluie"
+          }
+        }
+      }
+    },
+    "What the forecast says": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que dit la prévision"
+          }
+        }
+      }
+    },
+    "What's happening": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui se passe"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -62,8 +62,8 @@ struct NowView: View {
                             .foregroundStyle(.white.opacity(0.6))
                     }
                     HStack(alignment: .top, spacing: 16) {
-                        batteryCell(consoleText.1, "Console battery", consoleText.0)
-                        batteryCell(arrayText.1, "Outdoor array", arrayText.0)
+                        batteryCell(consoleText.1, L10n.tr("Console battery"), consoleText.0)
+                        batteryCell(arrayText.1, L10n.tr("Outdoor array"), arrayText.0)
                     }
                 }
             }
@@ -72,15 +72,16 @@ struct NowView: View {
     }
 
     private static func consoleBattery(_ v: Double?) -> (String, String) {
-        guard let v else { return ("No reading", "battery.0") }
-        let status = String(format: "%.2f V · ", v) + (v >= 4.3 ? "Good" : (v >= 4.0 ? "Getting low" : "Low"))
+        guard let v else { return (L10n.tr("No reading"), "battery.0") }
+        let state = v >= 4.3 ? L10n.tr("Good") : (v >= 4.0 ? L10n.tr("Getting low") : L10n.tr("Low"))
+        let status = String(format: "%.2f V · ", v) + state
         let icon = v >= 4.3 ? "battery.100" : (v >= 4.0 ? "battery.50" : "battery.25")
         return (status, icon)
     }
 
     private static func arrayBattery(_ v: Double?) -> (String, String) {
-        guard let v else { return ("No reading", "battery.0") }
-        return (v == 0 ? "OK" : "Low, replace batteries", v == 0 ? "battery.100" : "battery.25")
+        guard let v else { return (L10n.tr("No reading"), "battery.0") }
+        return (v == 0 ? L10n.tr("OK") : L10n.tr("Low, replace batteries"), v == 0 ? "battery.100" : "battery.25")
     }
 
     private func batteryCell(_ icon: String, _ title: String, _ value: String) -> some View {
@@ -113,10 +114,10 @@ struct NowView: View {
                 .font(.system(size: 96, weight: .thin))
             Text(Condition.label(condition))
                 .font(.title3.weight(.medium))
-            Text("H:\(units.tempC(day?.tmax))  L:\(units.tempC(day?.tmin))")
+            Text(L10n.tr("H:%@  L:%@", units.tempC(day?.tmax), units.tempC(day?.tmin)))
                 .font(.body.weight(.semibold))
                 .opacity(day == nil ? 0 : 1)
-            Text("Feels like \(units.tempF(c.feels_f))")
+            Text(L10n.tr("Feels like %@", units.tempF(c.feels_f)))
                 .font(.subheadline)
                 .opacity(0.8)
         }
@@ -167,12 +168,17 @@ struct NowView: View {
         let times = Sun.riseAndSet(on: Date())
         let timeText = { (d: Date?) -> String in
             guard let d else { return "—" }
-            return d.formatted(date: .omitted, time: .shortened)
+            let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
+            f.locale = AppLanguage.saved.locale
+            f.timeStyle = .short
+            f.dateStyle = .none
+            return f.string(from: d)
         }
         var daylight = ""
         if let rise = times.rise, let set = times.set {
             let minutes = Int(set.timeIntervalSince(rise) / 60)
-            daylight = " · \(minutes / 60) h \(minutes % 60) min of daylight"
+            daylight = " · " + L10n.tr("%lld h %lld min of daylight", minutes / 60, minutes % 60)
         }
         return Card {
             HStack(spacing: 14) {
@@ -180,9 +186,9 @@ struct NowView: View {
                     .font(.title2)
                     .symbolRenderingMode(.multicolor)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Sunrise \(timeText(times.rise))  ·  Sunset \(timeText(times.set))")
+                    Text(L10n.tr("Sunrise %@  ·  Sunset %@", timeText(times.rise), timeText(times.set)))
                         .font(.subheadline.weight(.semibold))
-                    Text("Today" + daylight)
+                    Text(L10n.tr("Today") + daylight)
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 }
@@ -193,7 +199,7 @@ struct NowView: View {
     }
 
     private func sectionLabel(_ text: String, icon: String) -> some View {
-        Label(text, systemImage: icon)
+        Label(L10n.tr(text), systemImage: icon)
             .font(.footnote.weight(.semibold))
             .foregroundStyle(.white.opacity(0.7))
             .textCase(.uppercase)
@@ -202,15 +208,15 @@ struct NowView: View {
     private func tiles(_ c: Current) -> some View {
         let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
         return LazyVGrid(columns: columns, spacing: 12) {
-            tile(.wind, "Wind", units.windMph(c.wind_mph, digits: 1),
-                 c.wind_dir.map { "From the \(Compass.label($0, words: windDirection == "words")) · Gusts \(units.windMph(c.gust_mph, digits: 0))" } ?? "Gusts \(units.windMph(c.gust_mph, digits: 0))",
+            tile(.wind, L10n.tr("Wind"), units.windMph(c.wind_mph, digits: 1),
+                 c.wind_dir.map { L10n.tr("From the %@ · Gusts %@", Compass.label($0, words: windDirection == "words"), units.windMph(c.gust_mph, digits: 0)) } ?? L10n.tr("Gusts %@", units.windMph(c.gust_mph, digits: 0)),
                  "wind", arrow: c.wind_dir)
-            tile(.pressure, "Pressure", units.pressureInHg(c.pressure_inhg),
+            tile(.pressure, L10n.tr("Pressure"), units.pressureInHg(c.pressure_inhg),
                  L10n.tr(units.pressureReference == .station ? "At station" : "Sea level"), "gauge.medium")
-            tile(.humidity, "Humidity", c.hum_out.map { String(format: "%.0f%%", $0) } ?? "—", "Dew point \(units.tempF(c.dew_f))", "humidity.fill")
-            tile(.rain, "Rain today", units.rainInches(c.rain_daily), "Rate \(units.rainInches(c.rain_rate, perHour: true))", "cloud.rain.fill")
-            tile(.uv, "UV index", c.uvi.map { String(format: "%.0f", $0) } ?? "—", "Solar \(c.solar_wm2.map { String(format: "%.0f W/m²", $0) } ?? "—")", "sun.max.fill")
-            tile(.indoor, "Indoor", units.tempF(c.temp_in_f), "Humidity \(c.hum_in.map { String(format: "%.0f%%", $0) } ?? "—")", "house.fill")
+            tile(.humidity, L10n.tr("Humidity"), c.hum_out.map { String(format: "%.0f%%", $0) } ?? "—", L10n.tr("Dew point %@", units.tempF(c.dew_f)), "humidity.fill")
+            tile(.rain, L10n.tr("Rain today"), units.rainInches(c.rain_daily), L10n.tr("Rate %@", units.rainInches(c.rain_rate, perHour: true)), "cloud.rain.fill")
+            tile(.uv, L10n.tr("UV index"), c.uvi.map { String(format: "%.0f", $0) } ?? "—", L10n.tr("Solar %@", c.solar_wm2.map { String(format: "%.0f W/m²", $0) } ?? "—"), "sun.max.fill")
+            tile(.indoor, L10n.tr("Indoor"), units.tempF(c.temp_in_f), L10n.tr("Humidity %@", c.hum_in.map { String(format: "%.0f%%", $0) } ?? "—"), "house.fill")
         }
     }
 
@@ -257,7 +263,7 @@ struct NowView: View {
 
     private func statusLine(_ c: Current) -> some View {
         let age = Int(Date().timeIntervalSince1970) - c.ts
-        let text = age < 120 ? "Live · updated just now" : "Last reading \(age / 60) min ago"
+        let text = age < 120 ? L10n.tr("Live · updated just now") : L10n.tr("Last reading %lld min ago", age / 60)
         return Text(text)
             .font(.caption)
             .foregroundStyle(.white.opacity(0.7))
@@ -268,11 +274,11 @@ struct NowView: View {
         HStack(spacing: 12) {
             Image(systemName: "arrow.down.circle.fill").font(.title2).foregroundStyle(.white)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Update available").font(.subheadline.weight(.semibold))
-                Text("Version \(m.version)" + (m.notes.map { " · \($0)" } ?? "")).font(.caption).opacity(0.8)
+                Text(L10n.tr("Update available")).font(.subheadline.weight(.semibold))
+                Text(L10n.tr("Version %@", m.version) + (m.notes.map { " · \($0)" } ?? "")).font(.caption).opacity(0.8)
             }
             Spacer()
-            Button("Install") { Updater.install(m) }
+            Button(L10n.tr("Install")) { Updater.install(m) }
                 .buttonStyle(.borderedProminent)
         }
         .foregroundStyle(.white)
@@ -282,6 +288,7 @@ struct NowView: View {
 
     private func clock(_ ts: Int) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.timeStyle = .short
         f.dateStyle = .none
         return f.string(from: Date(timeIntervalSince1970: TimeInterval(ts)))

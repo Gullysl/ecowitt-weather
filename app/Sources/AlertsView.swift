@@ -22,38 +22,38 @@ struct AlertsView: View {
                         ruleRow($rule)
                     }
                 } header: {
-                    Text("Alerts")
+                    Text(L10n.tr("Alerts"))
                 } footer: {
-                    Text("Each alert fires at most once per cooldown period, so you won't be flooded. Frost and snow alerts always get through quiet hours.")
+                    Text(L10n.tr("Each alert fires at most once per cooldown period, so you won't be flooded. Frost and snow alerts always get through quiet hours."))
                 }
 
                 Section {
-                    Toggle("Quiet hours", isOn: $settings.quiet.enabled)
+                    Toggle(L10n.tr("Quiet hours"), isOn: $settings.quiet.enabled)
                     if settings.quiet.enabled {
-                        Picker("From", selection: $settings.quiet.startHour) {
+                        Picker(L10n.tr("From"), selection: $settings.quiet.startHour) {
                             ForEach(0..<24, id: \.self) { Text(hour($0)).tag($0) }
                         }
-                        Picker("Until", selection: $settings.quiet.endHour) {
+                        Picker(L10n.tr("Until"), selection: $settings.quiet.endHour) {
                             ForEach(0..<24, id: \.self) { Text(hour($0)).tag($0) }
                         }
                     }
                 } header: {
-                    Text("Quiet hours")
+                    Text(L10n.tr("Quiet hours"))
                 } footer: {
-                    Text("Non-urgent alerts are held back during quiet hours.")
+                    Text(L10n.tr("Non-urgent alerts are held back during quiet hours."))
                 }
 
                 Section {
-                    Button("Reset alerts to defaults") { showReset = true }
+                    Button(L10n.tr("Reset alerts to defaults")) { showReset = true }
                 } footer: {
                     Text(defaultsSummary)
                 }
 
                 Section {
-                    Button("Allow notifications") {
+                    Button(L10n.tr("Allow notifications")) {
                         Task { permission = await Notifier.requestPermission() }
                     }
-                    Button("Send test notification") { Notifier.sendTest() }
+                    Button(L10n.tr("Send test notification")) { Notifier.sendTest() }
                     if let permission {
                         Text(permission ? "Notifications are allowed." : "Notifications are blocked. Turn them on in Settings › Notifications.")
                             .font(.footnote)
@@ -61,14 +61,14 @@ struct AlertsView: View {
                     }
                 }
             }
-            .navigationTitle("Alerts")
+            .navigationTitle(L10n.tr("Alerts"))
             .onChange(of: settings) { AlertStore.save($0) }
-            .confirmationDialog("Reset all alerts to the recommended defaults?", isPresented: $showReset, titleVisibility: .visible) {
-                Button("Reset to defaults", role: .destructive) {
+            .confirmationDialog(L10n.tr("Reset all alerts to the recommended defaults?"), isPresented: $showReset, titleVisibility: .visible) {
+                Button(L10n.tr("Reset to defaults"), role: .destructive) {
                     settings = .default
                     AlertStore.save(settings)
                 }
-                Button("Cancel", role: .cancel) {}
+                Button(L10n.tr("Cancel"), role: .cancel) {}
             }
         }
     }
@@ -90,7 +90,7 @@ struct AlertsView: View {
         }
         if rule.wrappedValue.enabled && kind.thresholdUnit != .none {
             HStack {
-                Text("Threshold")
+                Text(L10n.tr("Threshold"))
                     .foregroundStyle(.secondary)
                 Spacer()
                 Text(thresholdLabel(kind, rule.wrappedValue.threshold))
@@ -100,12 +100,12 @@ struct AlertsView: View {
             }
         }
         if rule.wrappedValue.enabled {
-            Picker("Cooldown", selection: rule.cooldownHours) {
-                Text("1 hour").tag(1)
-                Text("3 hours").tag(3)
-                Text("6 hours").tag(6)
-                Text("12 hours").tag(12)
-                Text("24 hours").tag(24)
+            Picker(L10n.tr("Cooldown"), selection: rule.cooldownHours) {
+                Text(L10n.tr("1 hour")).tag(1)
+                Text(L10n.tr("3 hours")).tag(3)
+                Text(L10n.tr("6 hours")).tag(6)
+                Text(L10n.tr("12 hours")).tag(12)
+                Text(L10n.tr("24 hours")).tag(24)
             }
             .font(.subheadline)
         }

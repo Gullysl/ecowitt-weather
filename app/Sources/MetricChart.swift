@@ -47,7 +47,7 @@ struct MetricChart: View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(title).font(.headline)
+                    Text(L10n.tr(title)).font(.headline)
                     if points.count > 1 {
                         Button { expanded = true } label: {
                             Image(systemName: "arrow.up.left.and.arrow.down.right")
@@ -71,7 +71,7 @@ struct MetricChart: View {
                     }
                 }
                 if points.isEmpty {
-                    Text("No data for this range yet.")
+                    Text(L10n.tr("No data for this range yet."))
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                         .frame(height: 180)
@@ -88,11 +88,11 @@ struct MetricChart: View {
                         HStack(spacing: 16) {
                             HStack(spacing: 6) {
                                 Capsule().fill(color).frame(width: 16, height: 3)
-                                Text("Average")
+                                Text(L10n.tr("Average"))
                             }
                             HStack(spacing: 6) {
                                 RoundedRectangle(cornerRadius: 2).fill(color.opacity(0.3)).frame(width: 16, height: 10)
-                                Text("Lowest to highest")
+                                Text(L10n.tr("Lowest to highest"))
                             }
                         }
                         .font(.caption)
@@ -170,11 +170,11 @@ private struct ExpandedChartSheet: View {
                         HStack(spacing: 16) {
                             HStack(spacing: 6) {
                                 Capsule().fill(color).frame(width: 16, height: 3)
-                                Text("Average")
+                                Text(L10n.tr("Average"))
                             }
                             HStack(spacing: 6) {
                                 RoundedRectangle(cornerRadius: 2).fill(color.opacity(0.3)).frame(width: 16, height: 10)
-                                Text("Lowest to highest")
+                                Text(L10n.tr("Lowest to highest"))
                             }
                         }
                         .font(.caption)
@@ -184,11 +184,11 @@ private struct ExpandedChartSheet: View {
                 .padding()
             }
             .background(WeatherBackground(condition: "cloudy").ignoresSafeArea())
-            .navigationTitle(title)
+            .navigationTitle(L10n.tr(title))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(L10n.tr("Done")) { dismiss() }
                 }
             }
         }

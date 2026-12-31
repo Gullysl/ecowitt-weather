@@ -1,3 +1,8 @@
+## 1.4.20 (build 48)
+- Fixed English setting on a French phone: the app now explicitly resolves English instead of falling back to the phone's French bundle, and all remaining SwiftUI literals, navigation titles, Labels, Picker/Toggle/Section/LabeledContent items and date formatters follow the in-app language.
+- Background rain and snow intensity now follows the station's actual rain rate: drizzle is sparse and light, heavy rain is dense and faster, and snow scales the same way.
+- Added missing French translations for forecast section labels and guide text.
+
 ## 1.4.19 (build 47)
 - Credited the forecast model: Local Weather Forecast by Leonard Pitzu and contributors (MIT), shown in Settings, the forecast guide and "How it was made", plus README/third-party notices.
 - Open-Meteo benchmark now shows its collection status in the accuracy card even before any hours are scored: forecast hours saved and scored-hour count, with a clear note that it never feeds the forecast.

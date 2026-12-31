@@ -1,1 +1,1 @@
-{"version": "1.4.19", "build": 47, "notes": "Credit forecast model author, show Open-Meteo benchmark status"}
+{"version": "1.4.20", "build": 48, "notes": "Fix English language override on French phones; rain intensity matches rainfall"}

@@ -27,7 +27,7 @@ struct HistoryView: View {
                 await loadDaily()
                 await loadRecords()
             }) {
-                Picker("Range", selection: Binding(
+                Picker(L10n.tr("Range"), selection: Binding(
                     get: { store.range },
                     set: { r in Task { await store.setRange(r) } }
                 )) {
@@ -35,7 +35,7 @@ struct HistoryView: View {
                 }
                 .pickerStyle(.segmented)
 
-                Text("Your station's history began on 28 Dec 2026. Longer ranges fill in as the logger keeps running.")
+                Text(L10n.tr("Your station's history began on 28 Dec 2026. Longer ranges fill in as the logger keeps running."))
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.7))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -64,7 +64,7 @@ struct HistoryView: View {
                                 points: points(h, "solar_wm2", band: false) { $0 }, decimals: 0)
                 } else {
                     Card {
-                        Text("No history yet for this range.")
+                        Text(L10n.tr("No history yet for this range."))
                             .font(.subheadline)
                             .foregroundStyle(.white.opacity(0.8))
                             .frame(maxWidth: .infinity)
@@ -81,11 +81,11 @@ struct HistoryView: View {
     private var dailyCard: some View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
-                Label("Daily summary", systemImage: "calendar")
+                Label(L10n.tr("Daily summary"), systemImage: "calendar")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.7))
                 if daily.isEmpty {
-                    Text("Daily totals appear as the station logs each day.")
+                    Text(L10n.tr("Daily totals appear as the station logs each day."))
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.8))
                 } else {
@@ -94,13 +94,13 @@ struct HistoryView: View {
                             Text(dayLabel(d.date) + (d.complete ? "" : " *"))
                                 .font(.subheadline.weight(.semibold))
                                 .frame(width: 96, alignment: .leading)
-                            Text(d.high_c.map { units.tempC($0) } ?? "—") + Text(" / ").foregroundColor(.white.opacity(0.6)) + Text(d.low_c.map { units.tempC($0) } ?? "—")
+                            Text(d.high_c.map { units.tempC($0) } ?? "—") + Text(L10n.tr(" / ")).foregroundColor(.white.opacity(0.6)) + Text(d.low_c.map { units.tempC($0) } ?? "—")
                             Spacer()
                             Text(units.rainInches(d.rain_in)).font(.subheadline).foregroundStyle(.white.opacity(0.8))
                         }
                         .font(.subheadline)
                     }
-                    Text("* day still in progress. Year-on-year comparisons appear after a year of readings.")
+                    Text(L10n.tr("* day still in progress. Year-on-year comparisons appear after a year of readings."))
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 }
@@ -140,10 +140,12 @@ struct HistoryView: View {
 
     private func dayLabel(_ iso: String) -> String {
         let input = DateFormatter()
+        input.locale = AppLanguage.saved.locale
         input.dateFormat = "yyyy-MM-dd"
         input.timeZone = .current
         guard let date = input.date(from: iso) else { return iso }
         let output = DateFormatter()
+        output.locale = AppLanguage.saved.locale
         output.dateFormat = "EEE d MMM"
         return output.string(from: date)
     }

@@ -26,6 +26,7 @@ final class WeatherStore: ObservableObject {
 
     init() {
         current = Self.cached(Current.self, "cache.current")
+        UserDefaults.standard.set(current?.rain_rate ?? 0, forKey: "currentRainRate")
         forecast = Self.cached(Forecast.self, "cache.forecast")
         stats = Self.cached(StationStats.self, "cache.stats")
         accuracy = Self.cached(Accuracy.self, "cache.accuracy")
@@ -90,6 +91,7 @@ final class WeatherStore: ObservableObject {
             let value = try await attempt { try await self.client.current() }
             current = value
             currentFresh = true
+            UserDefaults.standard.set(value.rain_rate ?? 0, forKey: "currentRainRate")
             if let factor = value.qnh_factor { PressureSettings.save(qnhFactor: factor) }
             Self.store(value, "cache.current")
             error = nil
@@ -207,11 +209,11 @@ final class WeatherStore: ObservableObject {
     private func message(for error: Error, hasData: Bool) -> String {
         switch error {
         case APIError.notConfigured:
-            return "Set your server address and token in Settings."
+            return L10n.tr("Set your server address and token in Settings.")
         case APIError.badStatus(let code):
-            return "Server returned \(code)."
+            return L10n.tr("Server returned %lld.", code)
         default:
-            return hasData ? "Can't reach the server. Showing the last update." : "Can't reach the server. Pull down to try again."
+            return hasData ? L10n.tr("Can't reach the server. Showing the last update.") : L10n.tr("Can't reach the server. Pull down to try again.")
         }
     }
 

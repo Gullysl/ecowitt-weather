@@ -18,19 +18,30 @@ enum SkyKind {
 
 struct SkyAnimation: View {
     let kind: SkyKind
+    var rainRate: Double = 0
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
+            let intensity = SkyAnimation.intensity(kind: kind, rainRate: rainRate)
             Canvas { context, size in
-                SkyAnimation.draw(kind, in: &context, size: size, t: t)
+                SkyAnimation.draw(kind, intensity: intensity, in: &context, size: size, t: t)
             }
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)
     }
 
-    static func draw(_ kind: SkyKind, in ctx: inout GraphicsContext, size: CGSize, t: Double) {
+    /// 0 = barely there, 1 = heavy. Uses the station's actual rain rate (in/h), on a log scale
+    /// so drizzle is sparse and a downpour is dense without ever becoming a white-out.
+    static func intensity(kind: SkyKind, rainRate: Double) -> Double {
+        guard kind == .rain || kind == .snow else { return 0 }
+        let rate = max(0, rainRate)
+        if rate <= 0 { return 0.35 }
+        return min(1.0, log10(1 + rate * 200) / log10(41))
+    }
+
+    static func draw(_ kind: SkyKind, intensity: Double, in ctx: inout GraphicsContext, size: CGSize, t: Double) {
         switch kind {
         case .sun:
             break
@@ -39,33 +50,41 @@ struct SkyAnimation: View {
         case .clouds:
             break
         case .rain:
-            drawRain(&ctx, size: size, t: t)
+            drawRain(&ctx, size: size, t: t, intensity: intensity)
         case .snow:
-            drawSnow(&ctx, size: size, t: t)
+            drawSnow(&ctx, size: size, t: t, intensity: intensity)
         case .fog:
             drawFog(&ctx, size: size, t: t)
         }
     }
 
-    private static func drawRain(_ ctx: inout GraphicsContext, size: CGSize, t: Double) {
-        for i in 0..<120 {
+    private static func drawRain(_ ctx: inout GraphicsContext, size: CGSize, t: Double, intensity: Double) {
+        let count = 26 + Int((150 * intensity).rounded())
+        let baseSpeed = 260 + intensity * 480
+        let length = CGFloat(10 + intensity * 11)
+        let lineWidth = CGFloat(0.9 + intensity * 0.55)
+        let opacity = 0.22 + intensity * 0.26
+        for i in 0..<count {
             let x = CGFloat(rnd(i, 5)) * size.width
-            let speed = 380 + rnd(i, 6) * 250
+            let speed = baseSpeed + rnd(i, 6) * 220
             let y = CGFloat(wrap(rnd(i, 7) * Double(size.height) + t * speed, Double(size.height) + 40) - 20)
             var path = Path()
             path.move(to: CGPoint(x: x, y: y))
-            path.addLine(to: CGPoint(x: x - 3, y: y + 16))
-            ctx.stroke(path, with: .color(.white.opacity(0.35)), lineWidth: 1.2)
+            path.addLine(to: CGPoint(x: x - length * 0.18, y: y + length))
+            ctx.stroke(path, with: .color(.white.opacity(opacity)), lineWidth: lineWidth)
         }
     }
 
-    private static func drawSnow(_ ctx: inout GraphicsContext, size: CGSize, t: Double) {
-        for i in 0..<70 {
+    private static func drawSnow(_ ctx: inout GraphicsContext, size: CGSize, t: Double, intensity: Double) {
+        let count = 24 + Int((65 * intensity).rounded())
+        let speedBase = 14 + intensity * 32
+        let opacity = 0.45 + intensity * 0.4
+        for i in 0..<count {
             let drift = 20 * sin(t + Double(i))
             let x = CGFloat(wrap(rnd(i, 8) * Double(size.width) + drift, Double(size.width)))
-            let y = CGFloat(wrap(rnd(i, 9) * Double(size.height) + t * (20 + rnd(i, 10) * 25), Double(size.height)))
-            let r = CGFloat(1.5 + rnd(i, 14) * 2.5)
-            ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), with: .color(.white.opacity(0.8)))
+            let y = CGFloat(wrap(rnd(i, 9) * Double(size.height) + t * (speedBase + rnd(i, 10) * 25), Double(size.height)))
+            let r = CGFloat(1.3 + intensity * 0.9 + rnd(i, 14) * 2.0)
+            ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), with: .color(.white.opacity(opacity)))
         }
     }
 

@@ -8,13 +8,13 @@ enum DetailKind: String, Identifiable {
 
     var title: String {
         switch self {
-        case .temperature: return "Temperature"
-        case .wind: return "Wind"
-        case .pressure: return "Pressure"
-        case .humidity: return "Humidity"
-        case .rain: return "Rain"
-        case .uv: return "UV & Solar"
-        case .indoor: return "Indoor"
+        case .temperature: return L10n.tr("Temperature")
+        case .wind: return L10n.tr("Wind")
+        case .pressure: return L10n.tr("Pressure")
+        case .humidity: return L10n.tr("Humidity")
+        case .rain: return L10n.tr("Rain")
+        case .uv: return L10n.tr("UV & Solar")
+        case .indoor: return L10n.tr("Indoor")
         }
     }
 }
@@ -50,7 +50,7 @@ struct MetricDetailView: View {
             if kind == .rain { rainNowCard() }
             insightCard(insight)
 
-            Picker("Range", selection: $range) {
+            Picker(L10n.tr("Range"), selection: $range) {
                 ForEach(HistoryRange.allCases) { Text($0.label).tag($0) }
             }
             .pickerStyle(.segmented)
@@ -178,16 +178,16 @@ struct MetricDetailView: View {
                 WindRose(shares: shares, current: now, size: 150)
                 VStack(alignment: .leading, spacing: 8) {
                     if let now {
-                        Text("From the \(Compass.label(now, words: words))")
+                        Text(L10n.tr("From the %@", Compass.label(now, words: words)))
                             .font(.title3.weight(.semibold))
-                        Text("Blowing towards the \(Compass.label(now + 180, words: words))")
+                        Text(L10n.tr("Blowing towards the %@", Compass.label(now + 180, words: words)))
                             .font(.subheadline)
                             .foregroundStyle(.white.opacity(0.8))
                     } else {
-                        Text("No wind direction yet").font(.title3.weight(.semibold))
+                        Text(L10n.tr("No wind direction yet")).font(.title3.weight(.semibold))
                     }
                     if let dominant {
-                        Text("Mostly from the \(Compass.label(Double(dominant.index) * 45, words: words)) (\(dominant.percent)% of this period)")
+                        Text(L10n.tr("Mostly from the %@ (%lld%% of this period)", Compass.label(Double(dominant.index) * 45, words: words), dominant.percent))
                             .font(.footnote)
                             .foregroundStyle(.white.opacity(0.7))
                     }
@@ -313,6 +313,7 @@ struct MetricDetailView: View {
 
     private func hour24(_ date: Date) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.dateFormat = "HH"
         return f.string(from: date)
     }
@@ -333,7 +334,7 @@ struct MetricDetailView: View {
         } catch APIError.cancelled {
         } catch {
             if range == requested && history == nil {
-                loadError = "Can't reach the server. Pull down to try again."
+                loadError = L10n.tr("Can't reach the server. Pull down to try again.")
             }
         }
     }
@@ -351,7 +352,7 @@ struct InsightSheet: View {
                     Text(insight.what)
                         .font(.body)
                         .foregroundStyle(.white.opacity(0.9))
-                    Text("What the readings mean")
+                    Text(L10n.tr("What the readings mean"))
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.white.opacity(0.7))
                         .textCase(.uppercase)
@@ -370,7 +371,7 @@ struct InsightSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button(L10n.tr("Done")) { dismiss() }
                 }
             }
         }

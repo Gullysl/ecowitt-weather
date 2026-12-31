@@ -56,7 +56,7 @@ struct ForecastView: View {
                     Card {
                         VStack(spacing: 10) {
                             ProgressView().tint(.white)
-                            Text("The forecast is being prepared. It updates every hour once the station has a full hour of readings.")
+                            Text(L10n.tr("The forecast is being prepared. It updates every hour once the station has a full hour of readings."))
                                 .font(.subheadline)
                                 .foregroundStyle(.white.opacity(0.8))
                                 .multilineTextAlignment(.center)
@@ -97,25 +97,25 @@ struct ForecastView: View {
             }
         }
         .sheet(isPresented: $showInfo) {
-            InsightSheet(title: "Forecast", insight: forecastGuide)
+            InsightSheet(title: L10n.tr("Forecast"), insight: forecastGuide)
         }
     }
 
     private var forecastGuide: Insight {
         Insight(
-            what: "Your forecast is worked out on your Raspberry Pi, from your station's own readings. It is a statistical model, not a full weather simulation, so think of it as a very good pattern-spotter for your location.",
+            what: L10n.tr("Your forecast is worked out on your Raspberry Pi, from your station's own readings. It is a statistical model, not a full weather simulation, so think of it as a very good pattern-spotter for your location."),
             status: "",
             detail: "",
             guide: [
-                GuideRow(range: "1. Readings", meaning: "Temperature, pressure, humidity, wind, rain and sunshine are logged every minute and averaged each hour."),
-                GuideRow(range: "2. Patterns", meaning: "The last 30 days show how the weather is moving: pressure trends, temperature swings, wind changes and the time of day."),
-                GuideRow(range: "3. Models", meaning: "About 16 separate models each predict one thing, such as temperature in 6 hours or the chance of rain. They are decision-tree models (gradient boosting), trained on roughly ten years of weather records from around 230 airports worldwide."),
-                GuideRow(range: "4. Self-check", meaning: "Every forecast is compared with what the station measured. Small corrections are learned for your site, such as a garden that runs colder than the airport."),
-                GuideRow(range: "Hourly rain chance", meaning: "The estimated chance that some rain falls near the station in that hour. It is a probability, not a promise."),
-                GuideRow(range: "How smart is it?", meaning: "Smarter than a simple 'tomorrow looks like today' guess, because it learns from your station. Not as smart as national forecasts, which use radar, satellites and supercomputers."),
-                GuideRow(range: "Where it's strongest", meaning: "The next 12 hours. Beyond a day it gets less certain and leans on typical weather for the time of year."),
-                GuideRow(range: "Accuracy", meaning: "The 'How reliable' line shows how far off past forecasts were. It says 'Still learning' until enough forecasts have been checked."),
-                GuideRow(range: "Quoted figures", meaning: "The model's original tests showed temperatures off by about 1–2°C over the next 12 hours. Your station's own numbers appear in the Accuracy card as they're measured."),
+                GuideRow(range: L10n.tr("1. Readings"), meaning: L10n.tr("Temperature, pressure, humidity, wind, rain and sunshine are logged every minute and averaged each hour.")),
+                GuideRow(range: L10n.tr("2. Patterns"), meaning: L10n.tr("The last 30 days show how the weather is moving: pressure trends, temperature swings, wind changes and the time of day.")),
+                GuideRow(range: L10n.tr("3. Models"), meaning: L10n.tr("About 16 separate models each predict one thing, such as temperature in 6 hours or the chance of rain. They are decision-tree models (gradient boosting), trained on roughly ten years of weather records from around 230 airports worldwide.")),
+                GuideRow(range: L10n.tr("4. Self-check"), meaning: L10n.tr("Every forecast is compared with what the station measured. Small corrections are learned for your site, such as a garden that runs colder than the airport.")),
+                GuideRow(range: L10n.tr("Hourly rain chance"), meaning: L10n.tr("The estimated chance that some rain falls near the station in that hour. It is a probability, not a promise.")),
+                GuideRow(range: L10n.tr("How smart is it?"), meaning: L10n.tr("Smarter than a simple 'tomorrow looks like today' guess, because it learns from your station. Not as smart as national forecasts, which use radar, satellites and supercomputers.")),
+                GuideRow(range: L10n.tr("Where it's strongest"), meaning: L10n.tr("The next 12 hours. Beyond a day it gets less certain and leans on typical weather for the time of year.")),
+                GuideRow(range: L10n.tr("Accuracy"), meaning: L10n.tr("The 'How reliable' line shows how far off past forecasts were. It says 'Still learning' until enough forecasts have been checked.")),
+                GuideRow(range: L10n.tr("Quoted figures"), meaning: L10n.tr("The model's original tests showed temperatures off by about 1–2°C over the next 12 hours. Your station's own numbers appear in the Accuracy card as they're measured.")),
                 GuideRow(range: L10n.tr("Model credit"), meaning: L10n.tr("The local forecast model is ported from Local Weather Forecast by Leonard Pitzu and contributors (MIT).")),
             ]
         )
@@ -125,18 +125,18 @@ struct ForecastView: View {
         let rain = f.hours.first { $0.precip_prob >= 50 }
         let text: String
         if let rain {
-            text = "Rain is likely from \(clock(rain.target_ts))."
+            text = L10n.tr("Rain is likely from %@.", clock(rain.target_ts))
         } else if f.hours.contains(where: { $0.precip_prob >= 30 }) {
-            text = "There's a chance of rain later today."
+            text = L10n.tr("There's a chance of rain later today.")
         } else {
-            text = "No rain expected in the next 24 hours."
+            text = L10n.tr("No rain expected in the next 24 hours.")
         }
         let temps = f.hours.map(\.temp)
         let strongest = f.hours.compactMap(\.wind).max()
         return Card {
             VStack(alignment: .leading, spacing: 6) {
                 Text(text).font(.title3.weight(.semibold))
-                Text("High \(units.tempC(temps.max())), low \(units.tempC(temps.min())) over the next 24 hours.")
+                Text(L10n.tr("High %@, low %@ over the next 24 hours.", units.tempC(temps.max()), units.tempC(temps.min())))
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.8))
                 if let strongest {
@@ -156,7 +156,7 @@ struct ForecastView: View {
                     HStack(spacing: 18) {
                         ForEach(Array(hours.enumerated()), id: \.element.id) { index, h in
                             VStack(spacing: 8) {
-                                Text(index == 0 ? "Now" : hourShort(h.target_ts))
+                                Text(index == 0 ? L10n.tr("Now") : hourShort(h.target_ts))
                                     .font(.footnote.weight(.semibold))
                                 Image(systemName: Condition.symbol(h.condition))
                                     .symbolRenderingMode(.multicolor)
@@ -186,7 +186,7 @@ struct ForecastView: View {
                 sectionLabel("3-day forecast", icon: "calendar")
                 ForEach(Array(days.enumerated()), id: \.element.id) { index, d in
                     HStack(spacing: 10) {
-                        Text(index == 0 ? "Today" : dayName(d))
+                        Text(index == 0 ? L10n.tr("Today") : dayName(d))
                             .frame(width: 84, alignment: .leading)
                         Image(systemName: Condition.symbol(d.condition))
                             .symbolRenderingMode(.multicolor)
@@ -282,10 +282,10 @@ struct ForecastView: View {
         let hours = Array(f.hours.prefix(24))
         let text: String
         if let w = Explainer.rainWindow(hours) {
-            text = "Most likely from \(clock(w.start.target_ts)) until \(clock(w.end.target_ts + 3600)), peaking at \(w.peak.precip_prob)% around \(clock(w.peak.target_ts))."
+            text = L10n.tr("Most likely from %@ until %@, peaking at %lld%% around %@.", clock(w.start.target_ts), clock(w.end.target_ts + 3600), w.peak.precip_prob, clock(w.peak.target_ts))
         } else {
             let peak = hours.max { $0.precip_prob < $1.precip_prob }
-            text = "No stretch of 40% or more in the next 24 hours." + (peak.map { " Highest chance \($0.precip_prob)% at \(clock($0.target_ts))." } ?? "")
+            text = L10n.tr("No stretch of 40%% or more in the next 24 hours.") + (peak.map { " " + L10n.tr("Highest chance %lld%% at %@.", $0.precip_prob, clock($0.target_ts)) } ?? "")
         }
         return Card {
             VStack(alignment: .leading, spacing: 8) {
@@ -361,7 +361,7 @@ struct ForecastView: View {
         return Card {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("Forecast vs measured", icon: "chart.xyaxis.line")
-                Picker("Variable", selection: $verifyVariable) {
+                Picker(L10n.tr("Variable"), selection: $verifyVariable) {
                     Text(L10n.tr("Temperature")).tag("temperature")
                     Text(L10n.tr("Wind")).tag("wind")
                     Text(L10n.tr("Pressure")).tag("pressure")
@@ -378,8 +378,8 @@ struct ForecastView: View {
                         selectedDate: $verifySelectedDate
                     )
                     HStack(spacing: 16) {
-                        HStack(spacing: 6) { Capsule().fill(.mint).frame(width: 16, height: 3); Text("Forecast") }
-                        HStack(spacing: 6) { Capsule().fill(.orange).frame(width: 16, height: 3); Text("Measured") }
+                        HStack(spacing: 6) { Capsule().fill(.mint).frame(width: 16, height: 3); Text(L10n.tr("Forecast")) }
+                        HStack(spacing: 6) { Capsule().fill(.orange).frame(width: 16, height: 3); Text(L10n.tr("Measured")) }
                     }
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.7))
@@ -418,7 +418,7 @@ struct ForecastView: View {
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 } else {
-                    Text("This chart fills in as forecasts are checked against measurements over the day.")
+                    Text(L10n.tr("This chart fills in as forecasts are checked against measurements over the day."))
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.8))
                 }
@@ -443,7 +443,7 @@ struct ForecastView: View {
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 } else {
-                    Text("Checking forecasts against your station…")
+                    Text(L10n.tr("Checking forecasts against your station…"))
                         .font(.subheadline)
                         .foregroundStyle(.white.opacity(0.8))
                 }
@@ -452,7 +452,7 @@ struct ForecastView: View {
     }
 
     private func sectionLabel(_ text: String, icon: String) -> some View {
-        Label(text, systemImage: icon)
+        Label(L10n.tr(text), systemImage: icon)
             .font(.footnote.weight(.semibold))
             .foregroundStyle(.white.opacity(0.7))
             .textCase(.uppercase)
@@ -460,6 +460,7 @@ struct ForecastView: View {
 
     private func clock(_ ts: Int) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.timeStyle = .short
         f.dateStyle = .none
         return f.string(from: Date(timeIntervalSince1970: TimeInterval(ts)))
@@ -467,18 +468,21 @@ struct ForecastView: View {
 
     private func hourShort(_ ts: Int) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.setLocalizedDateFormatFromTemplate("ha")
         return f.string(from: Date(timeIntervalSince1970: TimeInterval(ts)))
     }
 
     private func dayName(_ d: ForecastDay) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.setLocalizedDateFormatFromTemplate("EEEE")
         return f.string(from: d.date)
     }
 
     private func hour24(_ date: Date) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.dateFormat = "HH"
         return f.string(from: date)
     }
@@ -486,7 +490,8 @@ struct ForecastView: View {
     private func issuedText(_ issued: Int?) -> String {
         guard let issued else { return "" }
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.setLocalizedDateFormatFromTemplate("d MMM HH:mm")
-        return "Forecast made \(f.string(from: Date(timeIntervalSince1970: TimeInterval(issued))))"
+        return L10n.tr("Forecast made %@", f.string(from: Date(timeIntervalSince1970: TimeInterval(issued))))
     }
 }

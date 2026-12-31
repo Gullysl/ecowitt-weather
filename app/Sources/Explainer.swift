@@ -334,6 +334,7 @@ enum Explainer {
 
     private static func clock(_ ts: Int) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.timeStyle = .short
         f.dateStyle = .none
         return f.string(from: Date(timeIntervalSince1970: TimeInterval(ts)))

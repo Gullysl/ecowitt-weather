@@ -105,12 +105,14 @@ enum RecordEntries {
     static func date(_ ts: Int) -> String {
         let f = DateFormatter()
         f.locale = AppLanguage.saved.locale
+        f.locale = AppLanguage.saved.locale
         f.setLocalizedDateFormatFromTemplate("d MMM yyyy jj:mm")
         return f.string(from: Date(timeIntervalSince1970: TimeInterval(ts)))
     }
 
     static func day(_ ts: Int) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.locale = AppLanguage.saved.locale
         f.setLocalizedDateFormatFromTemplate("d MMM yyyy")
         return f.string(from: Date(timeIntervalSince1970: TimeInterval(ts)))

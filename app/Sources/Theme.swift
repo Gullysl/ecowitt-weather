@@ -6,13 +6,14 @@ enum DisplayKey {
 
 struct WeatherBackground: View {
     let condition: String
+    @AppStorage("currentRainRate") private var rainRate = 0.0
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 60)) { timeline in
             let phase = DayPhase.at(timeline.date)
             ZStack {
                 LinearGradient(colors: colors(phase: phase), startPoint: .top, endPoint: .bottom)
-                SkyAnimation(kind: .from(condition: condition, phase: phase))
+                SkyAnimation(kind: .from(condition: condition, phase: phase), rainRate: rainRate)
             }
         }
         .ignoresSafeArea()

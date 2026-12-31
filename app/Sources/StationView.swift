@@ -21,7 +21,7 @@ struct StationView: View {
                 .padding(.horizontal, 4)
             }
 
-            Picker("Range", selection: $range) {
+            Picker(L10n.tr("Range"), selection: $range) {
                 ForEach(HistoryRange.allCases) { Text($0.label).tag($0) }
             }
             .pickerStyle(.segmented)
@@ -47,7 +47,7 @@ struct StationView: View {
         let coverage = Self.coverage(s).map { "\($0)% logged, 24 h" } ?? "—"
         return Card {
             VStack(alignment: .leading, spacing: 12) {
-                Label("Station health", systemImage: "heart.text.square.fill")
+                Label(L10n.tr("Station health"), systemImage: "heart.text.square.fill")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.7))
                 HStack(alignment: .top, spacing: 12) {
@@ -64,7 +64,7 @@ struct StationView: View {
             Image(systemName: icon)
                 .font(.title3)
                 .foregroundStyle(.white)
-            Text(title)
+            Text(L10n.tr(title))
                 .font(.caption)
                 .foregroundStyle(.white.opacity(0.7))
                 .lineLimit(1)
@@ -84,7 +84,7 @@ struct StationView: View {
         return VStack(spacing: 14) {
             Card {
                 VStack(alignment: .leading, spacing: 6) {
-                    Label("Console battery", systemImage: info.icon)
+                    Label(L10n.tr("Console battery"), systemImage: info.icon)
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.white.opacity(0.7))
                     Text(info.voltage)
@@ -112,7 +112,7 @@ struct StationView: View {
         let low = history.map(Self.arrayLowSummary) ?? "Battery flag history will appear as readings build up."
         return Card {
             VStack(alignment: .leading, spacing: 6) {
-                Label("Outdoor sensor array", systemImage: info.icon)
+                Label(L10n.tr("Outdoor sensor array"), systemImage: info.icon)
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.7))
                 Text(info.long)
@@ -121,7 +121,7 @@ struct StationView: View {
                 Text(low)
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.85))
-                Text("Battery status reported by the outdoor array (rain, wind and temperature sensors).")
+                Text(L10n.tr("Battery status reported by the outdoor array (rain, wind and temperature sensors)."))
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.7))
             }
@@ -138,7 +138,7 @@ struct StationView: View {
         return VStack(spacing: 14) {
             Card {
                 VStack(alignment: .leading, spacing: 10) {
-                    Label("Solar panel", systemImage: "sun.max.fill")
+                    Label(L10n.tr("Solar panel"), systemImage: "sun.max.fill")
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(.white.opacity(0.7))
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
@@ -162,7 +162,7 @@ struct StationView: View {
 
     private func stat(_ title: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(title).font(.caption).foregroundStyle(.white.opacity(0.7))
+            Text(L10n.tr(title)).font(.caption).foregroundStyle(.white.opacity(0.7))
             Text(value).font(.subheadline.weight(.semibold)).foregroundStyle(.white)
         }
     }
@@ -171,17 +171,18 @@ struct StationView: View {
 
     private func aboutCard(_ s: StationStats) -> some View {
         let formatter = DateFormatter()
+        formatter.locale = AppLanguage.saved.locale
         formatter.dateFormat = "d MMM HH:mm"
         let since = s.first_ts.map { formatter.string(from: Date(timeIntervalSince1970: TimeInterval($0))) } ?? "—"
         return Card {
             VStack(alignment: .leading, spacing: 10) {
-                Label("About this station", systemImage: "info.circle")
+                Label(L10n.tr("About this station"), systemImage: "info.circle")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.7))
                 Text(since + " · " + s.readings.formatted() + " readings logged. Logged by the Pi every minute, sent every 5 minutes.")
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.9))
-                Text("Battery: good is above 4.3 V. Below 4.0 V, change or charge the console's backup battery. The outdoor array reports a simple OK or low flag. Rain, wind and temperature sensors share its batteries, and its small solar panel keeps it topped up.\n\nSolar: a clear summer noon can reach about 1000 W/m². A grey winter day is often under 50 W/m². The solar panel also charges the outdoor array's batteries, so higher readings mean better charging.\n\nGraphs: stored on the Pi at one reading a minute and grouped for longer ranges (5 minutes for 1D, 30 minutes for 1W, 2 hours for 1M, 12 hours for 1Y, daily for All). The shaded band shows the lowest to highest reading in each group. Data coverage compares the groups logged with the groups expected since the first one in this range.\n\nOnly the console voltage and array flag are available through Ecowitt's cloud API. Individual sensor battery levels are not reported.")
+                Text(L10n.tr("Battery: good is above 4.3 V. Below 4.0 V, change or charge the console's backup battery. The outdoor array reports a simple OK or low flag. Rain, wind and temperature sensors share its batteries, and its small solar panel keeps it topped up.\n\nSolar: a clear summer noon can reach about 1000 W/m². A grey winter day is often under 50 W/m². The solar panel also charges the outdoor array's batteries, so higher readings mean better charging.\n\nGraphs: stored on the Pi at one reading a minute and grouped for longer ranges (5 minutes for 1D, 30 minutes for 1W, 2 hours for 1M, 12 hours for 1Y, daily for All). The shaded band shows the lowest to highest reading in each group. Data coverage compares the groups logged with the groups expected since the first one in this range.\n\nOnly the console voltage and array flag are available through Ecowitt's cloud API. Individual sensor battery levels are not reported."))
                     .font(.footnote)
                     .foregroundStyle(.white.opacity(0.7))
             }
@@ -252,6 +253,7 @@ struct StationView: View {
             return "No low-battery reports in this period."
         }
         let formatter = DateFormatter()
+        formatter.locale = AppLanguage.saved.locale
         formatter.dateFormat = "d MMM HH:mm"
         let last = formatter.string(from: Date(timeIntervalSince1970: TimeInterval(low.last?.0 ?? 0)))
         return "Low battery reported in \(low.count) of \(samples.count) intervals. Last at \(last)."
@@ -287,7 +289,7 @@ struct StationView: View {
             return
         } catch {
             if stats == nil {
-                self.error = "Can't reach the server. Pull down to try again."
+                self.error = L10n.tr("Can't reach the server. Pull down to try again.")
             }
             return
         }
@@ -301,7 +303,7 @@ struct StationView: View {
         } catch APIError.cancelled {
         } catch {
             if history == nil {
-                self.error = "Can't load history. Pull down to try again."
+                self.error = L10n.tr("Can't load history. Pull down to try again.")
             }
         }
     }

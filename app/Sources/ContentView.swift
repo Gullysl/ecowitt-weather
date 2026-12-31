@@ -7,15 +7,15 @@ struct ContentView: View {
     var body: some View {
         TabView {
             NowView(store: store)
-                .tabItem { Label("Now", systemImage: "thermometer.medium") }
+                .tabItem { Label(L10n.tr("Now"), systemImage: "thermometer.medium") }
             ForecastView(store: store)
-                .tabItem { Label("Forecast", systemImage: "cloud.sun.fill") }
+                .tabItem { Label(L10n.tr("Forecast"), systemImage: "cloud.sun.fill") }
             HistoryView(store: store)
-                .tabItem { Label("History", systemImage: "chart.xyaxis.line") }
+                .tabItem { Label(L10n.tr("History"), systemImage: "chart.xyaxis.line") }
             AlertsView()
-                .tabItem { Label("Alerts", systemImage: "bell.badge.fill") }
+                .tabItem { Label(L10n.tr("Alerts"), systemImage: "bell.badge.fill") }
             SettingsView(store: store)
-                .tabItem { Label("Settings", systemImage: "gearshape.fill") }
+                .tabItem { Label(L10n.tr("Settings"), systemImage: "gearshape.fill") }
         }
         .preferredColorScheme(.dark)
         .task { await loop() }

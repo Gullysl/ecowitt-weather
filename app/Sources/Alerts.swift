@@ -7,17 +7,17 @@ enum AlertKind: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .frost: return "Frost"
-        case .snow: return "Snow likely"
-        case .heat: return "Heat"
-        case .wind: return "Strong wind"
-        case .heavyRain: return "Heavy rain"
-        case .rainSoon: return "Rain imminent"
-        case .rainStarting: return "Rain starting"
-        case .pressureDrop: return "Pressure falling fast"
-        case .stationOffline: return "Station offline"
-        case .consoleBattery: return "Console battery low"
-        case .arrayBattery: return "Outdoor array battery low"
+        case .frost: return L10n.tr("Frost")
+        case .snow: return L10n.tr("Snow likely")
+        case .heat: return L10n.tr("Heat")
+        case .wind: return L10n.tr("Strong wind")
+        case .heavyRain: return L10n.tr("Heavy rain")
+        case .rainSoon: return L10n.tr("Rain imminent")
+        case .rainStarting: return L10n.tr("Rain starting")
+        case .pressureDrop: return L10n.tr("Pressure falling fast")
+        case .stationOffline: return L10n.tr("Station offline")
+        case .consoleBattery: return L10n.tr("Console battery low")
+        case .arrayBattery: return L10n.tr("Outdoor array battery low")
         }
     }
 
@@ -285,6 +285,7 @@ enum AlertEngine {
 
     private static func clock(_ ts: Int) -> String {
         let f = DateFormatter()
+        f.locale = AppLanguage.saved.locale
         f.timeStyle = .short
         f.dateStyle = .none
         return f.string(from: Date(timeIntervalSince1970: TimeInterval(ts)))
