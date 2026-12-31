@@ -102,6 +102,45 @@ struct AccuracyBucket: Codable {
     let hours: Int
     let mae_c: Double?
     let persistence_mae_c: Double?
+    let bias_c: Double?
+    let benchmark_mae_c: Double?
+    let benchmark_hours: Int?
+}
+
+/// One lead bucket for a variable whose units differ from temperature:
+/// wind uses mae_ms/bias_ms, humidity mae_pct/bias_pct, pressure mae_hpa/bias_hpa.
+struct VariableBucket: Codable {
+    let hours: Int
+    let mae_ms: Double?
+    let bias_ms: Double?
+    let benchmark_mae_ms: Double?
+    let mae_pct: Double?
+    let bias_pct: Double?
+    let benchmark_mae_pct: Double?
+    let mae_hpa: Double?
+    let bias_hpa: Double?
+    let benchmark_mae_hpa: Double?
+}
+
+struct RainAmountAccuracy: Codable {
+    let hours: Int
+    let mae_mm: Double?
+    let forecast_mm: Double?
+    let measured_mm: Double?
+    let benchmark_mae_mm: Double?
+    let benchmark_hours: Int?
+}
+
+struct DailyAccuracy: Codable {
+    let days_checked: Int
+    let high_mae_c: Double?
+    let low_mae_c: Double?
+}
+
+struct RainCalibration: Codable {
+    let hours_checked: Int
+    let hours_needed: Int
+    let active: Bool
 }
 
 struct RainBucket: Codable {
@@ -130,8 +169,15 @@ struct StationStats: Codable {
 struct Accuracy: Codable {
     let temperature: [String: AccuracyBucket]
     let rain: [String: RainBucket]
+    let wind: [String: VariableBucket]?
+    let humidity: [String: VariableBucket]?
+    let pressure: [String: VariableBucket]?
+    let rain_amount: RainAmountAccuracy?
+    let daily: DailyAccuracy?
+    let rain_calibration: RainCalibration?
     let method_version: Int?
     let scored_note: String?
+    let benchmark_provider: String?
 
     /// Plain-English verdict on whether rain forecasts are separating wet hours from dry ones.
     var rainVerdict: String? {
@@ -144,6 +190,18 @@ struct Accuracy: Codable {
         if gap >= 20 { return "The forecast is separating wet and dry hours well." }
         if gap >= 10 { return "It is separating wet and dry hours a little." }
         return "It is not yet separating wet and dry hours."
+    }
+
+    /// Hours-weighted mean of a variable's bucket MAE.
+    func weighted(_ buckets: [String: VariableBucket]?, _ keyPath: KeyPath<VariableBucket, Double?>) -> Double? {
+        var total = 0.0, hours = 0
+        for bucket in (buckets ?? [:]).values {
+            if let value = bucket[keyPath: keyPath], value.isFinite {
+                total += value * Double(bucket.hours)
+                hours += bucket.hours
+            }
+        }
+        return hours > 0 ? total / Double(hours) : nil
     }
 }
 

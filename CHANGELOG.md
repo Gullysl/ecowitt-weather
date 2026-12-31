@@ -6,6 +6,14 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.15 (build 43)
+- Accuracy now also verifies wind speed, humidity, pressure, daily high/low and rain amount, alongside temperature and rain-or-not.
+- Added an Open-Meteo external benchmark: the Pi stores its forecast for the same hours and scores it against the station, but never feeds it into the local forecast.
+- Added automatic rain probability calibration: once 100 finished hours have been scored, the station applies a smoothed, monotonic calibration curve to hourly rain probabilities. The accuracy card shows how many hours until it starts.
+- Forecast tab summary now states the strongest wind expected in the next 24 hours.
+- Added daily SQLite database backups on the Pi (30 kept, including forecast state) with a systemd timer.
+- French translations for the new accuracy and wind wording.
+
 ## 1.4.14 (build 42)
 - Rain chart x-axis labels now start at the leftmost forecast/rain hour and step every 3 hours from there, instead of snapping to midnight (which left the first bars unlabelled and made 00 look oddly placed).
 

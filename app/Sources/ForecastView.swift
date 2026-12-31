@@ -129,12 +129,18 @@ struct ForecastView: View {
             text = "No rain expected in the next 24 hours."
         }
         let temps = f.hours.map(\.temp)
+        let strongest = f.hours.compactMap(\.wind).max()
         return Card {
             VStack(alignment: .leading, spacing: 6) {
                 Text(text).font(.title3.weight(.semibold))
                 Text("High \(units.tempC(temps.max())), low \(units.tempC(temps.min())) over the next 24 hours.")
                     .font(.subheadline)
                     .foregroundStyle(.white.opacity(0.8))
+                if let strongest {
+                    Text(L10n.tr("Strongest wind around %@.", units.windMph(strongest * 2.23694)))
+                        .font(.subheadline)
+                        .foregroundStyle(.white.opacity(0.8))
+                }
             }
         }
     }
@@ -348,57 +354,7 @@ struct ForecastView: View {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("How accurate is it?", icon: "checkmark.seal")
                 if let a = store.accuracy {
-                    ForEach(["1-3h", "4-6h", "7-12h", "13-24h"], id: \.self) { key in
-                        if let b = a.temperature[key] {
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack {
-                                    Text("Temperature, \(key) ahead")
-                                    Spacer()
-                                    Text(b.mae_c.map { String(format: "±%.1f°C", $0) } ?? "learning")
-                                        .fontWeight(.semibold)
-                                        .foregroundStyle(b.mae_c == nil ? .white.opacity(0.6) : .white)
-                                }
-                                if let mae = b.mae_c, let base = b.persistence_mae_c {
-                                    Text(String(format: "Assuming “same as now” would be ±%.1f°C · %d hours checked", base, b.hours) + (mae > base ? " · the model is behind" : ""))
-                                        .font(.caption)
-                                        .foregroundStyle(.white.opacity(0.7))
-                                }
-                            }
-                            .font(.subheadline)
-                        }
-                    }
-                    Divider().overlay(Color.white.opacity(0.2))
-                    Text(L10n.tr("Rain"))
-                        .font(.subheadline.weight(.semibold))
-                    ForEach(["likely", "unlikely"], id: \.self) { key in
-                        if let b = a.rain[key] {
-                            VStack(alignment: .leading, spacing: 2) {
-                                HStack {
-                                    Text(L10n.tr(key == "likely" ? "Rain forecast 50% or more" : "Rain forecast under 50%"))
-                                    Spacer()
-                                    Text(b.rain_happened_pct.map { L10n.tr("rain fell %lld%% of the time", $0) } ?? "—")
-                                        .fontWeight(.semibold)
-                                }
-                                Text(L10n.tr("%lld hours checked", b.hours))
-                                    .font(.caption)
-                                    .foregroundStyle(.white.opacity(0.7))
-                            }
-                            .font(.subheadline)
-                        }
-                    }
-                    Text(L10n.tr("An hour counts as wet when at least 0.2 mm of rain falls in it. A good rain forecast should show a much higher wet rate for “likely” hours than “unlikely” hours."))
-                        .font(.caption)
-                        .foregroundStyle(.white.opacity(0.8))
-                    if let verdict = a.rainVerdict {
-                        Text(L10n.tr(verdict))
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.white.opacity(0.9))
-                    }
-                    if let note = a.scored_note {
-                        Text(L10n.tr(note))
-                            .font(.caption)
-                            .foregroundStyle(.white.opacity(0.7))
-                    }
+                    AccuracyDetails(a: a, units: units)
                     Text(L10n.tr("Checked against your station. Gets more reliable as more forecasts are checked."))
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))

@@ -2546,7 +2546,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Température, dans %@"
+            "value": "Température, à %@"
           }
         }
       }
@@ -3126,7 +3126,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "apprentissage"
+            "value": "en apprentissage"
           }
         }
       }
@@ -4477,6 +4477,166 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une heure est considérée comme humide lorsqu'au moins 0,2 mm de pluie y tombe. Une bonne prévision de pluie devrait afficher un taux d'heures humides bien plus élevé pour les heures « probables » que pour les heures « peu probables »."
+          }
+        }
+      }
+    },
+    "Assuming “same as now” would be %@ · %d hours checked": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En supposant « comme maintenant », l'erreur serait de %@ · %d heures contrôlées"
+          }
+        }
+      }
+    },
+    "the model is behind": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "le modèle est en retard"
+          }
+        }
+      }
+    },
+    "Open-Meteo benchmark: %@ · %lld hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Référence Open-Meteo : %@ · %lld heures"
+          }
+        }
+      }
+    },
+    "Wind speed, next 24 hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse du vent, prochaines 24 heures"
+          }
+        }
+      }
+    },
+    "Humidity, next 24 hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Humidité, prochaines 24 heures"
+          }
+        }
+      }
+    },
+    "Pressure, next 24 hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pression, prochaines 24 heures"
+          }
+        }
+      }
+    },
+    "Daily high / low, %lld days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum / minimum quotidien, %lld jours"
+          }
+        }
+      }
+    },
+    "Rain amount, %lld hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantité de pluie, %lld heures"
+          }
+        }
+      }
+    },
+    "forecast %@ · measured %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "prévu %@ · mesuré %@"
+          }
+        }
+      }
+    },
+    "Open-Meteo benchmark: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Référence Open-Meteo : %@"
+          }
+        }
+      }
+    },
+    "Open-Meteo benchmark: off by %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Référence Open-Meteo : écart de %@"
+          }
+        }
+      }
+    },
+    "Rain probabilities are calibrated from %lld checked hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les probabilités de pluie sont calibrées à partir de %lld heures contrôlées."
+          }
+        }
+      }
+    },
+    "Rain calibration starts after %lld checked hours (%lld so far).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le calibrage de la pluie commence après %lld heures contrôlées (%lld pour l'instant)."
+          }
+        }
+      }
+    },
+    "External benchmark: %@. It is only scored against the station, never used in the forecast.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Référence externe : %@. Elle sert uniquement à comparer avec la station, jamais à la prévision."
+          }
+        }
+      }
+    },
+    "Strongest wind around %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vent le plus fort autour de %@."
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld jours"
           }
         }
       }

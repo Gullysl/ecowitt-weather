@@ -1,12 +1,14 @@
 import json
 import os
 from bisect import bisect_left
+from datetime import date, datetime, timedelta
 import shutil
 import sqlite3
 import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
+from zoneinfo import ZoneInfo
 
 from logger import BASE_DIR, DB_PATH, ENV_PATH, load_env
 
@@ -49,6 +51,9 @@ def station_location():
 
 STATION_LAT, STATION_LON, STATION_ELEV_M = station_location()
 QNH_FACTOR = (1 - 0.0065 * STATION_ELEV_M / 288.15) ** -5.257
+TZ = ZoneInfo("Europe/London")
+BENCHMARK_PROVIDER = "open_meteo"
+RAIN_CALIBRATION_MIN_HOURS = 100
 
 
 def history(conn, range_key):
@@ -238,12 +243,12 @@ def current_method(conn):
 def accuracy(conn):
     """Scores each forecast once per target hour, against one measurement per target hour.
 
-    Only forecasts from the current method version are scored, so old forecasts made before a
-    method change (such as the early-hour persistence blend) do not drag the score down.
-    For each lead bucket, a target hour counts once: the earliest issue that forecast it at a
-    lead inside the bucket.  The measured value is the mean of readings within 30 minutes of
-    the target.  A persistence baseline (the reading closest to when that forecast was issued)
-    is scored on the same hours, so the model can be judged against "same as now".
+    Only forecasts from the current method version are scored.  For each lead bucket, a target
+    hour counts once: the earliest issue that forecast it at a lead inside the bucket.  The
+    measured value is the mean of readings within 30 minutes of the target.  Temperature also
+    shows a persistence baseline ("same as now").  Open-Meteo forecasts stored in
+    benchmark_hours are scored on the same hours only as an external benchmark; they never
+    feed the local forecast.
     """
     now = int(time.time())
     version = current_method(conn)
@@ -251,11 +256,33 @@ def accuracy(conn):
     vargs = () if version is None else (version,)
     buckets = [("1-3h", 1, 3), ("4-6h", 4, 6), ("7-12h", 7, 12), ("13-24h", 13, 24)]
 
-    def measured(ts):
-        row = conn.execute(
-            "SELECT AVG(temp_out_f) FROM readings WHERE ts BETWEEN ? AND ?", (ts - 1800, ts + 1800)
-        ).fetchone()
-        return None if row[0] is None else (row[0] - 32) * 5 / 9
+    try:
+        benchmark_rows = conn.execute(
+            "SELECT issue_ts, target_ts, temp, humidity, pressure, wind, precip_mm "
+            "FROM benchmark_hours WHERE provider = ?",
+            (BENCHMARK_PROVIDER,),
+        ).fetchall()
+        benchmarks = {(int(r[0]), int(r[1])): r[2:] for r in benchmark_rows}
+    except sqlite3.OperationalError:
+        benchmarks = {}
+
+    observed_cache = {}
+
+    def observed(ts):
+        if ts not in observed_cache:
+            row = conn.execute(
+                "SELECT AVG(temp_out_f), AVG(hum_out), AVG(pressure_inhg), AVG(wind_mph) "
+                "FROM readings WHERE ts BETWEEN ? AND ?",
+                (ts - 1800, ts + 1800),
+            ).fetchone()
+            if row is None or all(v is None for v in row):
+                observed_cache[ts] = None
+            else:
+                t = None if row[0] is None else (row[0] - 32) * 5 / 9
+                p = None if row[2] is None else row[2] * 33.8639 * QNH_FACTOR
+                w = None if row[3] is None else row[3] * 0.44704
+                observed_cache[ts] = (t, row[1], p, w)
+        return observed_cache[ts]
 
     def nearest_temp(ts):
         row = conn.execute(
@@ -264,81 +291,194 @@ def accuracy(conn):
         ).fetchone()
         return None if row is None or row[0] is None else (row[0] - 32) * 5 / 9
 
-    temp = {}
+    def mean(values):
+        return sum(values) / len(values) if values else None
+
+    def rounded(values):
+        m = mean(values)
+        return None if m is None else round(m, 2)
+
+    temp, wind, humidity, pressure = {}, {}, {}, {}
     for label, lo, hi in buckets:
         rows = conn.execute(
             """
-            SELECT target_ts, MIN(issue_ts), temp FROM forecast_hours
+            SELECT target_ts, MIN(issue_ts), temp, humidity, pressure, wind, precip_amt
+            FROM forecast_hours
             WHERE hours_ahead BETWEEN ? AND ? AND target_ts <= ?{vfilter}
             GROUP BY target_ts
             """.format(vfilter=vfilter),
             (lo, hi, now) + vargs,
         ).fetchall()
-        model_err, persist_err, cached = [], [], {}
-        for target, issue, forecast_t in rows:
-            obs = measured(target)
-            if obs is None or forecast_t is None:
+        t_err, t_bias, persist_err, t_bench = [], [], [], []
+        w_err, w_bias, w_bench = [], [], []
+        h_err, h_bias, h_bench = [], [], []
+        p_err, p_bias, p_bench = [], [], []
+        cached = {}
+        for target, issue, ft, fh, fp, fw, _famt in rows:
+            obs = observed(target)
+            if obs is None:
                 continue
-            model_err.append(abs(forecast_t - obs))
-            if issue not in cached:
-                cached[issue] = nearest_temp(issue)
-            if cached[issue] is not None:
-                persist_err.append(abs(cached[issue] - obs))
+            ot, oh, op, ow = obs
+            if ft is not None and ot is not None:
+                t_err.append(abs(ft - ot))
+                t_bias.append(ft - ot)
+                if issue not in cached:
+                    cached[issue] = nearest_temp(issue)
+                if cached[issue] is not None:
+                    persist_err.append(abs(cached[issue] - ot))
+            b = benchmarks.get((issue, target))
+            if b is not None:
+                bt, bh, bp, bw, _bm = b
+                if ft is not None and ot is not None and bt is not None:
+                    t_bench.append(abs(bt - ot))
+                if fw is not None and ow is not None and bw is not None:
+                    w_bench.append(abs(bw - ow))
+                if fh is not None and oh is not None and bh is not None:
+                    h_bench.append(abs(bh - oh))
+                if fp is not None and op is not None and bp is not None:
+                    p_bench.append(abs(bp - op))
+            if fw is not None and ow is not None:
+                w_err.append(abs(fw - ow))
+                w_bias.append(fw - ow)
+            if fh is not None and oh is not None:
+                h_err.append(abs(fh - oh))
+                h_bias.append(fh - oh)
+            if fp is not None and op is not None:
+                p_err.append(abs(fp - op))
+                p_bias.append(fp - op)
         temp[label] = {
-            "hours": len(model_err),
-            "mae_c": round(sum(model_err) / len(model_err), 2) if model_err else None,
-            "persistence_mae_c": round(sum(persist_err) / len(persist_err), 2) if persist_err else None,
+            "hours": len(t_err),
+            "mae_c": rounded(t_err),
+            "persistence_mae_c": rounded(persist_err),
+            "bias_c": rounded(t_bias),
+            "benchmark_mae_c": rounded(t_bench),
+            "benchmark_hours": len(t_bench),
         }
-
-    rain = {}
-    for label, lo, hi in [("likely", 50, 100), ("unlikely", 0, 49)]:
-        rows = conn.execute(
-            """
-            SELECT target_ts, MIN(issue_ts), precip_prob FROM forecast_hours
-            WHERE precip_prob BETWEEN ? AND ? AND target_ts <= ?{vfilter}
-            GROUP BY target_ts
-            """.format(vfilter=vfilter),
-            (lo, hi, now) + vargs,
-        ).fetchall()
-        n = wet = 0
-        for target, _, _ in rows:
-            n += 1
-            hit = conn.execute(
-                "SELECT 1 FROM readings WHERE ts >= ? AND ts < ? AND rain_rate > 0 LIMIT 1", (target, target + 3600)
-            ).fetchone()
-            if hit:
-                wet += 1
-        rain[label] = {"hours": n, "rain_happened_pct": round(100 * wet / n) if n else None}
+        wind[label] = {
+            "hours": len(w_err),
+            "mae_ms": rounded(w_err),
+            "bias_ms": rounded(w_bias),
+            "benchmark_mae_ms": rounded(w_bench),
+            "benchmark_hours": len(w_bench),
+        }
+        humidity[label] = {
+            "hours": len(h_err),
+            "mae_pct": rounded(h_err),
+            "bias_pct": rounded(h_bias),
+            "benchmark_mae_pct": rounded(h_bench),
+            "benchmark_hours": len(h_bench),
+        }
+        pressure[label] = {
+            "hours": len(p_err),
+            "mae_hpa": rounded(p_err),
+            "bias_hpa": rounded(p_bias),
+            "benchmark_mae_hpa": rounded(p_bench),
+            "benchmark_hours": len(p_bench),
+        }
 
     # Rain is judged as the model defines a wet hour: at least 0.2 mm in the hour's
     # window around the hour, not a single drizzly minute.  One forecast per finished
-    # hour: the freshest issue.  Targets are snapped to the whole hour so rows written
-    # with a few seconds' offset still count once.
+    # hour: the freshest issue.  Targets are snapped to the whole hour.
     latest = {}
-    for target, issue, prob in conn.execute(
-        "SELECT target_ts, issue_ts, precip_prob FROM forecast_hours "
+    for target, issue, prob, amt in conn.execute(
+        "SELECT target_ts, issue_ts, precip_prob, precip_amt FROM forecast_hours "
         "WHERE precip_prob IS NOT NULL AND target_ts + 1800 <= ?" + vfilter + " ORDER BY issue_ts",
         (now,) + vargs,
     ):
         hour = ((target + 1800) // 3600) * 3600
         if hour + 1800 <= now:
-            latest[hour] = prob
+            latest[hour] = (prob, amt, issue)
     windows = rain_hours(conn, list(latest))
     scored = []
-    for hour, prob in latest.items():
+    amount_err, amount_forecast, amount_measured, amount_bench = [], [], [], []
+    for hour, (prob, amt, issue) in latest.items():
         mm, n = windows[hour]
-        if n >= WET_HOUR_MINUTES:
-            scored.append((prob, mm >= WET_HOUR_MM))
+        if n < WET_HOUR_MINUTES:
+            continue
+        scored.append((prob, mm >= WET_HOUR_MM))
+        amt = amt or 0.0
+        amount_err.append(abs(amt - mm))
+        amount_forecast.append(amt)
+        amount_measured.append(mm)
+        b = benchmarks.get((issue, hour))
+        if b is not None and b[4] is not None:
+            amount_bench.append(abs(b[4] - mm))
+    rain = {}
     for label, lo, hi in [("likely", 50, 100), ("unlikely", 0, 49)]:
         group = [wet for prob, wet in scored if lo <= prob <= hi]
         rain[label] = {"hours": len(group), "rain_happened_pct": round(100 * sum(group) / len(group)) if group else None}
+
+    # Daily high/low, using the day-ahead forecast (latest issue before local midnight).
+    today_ord = datetime.now(TZ).date().toordinal()
+    daily_days = []
+    for (ordinal,) in conn.execute(
+        "SELECT DISTINCT date_ord FROM forecast_days WHERE date_ord < ? ORDER BY date_ord", (today_ord,)
+    ).fetchall():
+        day = date.fromordinal(int(ordinal))
+        start_dt = datetime(day.year, day.month, day.day, tzinfo=TZ)
+        end_dt = start_dt + timedelta(days=1)
+        row = conn.execute(
+            "SELECT issue_ts, tmax, tmin, precip_prob, precip_amt FROM forecast_days "
+            "WHERE date_ord = ? AND issue_ts < ? ORDER BY issue_ts DESC LIMIT 1",
+            (ordinal, int(start_dt.timestamp())),
+        ).fetchone()
+        if row is None:
+            continue
+        obs = conn.execute(
+            "SELECT MAX(temp_out_f), MIN(temp_out_f), COUNT(*), MAX(rain_daily) "
+            "FROM readings WHERE ts >= ? AND ts < ?",
+            (int(start_dt.timestamp()), int(end_dt.timestamp())),
+        ).fetchone()
+        if obs is None or obs[2] is None or obs[2] < 1000 or obs[0] is None:
+            continue
+        high_c = (obs[0] - 32) * 5 / 9
+        low_c = (obs[1] - 32) * 5 / 9
+        daily_days.append({
+            "date_ord": int(ordinal),
+            "issue_ts": row[0],
+            "forecast_high_c": row[1],
+            "forecast_low_c": row[2],
+            "observed_high_c": round(high_c, 1),
+            "observed_low_c": round(low_c, 1),
+            "high_error_c": round(high_c - row[1], 2),
+            "low_error_c": round(low_c - row[2], 2),
+            "forecast_rain_prob": row[3],
+            "forecast_rain_mm": row[4],
+            "observed_rain_mm": round((obs[3] or 0) * 25.4, 1),
+        })
+    daily = {
+        "days_checked": len(daily_days),
+        "high_mae_c": rounded([abs(d["high_error_c"]) for d in daily_days]),
+        "low_mae_c": rounded([abs(d["low_error_c"]) for d in daily_days]),
+        "days": daily_days,
+    }
+
     return {
         "temperature": temp,
+        "wind": wind,
+        "humidity": humidity,
+        "pressure": pressure,
         "rain": rain,
+        "rain_amount": {
+            "hours": len(amount_err),
+            "mae_mm": rounded(amount_err),
+            "forecast_mm": round(sum(amount_forecast), 1) if amount_forecast else None,
+            "measured_mm": round(sum(amount_measured), 1) if amount_measured else None,
+            "benchmark_mae_mm": rounded(amount_bench),
+            "benchmark_hours": len(amount_bench),
+        },
+        "daily": daily,
+        "rain_calibration": {
+            "hours_checked": len(scored),
+            "hours_needed": RAIN_CALIBRATION_MIN_HOURS,
+            "active": len(scored) >= RAIN_CALIBRATION_MIN_HOURS,
+        },
         "method_version": version,
         "scored_note": "Only forecasts from the current method are scored.",
         "scored_hours_note": "one score per forecast target hour",
         "rain_definition": "a wet hour has at least 0.2 mm of rain (at least 30 minutes of readings)",
+        "benchmark_provider": "Open-Meteo",
+        "benchmark_note": "Open-Meteo is used only as a benchmark, never as input to the forecast.",
     }
 
 

@@ -1,0 +1,8 @@
+[Unit]
+Description=Ecowitt weather database backup
+
+[Service]
+Type=oneshot
+User=pi
+WorkingDirectory=/home/pi/ecowitt-logger
+ExecStart=/usr/bin/python3 /home/pi/ecowitt-logger/backup.py

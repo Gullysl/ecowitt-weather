@@ -143,49 +143,7 @@ struct HowForecastView: View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel(L10n.tr("How accurate it has been"), icon: "checkmark.seal")
-                ForEach([("1-3h", "1–3 h"), ("4-6h", "4–6 h"), ("7-12h", "7–12 h"), ("13-24h", "13–24 h")], id: \.0) { key, label in
-                    if let b = a.temperature[key] {
-                        VStack(alignment: .leading, spacing: 2) {
-                            row(L10n.tr("Temperature, %@", label),
-                                b.mae_c.map { L10n.tr("off by %@", magnitude($0)) } ?? "—")
-                            Text(b.persistence_mae_c.map {
-                                L10n.tr("“Same as now” is off by %@  ·  %lld hours checked", magnitude($0), b.hours)
-                            } ?? L10n.tr("%lld hours checked", b.hours))
-                                .font(.caption)
-                                .foregroundStyle(.white.opacity(0.7))
-                        }
-                    }
-                }
-                Divider().overlay(Color.white.opacity(0.2))
-                Text(L10n.tr("Rain"))
-                    .font(.subheadline.weight(.semibold))
-                ForEach(["likely", "unlikely"], id: \.self) { key in
-                    if let b = a.rain[key] {
-                        VStack(alignment: .leading, spacing: 2) {
-                            row(L10n.tr(key == "likely" ? "Rain forecast 50% or more" : "Rain forecast under 50%"),
-                                b.rain_happened_pct.map { L10n.tr("rain fell %lld%% of the time", $0) } ?? "—")
-                            Text(L10n.tr("%lld hours checked", b.hours))
-                                .font(.caption)
-                                .foregroundStyle(.white.opacity(0.7))
-                        }
-                    }
-                }
-                Text(L10n.tr("An hour counts as wet when at least 0.2 mm of rain falls in it. A good rain forecast should show a much higher wet rate for “likely” hours than “unlikely” hours."))
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.8))
-                if let verdict = a.rainVerdict {
-                    Text(L10n.tr(verdict))
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.white.opacity(0.9))
-                }
-                if let note = a.scored_note {
-                    Text(L10n.tr(note))
-                        .font(.caption)
-                        .foregroundStyle(.white.opacity(0.7))
-                }
-                Text(L10n.tr("Each score compares one forecast hour with the station's reading for that hour. Lower is better."))
-                    .font(.caption)
-                    .foregroundStyle(.white.opacity(0.7))
+                AccuracyDetails(a: a, units: units)
             }
             .foregroundStyle(.white)
         }

@@ -26,7 +26,8 @@ CONTRACTS = [
     ("/api/forecast/explain", ["issued", "inputs", "learning", "hours", "accuracy", "method"], {
         "hours": ["target_ts", "hours_ahead", "condition", "temp", "raw_temp", "correction", "precip_prob", "wind"],
     }),
-    ("/api/forecast/accuracy", ["temperature", "rain"], {}),
+    ("/api/forecast/accuracy", ["temperature", "wind", "humidity", "pressure", "rain", "rain_amount",
+                                "daily", "rain_calibration", "benchmark_provider"], {}),
     ("/api/stats", ["ts", "battery_console", "battery_array", "solar_now", "uvi_now", "solar_peak_24h",
                     "solar_avg_24h", "battery_min_24h", "battery_avg_24h", "battery_max_24h",
                     "array_low_readings_24h", "array_samples_24h", "readings_24h", "readings", "first_ts"], {}),
