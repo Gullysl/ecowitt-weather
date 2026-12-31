@@ -77,12 +77,20 @@ struct InteractiveLineChart: View {
         return lower...(hi + pad)
     }
 
+    /// Only points inside the current zoom window are drawn, so nothing can spill past the
+    /// plot edges (and axes stay visible on iOS 16, where chartPlotStyle clipping hid them).
+    private func visiblePoints(_ s: ChartSeries) -> [ChartPoint] {
+        let domain = visibleDomain
+        return s.points.filter { $0.date >= domain.lowerBound && $0.date <= domain.upperBound }
+    }
+
     var body: some View {
         ZStack(alignment: .topTrailing) {
             Chart {
                 ForEach(Array(series.enumerated()), id: \.element.id) { _, s in
+                    let points = visiblePoints(s)
                     if bars {
-                        ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
+                        ForEach(Array(points.enumerated()), id: \.offset) { _, p in
                             BarMark(
                                 x: .value("Time", p.date),
                                 y: .value("Value", p.value)
@@ -92,7 +100,7 @@ struct InteractiveLineChart: View {
                         }
                     } else {
                         if band {
-                            ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
+                            ForEach(Array(points.enumerated()), id: \.offset) { _, p in
                                 if let low = p.low, let high = p.high {
                                     AreaMark(
                                         x: .value("Time", p.date),
@@ -104,7 +112,7 @@ struct InteractiveLineChart: View {
                                 }
                             }
                         }
-                        ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
+                        ForEach(Array(points.enumerated()), id: \.offset) { _, p in
                             LineMark(
                                 x: .value("Time", p.date),
                                 y: .value("Value", p.value),
@@ -113,7 +121,7 @@ struct InteractiveLineChart: View {
                             .foregroundStyle(s.color)
                             .interpolationMethod(.monotone)
                         }
-                        if s.points.count == 1, let p = s.points.first {
+                        if points.count == 1, let p = points.first {
                             PointMark(x: .value("Time", p.date), y: .value("Value", p.value))
                                 .foregroundStyle(s.color)
                                 .symbolSize(55)
@@ -125,7 +133,8 @@ struct InteractiveLineChart: View {
                         .foregroundStyle(.white.opacity(0.35))
                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
                     ForEach(Array(series.enumerated()), id: \.element.id) { _, s in
-                        if let p = s.points.min(by: {
+                        let points = visiblePoints(s)
+                        if let p = points.min(by: {
                             abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date))
                         }) {
                             PointMark(x: .value("Selected", p.date), y: .value("Value", p.value))
@@ -154,9 +163,6 @@ struct InteractiveLineChart: View {
                         AxisValueLabel { Text(axisLabel(date)) }
                     }
                 }
-            }
-            .chartPlotStyle { plotArea in
-                plotArea.clipped()
             }
             .frame(height: height)
             .chartOverlay { proxy in

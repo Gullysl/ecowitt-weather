@@ -142,8 +142,7 @@ struct MetricDetailView: View {
                         }
                     }
                     .chartXScale(domain: start...end)
-                    .chartPlotStyle { plotArea in plotArea.clipped() }
-                    .chartYAxis {
+                        .chartYAxis {
                         AxisMarks(position: .leading, values: .automatic(desiredCount: 3)) { value in
                             AxisGridLine().foregroundStyle(.white.opacity(0.15))
                             AxisValueLabel {

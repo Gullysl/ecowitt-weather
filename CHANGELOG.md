@@ -9,6 +9,9 @@ builds were not kept, so they cannot be rebuilt.
 - Added offline unit tests for daily learning, service restart mapping and Swift/Swift hygiene (double-escaped format strings, missing French L10n keys); CI now runs them.
 - `forecaster.py` no longer needs `keys.env` at import time, so tests can import it.
 
+## 1.4.28 (build 56)
+- Fixed missing x/y axes on iOS 16 introduced by chartPlotStyle clipping; zoomed charts now draw only points inside the visible time window instead, so content stays inside the plot while axes render normally on every iOS version.
+
 ## 1.4.27 (build 55)
 - Charts now clip plot content to the graph area and use monotone (non-overshooting) curves, so zoomed lines/bands and rain-rate spikes can no longer spill outside the card or shoot past the plot ends.
 - Rain-chart bars also clip to their plot area.
