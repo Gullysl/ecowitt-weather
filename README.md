@@ -125,6 +125,16 @@ PYTHONPATH=forecast python3 -m unittest discover -s tests -p 'test_*.py' -v
 WEATHER_URL=https://your-server WEATHER_TOKEN=... python3 tests/api_contract.py
 ```
 
+Optional iOS UI smoke test (needs an installed iOS Simulator runtime; captures Home, Forecast, History,
+Alerts and Settings screenshots and can use a live station via the environment override):
+
+```sh
+cd app && xcodegen generate
+TEST_RUNNER_WEATHER_URL=https://your-server TEST_RUNNER_WEATHER_TOKEN=... \
+xcodebuild test -project EcowittWeather.xcodeproj -scheme EcowittWeather \
+  -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO
+```
+
 ## Forecast method and limitations
 
 - The local model is statistical (gradient-boosted trees trained on years of airport observations),

@@ -159,6 +159,11 @@ struct ServerConfig {
     var isComplete: Bool { !baseURL.isEmpty && !token.isEmpty }
 
     static func load() -> ServerConfig {
+        // UI tests can inject a server without writing secrets into the app container.
+        let env = ProcessInfo.processInfo.environment
+        if let url = env["WEATHER_URL"], let token = env["WEATHER_TOKEN"], !url.isEmpty, !token.isEmpty {
+            return ServerConfig(baseURL: url, token: token)
+        }
         let d = UserDefaults.standard
         return ServerConfig(baseURL: d.string(forKey: "serverURL") ?? "", token: d.string(forKey: "token") ?? "")
     }

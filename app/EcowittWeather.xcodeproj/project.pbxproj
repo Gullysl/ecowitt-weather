@@ -50,9 +50,17 @@
 		CE0C5610D31B5892C1E3AC22 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1029DB348B77ED82DD9F1F8F /* Components.swift */; };
 		CE68B560FA23F0E98FCFADE7 /* Sun.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D3268D84C74FA9EBBC66713 /* Sun.swift */; };
 		CEB16E19407AF8A6585084D6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559EA96B9379ABF365A0AC9F /* SettingsView.swift */; };
+		DBBDEA911FE32C76A2A08197 /* SmokeUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98A5855F74E4AF410694D4EA /* SmokeUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		11FB6F1494A46CCA72C062C7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D05E5A6442A52821CD99556A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4AFD095D894088DF502D8866;
+			remoteInfo = EcowittWeather;
+		};
 		D757FD193AFE2FDC41884EBB /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = D05E5A6442A52821CD99556A /* Project object */;
@@ -90,6 +98,7 @@
 		380A98BECD02770DB54EFED4 /* HowForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HowForecastView.swift; sourceTree = "<group>"; };
 		430EEBBA477EB5084CE84382 /* Explainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Explainer.swift; sourceTree = "<group>"; };
 		433560ADAFE3092A0068DD02 /* AppShortcuts.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = AppShortcuts.strings; path = fr.lproj/AppShortcuts.strings; sourceTree = "<group>"; };
+		434F764CFC8712A6FEEA893A /* EcowittWeatherUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EcowittWeatherUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		4AEA47F9511CBB9C3D4AAB06 /* WeatherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherWidget.swift; sourceTree = "<group>"; };
 		5490FF5CEA77B9FD5540CC57 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		54F7F54F3F8766824732806F /* MetricChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricChart.swift; sourceTree = "<group>"; };
@@ -107,6 +116,7 @@
 		8AFEA449795F4B6CE2D82162 /* AlertsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertsView.swift; sourceTree = "<group>"; };
 		8DCE21706505DC423D80040E /* CurrentWeather.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurrentWeather.swift; sourceTree = "<group>"; };
 		9097799EE9974F85FBE1A8E6 /* Weather.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Weather.entitlements; sourceTree = "<group>"; };
+		98A5855F74E4AF410694D4EA /* SmokeUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeUITests.swift; sourceTree = "<group>"; };
 		9B0632041543327D14190140 /* NowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowView.swift; sourceTree = "<group>"; };
 		A8AAFD1E1F63FA63CE90EA09 /* ForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastView.swift; sourceTree = "<group>"; };
 		B86C2F98F0E89E2D5B712BE6 /* InteractiveLineChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractiveLineChart.swift; sourceTree = "<group>"; };
@@ -178,9 +188,18 @@
 			isa = PBXGroup;
 			children = (
 				211448A11C64EFB809C6037A /* EcowittWeather.app */,
+				434F764CFC8712A6FEEA893A /* EcowittWeatherUITests.xctest */,
 				7E41C0A471D213C8382C2746 /* WeatherWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		947E612A48192C2AEF565280 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				98A5855F74E4AF410694D4EA /* SmokeUITests.swift */,
+			);
+			path = UITests;
 			sourceTree = "<group>";
 		};
 		A3C1DBE6F0751B88FD45F823 /* Resources */ = {
@@ -201,6 +220,7 @@
 				A3C1DBE6F0751B88FD45F823 /* Resources */,
 				23E517A27A0773DD66ECAE65 /* Shared */,
 				3DCCFA24A91C5D68294C4694 /* Sources */,
+				947E612A48192C2AEF565280 /* UITests */,
 				EECBD3E944C6D398A3EBC8C2 /* WidgetExtension */,
 				3E81DDE59753F254D2CED91B /* Products */,
 			);
@@ -239,6 +259,24 @@
 			productReference = 211448A11C64EFB809C6037A /* EcowittWeather.app */;
 			productType = "com.apple.product-type.application";
 		};
+		4CEB4CF868C235FD7AE83A6F /* EcowittWeatherUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA9C766673757B077D07F3DF /* Build configuration list for PBXNativeTarget "EcowittWeatherUITests" */;
+			buildPhases = (
+				EDF156714F7138717C8DAABA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7AC8F153D1BA2A4C3698000C /* PBXTargetDependency */,
+			);
+			name = EcowittWeatherUITests;
+			packageProductDependencies = (
+			);
+			productName = EcowittWeatherUITests;
+			productReference = 434F764CFC8712A6FEEA893A /* EcowittWeatherUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		AF4B8DBB2672EB7A8A74940E /* WeatherWidget */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = BCDE8828DD61F24E6BEE4319 /* Build configuration list for PBXNativeTarget "WeatherWidget" */;
@@ -265,6 +303,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					4CEB4CF868C235FD7AE83A6F = {
+						TestTargetID = 4AFD095D894088DF502D8866;
+					};
 				};
 			};
 			buildConfigurationList = 5C59412BEC99A76A18208F6F /* Build configuration list for PBXProject "EcowittWeather" */;
@@ -284,6 +325,7 @@
 			targets = (
 				4AFD095D894088DF502D8866 /* EcowittWeather */,
 				AF4B8DBB2672EB7A8A74940E /* WeatherWidget */,
+				4CEB4CF868C235FD7AE83A6F /* EcowittWeatherUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -355,9 +397,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EDF156714F7138717C8DAABA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DBBDEA911FE32C76A2A08197 /* SmokeUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		7AC8F153D1BA2A4C3698000C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4AFD095D894088DF502D8866 /* EcowittWeather */;
+			targetProxy = 11FB6F1494A46CCA72C062C7 /* PBXContainerItemProxy */;
+		};
 		81745A385E9B8E5BD98F35FB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = AF4B8DBB2672EB7A8A74940E /* WeatherWidget */;
@@ -373,14 +428,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = Resources/Weather.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 52;
+				CURRENT_PROJECT_VERSION = 53;
 				INFOPLIST_FILE = Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.4.24;
+				MARKETING_VERSION = 1.4.25;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather;
 				PRODUCT_NAME = Weather;
 				SDKROOT = iphoneos;
@@ -453,20 +508,41 @@
 			};
 			name = Debug;
 		};
+		6C75FA0E812AB88AF6DC88A1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = EcowittWeather;
+			};
+			name = Debug;
+		};
 		6E1D1C48A0B8E0D3C4AD5087 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 52;
+				CURRENT_PROJECT_VERSION = 53;
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.24;
+				MARKETING_VERSION = 1.4.25;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather.widget;
 				PRODUCT_NAME = WeatherWidget;
 				SDKROOT = iphoneos;
@@ -483,14 +559,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = Resources/Weather.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 52;
+				CURRENT_PROJECT_VERSION = 53;
 				INFOPLIST_FILE = Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.4.24;
+				MARKETING_VERSION = 1.4.25;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather;
 				PRODUCT_NAME = Weather;
 				SDKROOT = iphoneos;
@@ -500,20 +576,41 @@
 			};
 			name = Debug;
 		};
+		B23B9645AB298428540EFA4C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.10;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = EcowittWeather;
+			};
+			name = Release;
+		};
 		DAB3C88B36F18A09D84FA07A /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 52;
+				CURRENT_PROJECT_VERSION = 53;
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.24;
+				MARKETING_VERSION = 1.4.25;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather.widget;
 				PRODUCT_NAME = WeatherWidget;
 				SDKROOT = iphoneos;
@@ -596,6 +693,15 @@
 			buildConfigurations = (
 				1E1A831FD3313850737A6651 /* Debug */,
 				FAC6C6C78A362F284AF29690 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AA9C766673757B077D07F3DF /* Build configuration list for PBXNativeTarget "EcowittWeatherUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C75FA0E812AB88AF6DC88A1 /* Debug */,
+				B23B9645AB298428540EFA4C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -93,7 +93,9 @@ struct HistoryView: View {
                         HStack(alignment: .firstTextBaseline) {
                             Text(dayLabel(d.date) + (d.complete ? "" : " *"))
                                 .font(.subheadline.weight(.semibold))
-                                .frame(width: 96, alignment: .leading)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.8)
+                                .frame(width: 108, alignment: .leading)
                             Text(d.high_c.map { units.tempC($0) } ?? "—") + Text(L10n.tr(" / ")).foregroundColor(.white.opacity(0.6)) + Text(d.low_c.map { units.tempC($0) } ?? "—")
                             Spacer()
                             Text(units.rainInches(d.rain_in)).font(.subheadline).foregroundStyle(.white.opacity(0.8))

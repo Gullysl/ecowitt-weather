@@ -252,10 +252,11 @@ struct NowView: View {
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                         .lineLimit(2)
-                        .frame(height: 30, alignment: .topLeading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(height: 32, alignment: .topLeading)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .frame(height: 94, alignment: .topLeading)
+                .frame(height: 96, alignment: .topLeading)
             }
         }
         .buttonStyle(.plain)

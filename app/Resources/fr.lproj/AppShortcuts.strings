@@ -3,5 +3,3 @@
 "Ask ${applicationName} what it's like at home" = "Demande à ${applicationName} comment il fait à la maison";
 "Ask ${applicationName} for a weather summary" = "Demande à ${applicationName} un résumé de la météo";
 "Ask ${applicationName} how the weather is at home" = "Demande à ${applicationName} le temps qu'il fait à la maison";
-"Temperature" = "Température";
-"Weather summary" = "Résumé météo";

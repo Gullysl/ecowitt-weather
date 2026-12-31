@@ -40,8 +40,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather
         PRODUCT_NAME: Weather
-        MARKETING_VERSION: "1.4.24"
-        CURRENT_PROJECT_VERSION: "52"
+        MARKETING_VERSION: "1.4.25"
+        CURRENT_PROJECT_VERSION: "53"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         SWIFT_VERSION: "5.10"
         TARGETED_DEVICE_FAMILY: "1"
@@ -75,11 +75,35 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather.widget
         PRODUCT_NAME: WeatherWidget
-        MARKETING_VERSION: "1.4.24"
-        CURRENT_PROJECT_VERSION: "52"
+        MARKETING_VERSION: "1.4.25"
+        CURRENT_PROJECT_VERSION: "53"
         SWIFT_VERSION: "5.10"
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGNING_ALLOWED: NO
         CODE_SIGN_IDENTITY: ""
         CODE_SIGN_ENTITLEMENTS: WidgetExtension/Widget.entitlements
         SKIP_INSTALL: YES
+  EcowittWeatherUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: UITests
+    dependencies:
+      - target: EcowittWeather
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gullysl.ecowittweather.uitests
+        TEST_TARGET_NAME: EcowittWeather
+        SWIFT_VERSION: "5.10"
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGN_IDENTITY: ""
+schemes:
+  EcowittWeather:
+    build:
+      targets:
+        EcowittWeather: all
+    test:
+      targets:
+        - EcowittWeatherUITests

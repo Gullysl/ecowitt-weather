@@ -22,6 +22,7 @@ struct InteractiveLineChart: View {
     @State private var pinchStartZoom: CGFloat?
     @State private var panStartCenter: CGFloat?
     @State private var pinching = false
+    @State private var dragIsHorizontal: Bool?
 
     private let maxZoom: CGFloat = 12
 
@@ -142,7 +143,7 @@ struct InteractiveLineChart: View {
                     Rectangle()
                         .fill(Color.clear)
                         .contentShape(Rectangle())
-                        .gesture(dragGesture(proxy: proxy, geo: geo))
+                        .simultaneousGesture(dragGesture(proxy: proxy, geo: geo))
                         .simultaneousGesture(magnificationGesture())
                         .simultaneousGesture(
                             SpatialTapGesture()
@@ -179,6 +180,14 @@ struct InteractiveLineChart: View {
         DragGesture(minimumDistance: 0)
             .onChanged { value in
                 if pinching { return }
+                if dragIsHorizontal == nil {
+                    let dx = abs(value.translation.width)
+                    let dy = abs(value.translation.height)
+                    if dx < 6 && dy < 6 { return }
+                    // Let vertical swipes scroll the page instead of accidentally marking the chart.
+                    dragIsHorizontal = dx > dy * 1.15
+                }
+                guard dragIsHorizontal == true else { return }
                 if zoomed {
                     let plot = geo[proxy.plotAreaFrame]
                     if panStartCenter == nil { panStartCenter = center }
@@ -190,6 +199,7 @@ struct InteractiveLineChart: View {
             }
             .onEnded { _ in
                 panStartCenter = nil
+                dragIsHorizontal = nil
             }
     }
 
