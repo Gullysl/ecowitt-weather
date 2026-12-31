@@ -98,6 +98,14 @@ class AutoUpdateTests(unittest.TestCase):
         self.assertEqual(auto_update.changed_units({"ecowitt-backup.timer", "api.py"}),
                          {"ecowitt-backup.timer"})
 
+    def test_store_error_does_not_shadow_caught_error(self):
+        with open(os.path.join(ROOT, "app", "Sources", "Store.swift"), encoding="utf-8") as fh:
+            source = fh.read()
+        # Inside catch blocks, `error` is the caught Error; checking `error == nil` is always false.
+        self.assertIn("if history == nil && self.error == nil", source)
+        self.assertIn("if forecast == nil && self.error == nil", source)
+        self.assertIn("if stats == nil && self.error == nil", source)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -108,7 +108,7 @@ final class WeatherStore: ObservableObject {
             if range == requested { history = value }
         } catch APIError.cancelled {
         } catch {
-            if history == nil && error == nil {
+            if history == nil && self.error == nil {
                 self.error = message(for: error, hasData: false)
             }
         }
@@ -130,7 +130,7 @@ final class WeatherStore: ObservableObject {
             Self.store(value, "cache.forecast")
         } catch APIError.cancelled {
         } catch {
-            if forecast == nil && error == nil {
+            if forecast == nil && self.error == nil {
                 self.error = message(for: error, hasData: false)
             }
         }
@@ -173,7 +173,7 @@ final class WeatherStore: ObservableObject {
             Self.store(value, "cache.stats")
         } catch APIError.cancelled {
         } catch {
-            if stats == nil && error == nil {
+            if stats == nil && self.error == nil {
                 self.error = message(for: error, hasData: false)
             }
         }

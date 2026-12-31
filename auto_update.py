@@ -106,7 +106,7 @@ def main() -> int:
     services = restarts_for(changed)
     # A changed unit file may warrant restarting its own service too.
     for unit in units:
-        if unit.endswith(".service"):
+        if unit.endswith(".service") and unit != "ecowitt-update.service":
             services.add(unit[:-len(".service")])
     if not services:
         return 0

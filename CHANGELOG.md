@@ -9,6 +9,11 @@ builds were not kept, so they cannot be rebuilt.
 - Added offline unit tests for daily learning, service restart mapping and Swift/Swift hygiene (double-escaped format strings, missing French L10n keys); CI now runs them.
 - `forecaster.py` no longer needs `keys.env` at import time, so tests can import it.
 
+## 1.4.24 (build 52)
+- Fixed error handling in history/forecast/stats loading: the caught `Error` was shadowing `self.error`, so "can't reach server" was suppressed when those were the only missing caches.
+- Removed an unused season variable from the daily summary.
+- Auto-update no longer tries to restart itself when its own unit file changes; added a regression test.
+
 ## 1.4.23 (build 51)
 - Fixed the rain-timing line showing "40%%" instead of "40%", and tidied French percent spacing in the rain wording.
 

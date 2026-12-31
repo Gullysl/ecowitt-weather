@@ -21,23 +21,22 @@ enum Explainer {
 
     static func summary(_ c: Current, units: Units) -> String {
         let month = Calendar.current.component(.month, from: Date())
-        let season: String
         let baseline: Double
         // Natural English season phrases ("a cold winter’s day"), each with a French equivalent.
         let withFeelKey: String
         let withoutFeelKey: String
         switch month {
         case 12, 1, 2:
-            season = L10n.tr("winter"); baseline = 6
+            baseline = 6
             withFeelKey = "a %@ winter’s day"; withoutFeelKey = "a winter’s day"
         case 3...5:
-            season = L10n.tr("spring"); baseline = 11
+            baseline = 11
             withFeelKey = "a %@ spring day"; withoutFeelKey = "a spring day"
         case 6...8:
-            season = L10n.tr("summer"); baseline = 17
+            baseline = 17
             withFeelKey = "a %@ summer’s day"; withoutFeelKey = "a summer’s day"
         default:
-            season = L10n.tr("autumn"); baseline = 11
+            baseline = 11
             withFeelKey = "a %@ autumn day"; withoutFeelKey = "an autumn day"
         }
 
