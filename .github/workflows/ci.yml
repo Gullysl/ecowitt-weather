@@ -17,6 +17,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile Python
-        run: python3 -m compileall -q api.py forecaster.py logger.py backup.py backfill.py probe_history.py forecast/local_forecast
+        run: python3 -m compileall -q api.py forecaster.py logger.py backup.py backfill.py probe_history.py auto_update.py forecast/local_forecast
       - name: Check shell syntax
         run: sh -n app/tools/release.sh
+      - name: Run unit tests
+        run: PYTHONPATH=forecast python3 -m unittest discover -s tests -p 'test_*.py' -v

@@ -1,0 +1,8 @@
+[Unit]
+Description=Auto-update Ecowitt Weather from git
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/pi/ecowitt-logger/auto_update.py

@@ -34,6 +34,7 @@ only stored separately and scored against the station as an optional benchmark.
 | `forecast/local_forecast/` | Local forecast model ported from [homeassistant_local_forecast](https://github.com/leonardpitzu/homeassistant_local_forecast) by Leonard Pitzu and contributors (MIT). |
 | `vendor/homeassistant_local_forecast/` | Upstream reference copy (MIT, commit `3165b7e`). |
 | `backup.py` + `ecowitt-backup.*` | Consistent SQLite/state backup and daily systemd timer. |
+| `auto_update.py` + `ecowitt-update.*` | Every 5 minutes, fast-forwards a Pi git checkout and restarts affected services. |
 | `backfill.py`, `probe_history.py` | Optional history import and Ecowitt API probe utilities. |
 | `ecowitt-*.service`, `ecowitt-*.timer` | systemd units for the Pi. |
 | `app/` | iOS app, widget extension and shared code (XcodeGen project). |
@@ -58,8 +59,11 @@ only stored separately and scored against the station as an optional benchmark.
 
 ## Pi setup
 
-1. Copy the Python files, forecast models, `forecast/` and systemd units to a directory such as
-   `/home/pi/ecowitt-logger/`, or adjust the paths and `User=` in the units for your own user.
+1. Clone the repository on the Pi so it can auto-update:
+   ```sh
+   git clone https://github.com/Gullysl/ecowitt-weather.git /home/pi/ecowitt-logger
+   ```
+   Or copy the files manually and adjust paths/`User=` in the units for your own setup.
 2. Create `keys.env` from `keys.env.example` (mode `600`) with:
    - `ECOWITT_APPLICATION_KEY`, `ECOWITT_API_KEY`, `ECOWITT_MAC`
    - `WEATHER_TOKEN` — random token the app sends as `X-Token`
@@ -68,10 +72,20 @@ only stored separately and scored against the station as an optional benchmark.
    ```sh
    sudo cp ecowitt-*.service ecowitt-*.timer /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl enable --now ecowitt-logger ecowitt-api ecowitt-forecast ecowitt-backup.timer
+   sudo systemctl enable --now ecowitt-logger ecowitt-api ecowitt-forecast ecowitt-backup.timer ecowitt-update.timer
    ```
 4. Expose `http://127.0.0.1:8099` through your tunnel/proxy. The API binds to localhost only.
-5. Optional: copy an app IPA and `version.json` into `app/` on the Pi so the in-app update banner works.
+5. Optional: copy an app IPA and `version.json` into `app/` on the Pi so the in-app update banner works (the release script does this for you).
+
+### Automatic updates from git
+
+`ecowitt-update.timer` runs `auto_update.py` every 5 minutes as root. It:
+- fetches `origin/master` (set `ECOWITT_BRANCH` to change) and only **fast-forwards**;
+- refuses to overwrite dirty tracked files (`keys.env`, `weather.db`, `forecast_state.json`, backups, the app IPA and `version.json` are ignored and never touched);
+- copies changed systemd unit files into `/etc/systemd/system`, reloads systemd, and restarts only the weather services affected by the changed files (logger, API or forecaster);
+- stays silent when already up to date.
+
+If you do not want automatic updates, simply do not enable `ecowitt-update.timer`.
 
 ## Building the iOS app
 
@@ -91,8 +105,9 @@ codesign --force --sign - --timestamp=none --entitlements Resources/Weather.enti
 mkdir Payload && cp -R "$APP" Payload/ && zip -qr EcowittWeather.ipa Payload && rm -rf Payload
 ```
 
-Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `app/project.yml` (both targets) and
-write the same values to `app/version.json`.
+Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `app/project.yml` (both targets).
+`app/version.json` is a generated deployment artifact (git-ignored); `app/tools/release.sh` writes it
+and uploads it with the IPA to the Pi.
 
 For releasing to a Pi and GitHub, copy `.deploy.env.example` to `.deploy.env` (ignored by git) with
 your Pi host/key and GitHub `owner/repo`, then run `app/tools/release.sh VERSION BUILD "Notes"`.
@@ -101,9 +116,10 @@ The script builds, signs, uploads the IPA/version to the Pi, commits/tags, pushe
 ## Tests and CI
 
 ```sh
-# Offline syntax checks (also run by GitHub Actions CI)
-python3 -m compileall -q api.py forecaster.py logger.py backup.py backfill.py probe_history.py forecast/local_forecast
+# Offline checks and unit tests (also run by GitHub Actions CI)
+python3 -m compileall -q api.py forecaster.py logger.py backup.py backfill.py probe_history.py auto_update.py forecast/local_forecast
 sh -n app/tools/release.sh
+PYTHONPATH=forecast python3 -m unittest discover -s tests -p 'test_*.py' -v
 
 # Live API contract test (needs a running server)
 WEATHER_URL=https://your-server WEATHER_TOKEN=... python3 tests/api_contract.py

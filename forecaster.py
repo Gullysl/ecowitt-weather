@@ -28,7 +28,8 @@ def station_location():
         raise SystemExit("Set STATION_LAT, STATION_LON and STATION_ELEV_M in keys.env")
 
 
-LAT, LON, ELEV = station_location()
+LAT = LON = 0.0
+ELEV = 0.0
 TZ = ZoneInfo("Europe/London")
 HOURS = 24
 SENSORS = Sensors(humidity=True, wind=True, wind_direction=True, rain=True)
@@ -291,6 +292,8 @@ def store(conn, issue, now, hourly, daily):
 
 
 def main():
+    global LAT, LON, ELEV
+    LAT, LON, ELEV = station_location()
     models = ModelSet.load()
     forecaster = Forecaster(models, LAT, LON, ELEV)
     if os.path.exists(STATE_PATH):
