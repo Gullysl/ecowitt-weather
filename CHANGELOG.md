@@ -29,6 +29,7 @@ builds were not kept, so they cannot be rebuilt.
 - Repository open-source cleanup: MIT LICENSE, README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, THIRD_PARTY_NOTICES, .editorconfig, GitHub Actions syntax CI, secret-safe `.deploy.env` for releases, fixed `probe_history.py` to use the shared env loader, removed generated build artifacts from the working tree.
 
 ## Server (Pi), not an app release
+- Daily self-correction is now actually called: every hourly issue verifies yesterday's finished day and learns high/low/wet-day biases for 1 and 2 days ahead (plus 3-day outlook via the daily models). Previously hourly verification ran but daily verification was never invoked.
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
 ## 1.4.18 (build 46)

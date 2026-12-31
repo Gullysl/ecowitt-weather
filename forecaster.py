@@ -5,7 +5,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, time as dtime, timedelta
+from datetime import date, datetime, time as dtime, timedelta
 from zoneinfo import ZoneInfo
 
 from logger import ENV_PATH, load_env
@@ -245,6 +245,29 @@ def apply_calibration(p, curve):
     return ys[-1]
 
 
+def learn_finished_day(hist, forecaster, local_date):
+    """Teach the daily models (high/low/wet-day, 1 and 2 days ahead) from a finished day.
+
+    Called every issue for yesterday: verify_day consumes the saved day snapshots, so it
+    only learns once per forecast range, and a restart later in the day still catches up.
+    """
+    yesterday = local_date - 1
+    day = date.fromordinal(yesterday)
+    next_day = day + timedelta(days=1)
+    start = int(datetime(day.year, day.month, day.day, tzinfo=TZ).timestamp())
+    end = int(datetime(next_day.year, next_day.month, next_day.day, tzinfo=TZ).timestamp())
+    # An hour belongs to the day it ends in, as in training.
+    hours = hist.observed(start + 1, end + 1)
+    if len(hours) < 20:
+        return
+    temps = [t for _h, t, _r in hours if t == t]
+    rain = [r for _h, _t, r in hours if r == r]
+    if len(temps) < 20:
+        return
+    wet = (1.0 if sum(rain) >= 0.2 else 0.0) if len(rain) >= 20 else None
+    forecaster.verify_day(yesterday, max(temps), min(temps), wet)
+
+
 def store(conn, issue, now, hourly, daily):
     conn.execute("DELETE FROM forecast_hours WHERE issue_ts = ?", (issue,))
     conn.execute("DELETE FROM forecast_days WHERE issue_ts = ?", (issue,))
@@ -293,6 +316,7 @@ def main():
                 midnight = datetime.combine(issue_local.date() + timedelta(days=1), dtime(0), tzinfo=TZ)
                 hours_to_midnight = (midnight.timestamp() - issue) / 3600.0
                 forecaster.verify(hist, issue, SENSORS)
+                learn_finished_day(hist, forecaster, local_date)
                 forecaster.run_issue(hist, issue, no_tide, hours_to_midnight, local_date, SENSORS)
                 last_issue = issue
                 last_local_date = local_date
