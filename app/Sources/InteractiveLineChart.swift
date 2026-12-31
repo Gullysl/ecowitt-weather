@@ -1,0 +1,250 @@
+import Charts
+import SwiftUI
+
+struct ChartSeries: Identifiable {
+    let id: String
+    let color: Color
+    let points: [ChartPoint]
+}
+
+/// A time-series line chart with Apple-style inspection: tap or drag to inspect, pinch to zoom,
+/// drag to pan while zoomed, and a small reset control to return to the full range.
+struct InteractiveLineChart: View {
+    let series: [ChartSeries]
+    let band: Bool
+    let decimals: Int
+    let minimumPad: Double
+    let height: CGFloat
+    @Binding var selectedDate: Date?
+
+    @State private var zoom: CGFloat = 1
+    @State private var center: CGFloat = 0.5
+    @State private var pinchStartZoom: CGFloat?
+    @State private var panStartCenter: CGFloat?
+    @State private var pinching = false
+
+    private let maxZoom: CGFloat = 12
+
+    private var allDates: [Date] {
+        series.flatMap { $0.points.map(\.date) }
+    }
+
+    private var fullStart: Date {
+        allDates.min() ?? Date()
+    }
+
+    private var fullEnd: Date {
+        allDates.max() ?? Date()
+    }
+
+    private var visibleDomain: ClosedRange<Date> {
+        let fullSpan = max(fullEnd.timeIntervalSince(fullStart), 60)
+        let visibleSpan = fullSpan / Double(zoom)
+        let centerTime = fullStart.timeIntervalSince1970 + Double(center) * fullSpan
+        let start = centerTime - visibleSpan / 2
+        return Date(timeIntervalSince1970: start)...Date(timeIntervalSince1970: start + visibleSpan)
+    }
+
+    private var zoomed: Bool { zoom > 1.02 }
+
+    private var yDomain: ClosedRange<Double> {
+        let visible = visibleDomain
+        let margin = visible.upperBound.timeIntervalSince(visible.lowerBound) * 0.1
+        let loDate = visible.lowerBound.addingTimeInterval(-margin)
+        let hiDate = visible.upperBound.addingTimeInterval(margin)
+        var values: [Double] = []
+        for s in series {
+            for p in s.points where p.date >= loDate && p.date <= hiDate {
+                values.append(p.value)
+                if band, let low = p.low { values.append(low) }
+                if band, let high = p.high { values.append(high) }
+            }
+        }
+        if values.isEmpty {
+            for s in series {
+                for p in s.points {
+                    values.append(p.value)
+                    if band, let low = p.low { values.append(low) }
+                    if band, let high = p.high { values.append(high) }
+                }
+            }
+        }
+        guard let lo = values.min(), let hi = values.max() else { return 0...1 }
+        let span = hi - lo
+        let pad = span > 0 ? span * 0.15 : max(abs(lo) * 0.001, minimumPad)
+        let lower = lo >= 0 ? max(0, lo - pad) : lo - pad
+        return lower...(hi + pad)
+    }
+
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            Chart {
+                ForEach(Array(series.enumerated()), id: \.element.id) { _, s in
+                    if band {
+                        ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
+                            if let low = p.low, let high = p.high {
+                                AreaMark(
+                                    x: .value("Time", p.date),
+                                    yStart: .value("Low", low),
+                                    yEnd: .value("High", high)
+                                )
+                                .foregroundStyle(s.color.opacity(0.2))
+                                .interpolationMethod(.catmullRom)
+                            }
+                        }
+                    }
+                    ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
+                        LineMark(
+                            x: .value("Time", p.date),
+                            y: .value("Value", p.value),
+                            series: .value("Series", s.id)
+                        )
+                        .foregroundStyle(s.color)
+                        .interpolationMethod(.catmullRom)
+                    }
+                    if s.points.count == 1, let p = s.points.first {
+                        PointMark(x: .value("Time", p.date), y: .value("Value", p.value))
+                            .foregroundStyle(s.color)
+                            .symbolSize(55)
+                    }
+                }
+                if let selectedDate, let date = nearestDate(to: selectedDate) {
+                    RuleMark(x: .value("Selected", date))
+                        .foregroundStyle(.white.opacity(0.35))
+                        .lineStyle(StrokeStyle(lineWidth: 1, dash: [3, 3]))
+                    ForEach(Array(series.enumerated()), id: \.element.id) { _, s in
+                        if let p = s.points.min(by: {
+                            abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date))
+                        }) {
+                            PointMark(x: .value("Selected", p.date), y: .value("Value", p.value))
+                                .foregroundStyle(.white)
+                                .symbolSize(55)
+                        }
+                    }
+                }
+            }
+            .chartXScale(domain: visibleDomain)
+            .chartYScale(domain: yDomain)
+            .chartYAxis {
+                AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
+                    AxisGridLine().foregroundStyle(.white.opacity(0.15))
+                    AxisValueLabel {
+                        if let v = value.as(Double.self) {
+                            Text(String(format: "%.\\(decimals)f", v))
+                        }
+                    }
+                }
+            }
+            .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
+            .frame(height: height)
+            .chartOverlay { proxy in
+                GeometryReader { geo in
+                    Rectangle()
+                        .fill(Color.clear)
+                        .contentShape(Rectangle())
+                        .gesture(dragGesture(proxy: proxy, geo: geo))
+                        .simultaneousGesture(magnificationGesture())
+                        .simultaneousGesture(
+                            SpatialTapGesture()
+                                .onEnded { value in
+                                    select(proxy: proxy, geo: geo, x: value.location.x)
+                                }
+                        )
+                }
+            }
+
+            if zoomed {
+                Button {
+                    withAnimation(.easeOut(duration: 0.2)) {
+                        zoom = 1
+                        center = 0.5
+                        pinchStartZoom = nil
+                        panStartCenter = nil
+                    }
+                } label: {
+                    Label(L10n.tr("Reset zoom"), systemImage: "arrow.counterclockwise")
+                        .font(.caption2.weight(.semibold))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(.ultraThinMaterial, in: Capsule())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.white)
+                .padding(4)
+            }
+        }
+    }
+
+    private func dragGesture(proxy: ChartProxy, geo: GeometryProxy) -> some Gesture {
+        DragGesture(minimumDistance: 0)
+            .onChanged { value in
+                if pinching { return }
+                if zoomed {
+                    let plot = geo[proxy.plotAreaFrame]
+                    if panStartCenter == nil { panStartCenter = center }
+                    let delta = -Double(value.translation.width / max(plot.width, 1)) / Double(zoom)
+                    center = clampCenter((panStartCenter ?? center) + delta, zoom: zoom)
+                } else {
+                    select(proxy: proxy, geo: geo, x: value.location.x)
+                }
+            }
+            .onEnded { _ in
+                panStartCenter = nil
+            }
+    }
+
+    private func magnificationGesture() -> some Gesture {
+        MagnificationGesture()
+            .onChanged { value in
+                pinching = true
+                if pinchStartZoom == nil { pinchStartZoom = zoom }
+                let newZoom = min(max((pinchStartZoom ?? zoom) * value, 1), maxZoom)
+                zoom = newZoom
+                center = clampCenter(center, zoom: newZoom)
+            }
+            .onEnded { _ in
+                pinching = false
+                pinchStartZoom = nil
+                if zoom <= 1.02 {
+                    zoom = 1
+                    center = 0.5
+                }
+            }
+    }
+
+    private func select(proxy: ChartProxy, geo: GeometryProxy, x: CGFloat) {
+        let plot = geo[proxy.plotAreaFrame]
+        let localX = x - plot.origin.x
+        guard localX >= 0, localX <= plot.width,
+              let date: Date = proxy.value(atX: localX) else { return }
+        selectedDate = nearestDate(to: date)
+    }
+
+    private func nearestDate(to date: Date) -> Date? {
+        allDates.min(by: {
+            abs($0.timeIntervalSince(date)) < abs($1.timeIntervalSince(date))
+        })
+    }
+
+    private func clampCenter(_ c: CGFloat, zoom z: CGFloat) -> CGFloat {
+        let half = 0.5 / max(z, 1)
+        return min(max(c, half), 1 - half)
+    }
+}
+
+/// A sensible minimum amount of vertical padding for a chart's units, so a flat-looking
+/// variable (such as station pressure) still shows its shape.
+func chartMinimumPad(for unit: String) -> Double {
+    let u = unit.lowercased()
+    if u.contains("inhg") { return 0.02 }
+    if u.contains("hpa") { return 0.5 }
+    if u.contains("°f") { return 0.5 }
+    if u.contains("°c") { return 0.3 }
+    if u.contains("w/m") { return 10 }
+    if u.contains("uv") { return 0.2 }
+    if u.contains("mph") || u.contains("km/h") || u.contains("m/s") { return 0.5 }
+    if u.contains("mm") { return 0.2 }
+    if u.contains("in") { return 0.01 }
+    if u == "%" { return 1 }
+    return 0.1
+}

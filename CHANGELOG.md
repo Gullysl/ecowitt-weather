@@ -6,6 +6,13 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.17 (build 45)
+- Graphs are now interactive like Apple's weather/health charts: pinch to zoom the time axis, drag to pan while zoomed, tap or drag to inspect a point, and a Reset zoom control appears when zoomed.
+- The vertical axis automatically re-fits the visible data, so station pressure shows its shape and a strong wind event expands the scale without clipping.
+- History charts now have an expand button that opens a larger, fully interactive sheet with a selected-value header.
+- Forecast vs measured also shows the selected time's forecast and measured values, and uses the same pinch/pan/tap interaction.
+- French translations for the new chart wording.
+
 ## 1.4.16 (build 44)
 - Forecast vs measured chart now has Temperature / Wind / Pressure selector, using station pressure when that is selected.
 - Both Forecast vs measured and History charts auto-zoom their vertical axis to the data, with room for spikes, so station pressure shows its shape and a strong wind event still fits.

@@ -29,21 +29,38 @@ struct MetricChart: View {
     let points: [ChartPoint]
     let decimals: Int
 
-    @State private var index: Int?
+    @State private var selectedDate: Date?
+    @State private var expanded = false
 
     private var selected: ChartPoint? {
-        guard let index, points.indices.contains(index) else { return nil }
-        return points[index]
+        guard let selectedDate else { return nil }
+        return points.min(by: {
+            abs($0.date.timeIntervalSince(selectedDate)) < abs($1.date.timeIntervalSince(selectedDate))
+        })
     }
+
+    private var hasBand: Bool { points.contains { $0.low != nil } }
+
+    private var minimumPad: Double { chartMinimumPad(for: unit) }
 
     var body: some View {
         Card {
             VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .firstTextBaseline) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text(title).font(.headline)
+                    if points.count > 1 {
+                        Button { expanded = true } label: {
+                            Image(systemName: "arrow.up.left.and.arrow.down.right")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.white.opacity(0.6))
+                                .padding(4)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
                     Spacer()
                     if let p = selected {
-                        Text(String(format: "%.\(decimals)f", p.value) + " " + unit)
+                        Text(String(format: "%.\\(decimals)f", p.value) + " " + unit)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(color)
                         Text(p.date, format: .dateTime.day().month(.abbreviated).hour().minute())
@@ -59,9 +76,15 @@ struct MetricChart: View {
                         .foregroundStyle(.secondary)
                         .frame(height: 180)
                 } else {
-                    chart
-                        .frame(height: 180)
-                    if points.contains(where: { $0.low != nil }) {
+                    InteractiveLineChart(
+                        series: [ChartSeries(id: title, color: color, points: points)],
+                        band: hasBand,
+                        decimals: decimals,
+                        minimumPad: minimumPad,
+                        height: 180,
+                        selectedDate: $selectedDate
+                    )
+                    if hasBand {
                         HStack(spacing: 16) {
                             HStack(spacing: 6) {
                                 Capsule().fill(color).frame(width: 16, height: 3)
@@ -78,67 +101,97 @@ struct MetricChart: View {
                 }
             }
         }
+        .sheet(isPresented: $expanded) {
+            ExpandedChartSheet(
+                title: title,
+                unit: unit,
+                color: color,
+                points: points,
+                decimals: decimals,
+                hasBand: hasBand,
+                minimumPad: minimumPad
+            )
+        }
+        .onChange(of: points.first?.date) { _ in selectedDate = nil }
+    }
+}
+
+private struct ExpandedChartSheet: View {
+    let title: String
+    let unit: String
+    let color: Color
+    let points: [ChartPoint]
+    let decimals: Int
+    let hasBand: Bool
+    let minimumPad: Double
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var selectedDate: Date?
+
+    private var selected: ChartPoint? {
+        guard let selectedDate else { return nil }
+        return points.min(by: {
+            abs($0.date.timeIntervalSince(selectedDate)) < abs($1.date.timeIntervalSince(selectedDate))
+        })
     }
 
-    /// Zoom to the data range (including the min/max band) so flat-looking variables such as
-    /// station pressure still show their shape, while a wind spike automatically expands the axis.
-    private var yDomain: ClosedRange<Double> {
-        var values: [Double] = []
-        for p in points {
-            values.append(p.value)
-            if let low = p.low { values.append(low) }
-            if let high = p.high { values.append(high) }
-        }
-        guard let lo = values.min(), let hi = values.max() else { return 0...1 }
-        let span = hi - lo
-        let pad = span > 0 ? span * 0.12 : max(abs(lo) * 0.001, 0.05)
-        let lower = lo >= 0 ? max(0, lo - pad) : lo - pad
-        return lower...(hi + pad)
-    }
-
-    private var chart: some View {
-        Chart {
-            ForEach(points.indices, id: \.self) { i in
-                let p = points[i]
-                if let lo = p.low, let hi = p.high {
-                    AreaMark(x: .value("Time", p.date), yStart: .value("Low", lo), yEnd: .value("High", hi))
-                        .foregroundStyle(color.opacity(0.2))
-                        .interpolationMethod(.catmullRom)
-                }
-                LineMark(x: .value("Time", p.date), y: .value(title, p.value))
-                    .foregroundStyle(color)
-                    .interpolationMethod(.catmullRom)
-            }
-            if points.count == 1, let p = points.first {
-                PointMark(x: .value("Time", p.date), y: .value(title, p.value))
-                    .foregroundStyle(color)
-                    .symbolSize(60)
-            }
-            if let p = selected {
-                RuleMark(x: .value("Selected", p.date))
-                    .foregroundStyle(.white.opacity(0.5))
-                PointMark(x: .value("Selected", p.date), y: .value("Value", p.value))
-                    .foregroundStyle(color)
-                    .symbolSize(60)
-            }
-        }
-        .chartYScale(domain: yDomain)
-        .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
-        .chartOverlay { _ in
-            GeometryReader { geo in
-                Rectangle()
-                    .fill(Color.clear)
-                    .contentShape(Rectangle())
-                    .gesture(
-                        DragGesture(minimumDistance: 0)
-                            .onChanged { value in
-                                guard geo.size.width > 0, points.count > 1 else { return }
-                                let fraction = min(max(value.location.x / geo.size.width, 0), 1)
-                                index = Int((fraction * CGFloat(points.count - 1)).rounded())
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    HStack(alignment: .firstTextBaseline) {
+                        if let p = selected {
+                            Text(String(format: "%.\\(decimals)f", p.value) + " " + unit)
+                                .font(.title3.weight(.semibold))
+                                .foregroundStyle(color)
+                            Spacer()
+                            Text(p.date, format: .dateTime.day().month(.abbreviated).hour().minute())
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        } else {
+                            Text(unit).font(.subheadline).foregroundStyle(.secondary)
+                            Spacer()
+                        }
+                    }
+                    Card {
+                        InteractiveLineChart(
+                            series: [ChartSeries(id: title, color: color, points: points)],
+                            band: hasBand,
+                            decimals: decimals,
+                            minimumPad: minimumPad,
+                            height: 340,
+                            selectedDate: $selectedDate
+                        )
+                    }
+                    Text(L10n.tr("Pinch to zoom, drag to move around, and tap a point to inspect it."))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    if hasBand {
+                        HStack(spacing: 16) {
+                            HStack(spacing: 6) {
+                                Capsule().fill(color).frame(width: 16, height: 3)
+                                Text("Average")
                             }
-                            .onEnded { _ in index = nil }
-                    )
+                            HStack(spacing: 6) {
+                                RoundedRectangle(cornerRadius: 2).fill(color.opacity(0.3)).frame(width: 16, height: 10)
+                                Text("Lowest to highest")
+                            }
+                        }
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
+                    }
+                }
+                .padding()
+            }
+            .background(WeatherBackground(condition: "cloudy").ignoresSafeArea())
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { dismiss() }
+                }
             }
         }
+        .preferredColorScheme(.dark)
     }
 }

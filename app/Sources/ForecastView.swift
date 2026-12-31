@@ -14,6 +14,7 @@ struct ForecastView: View {
     @AppStorage(DisplayKey.windDirection) private var windDirection = "words"
     @State private var showInfo = false
     @State private var verifyVariable = "temperature"
+    @State private var verifySelectedDate: Date?
 
     var body: some View {
         NavigationStack {
@@ -348,7 +349,14 @@ struct ForecastView: View {
             let averageC = gaps.isEmpty ? nil : gaps.reduce(0, +) / Double(gaps.count)
             average = averageC.map { units.temp == .fahrenheit ? $0 * 9 / 5 : $0 }
         }
-        let domain = chartDomain(forecastSeries.map(\.1) + measuredSeries.map(\.1))
+        let series = [
+            ChartSeries(id: "forecast", color: .mint, points: forecastSeries.map {
+                ChartPoint(date: $0.0, value: $0.1, low: nil, high: nil)
+            }),
+            ChartSeries(id: "measured", color: .orange, points: measuredSeries.map {
+                ChartPoint(date: $0.0, value: $0.1, low: nil, high: nil)
+            }),
+        ]
         return Card {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("Forecast vs measured", icon: "chart.xyaxis.line")
@@ -358,40 +366,36 @@ struct ForecastView: View {
                     Text(L10n.tr("Pressure")).tag("pressure")
                 }
                 .pickerStyle(.segmented)
+                .onChange(of: verifyVariable) { _ in verifySelectedDate = nil }
                 if forecastSeries.count >= 2 || measuredSeries.count >= 2 {
-                    Chart {
-                        ForEach(forecastSeries.indices, id: \.self) { i in
-                            LineMark(x: .value("Time", forecastSeries[i].0), y: .value(verifyVariable, forecastSeries[i].1),
-                                     series: .value("Series", "Forecast"))
-                                .foregroundStyle(.mint)
-                                .interpolationMethod(.catmullRom)
-                        }
-                        ForEach(measuredSeries.indices, id: \.self) { i in
-                            LineMark(x: .value("Time", measuredSeries[i].0), y: .value(verifyVariable, measuredSeries[i].1),
-                                     series: .value("Series", "Measured"))
-                                .foregroundStyle(.orange)
-                                .interpolationMethod(.catmullRom)
-                        }
-                    }
-                    .chartYScale(domain: domain)
-                    .chartYAxis {
-                        AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
-                            AxisGridLine().foregroundStyle(.white.opacity(0.15))
-                            AxisValueLabel {
-                                if let v = value.as(Double.self) {
-                                    Text(String(format: "%.\(decimals)f", v))
-                                }
-                            }
-                        }
-                    }
-                    .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
-                    .frame(height: 160)
+                    InteractiveLineChart(
+                        series: series,
+                        band: false,
+                        decimals: decimals,
+                        minimumPad: chartMinimumPad(for: unit),
+                        height: 160,
+                        selectedDate: $verifySelectedDate
+                    )
                     HStack(spacing: 16) {
                         HStack(spacing: 6) { Capsule().fill(.mint).frame(width: 16, height: 3); Text("Forecast") }
                         HStack(spacing: 6) { Capsule().fill(.orange).frame(width: 16, height: 3); Text("Measured") }
                     }
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.7))
+                    if let selected = verifySelectedDate {
+                        let f = nearestValue(forecastSeries, to: selected)
+                        let m = nearestValue(measuredSeries, to: selected)
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(selected, format: .dateTime.weekday(.abbreviated).hour().minute())
+                                .font(.caption)
+                                .foregroundStyle(.white.opacity(0.7))
+                            Spacer()
+                            Text(L10n.tr("Forecast %@ · Measured %@",
+                                         f.map { String(format: "%.\(decimals)f %@", $0, unit) } ?? "—",
+                                         m.map { String(format: "%.\(decimals)f %@", $0, unit) } ?? "—"))
+                                .font(.caption.weight(.semibold))
+                        }
+                    }
                     if let average {
                         switch verifyVariable {
                         case "wind":
@@ -409,7 +413,7 @@ struct ForecastView: View {
                                 .foregroundStyle(.white.opacity(0.8))
                         }
                     }
-                    Text(L10n.tr("The vertical axis zooms to fit the forecast and measured values, with room for spikes."))
+                    Text(L10n.tr("Pinch to zoom, drag to move around, and tap a point to inspect it. The vertical axis zooms to fit the values."))
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.7))
                 } else {
@@ -422,17 +426,10 @@ struct ForecastView: View {
         }
     }
 
-    /// Auto-zoom the y-axis to the data, with padding so spikes never clip and flat lines still show shape.
-    private func chartDomain(_ values: [Double]) -> ClosedRange<Double> {
-        guard let lo = values.min(), let hi = values.max() else { return 0...1 }
-        let floorPad: Double
-        switch verifyVariable {
-        case "wind": floorPad = 0.2
-        case "pressure": floorPad = units.pressure == .inHg ? 0.02 : 0.5
-        default: floorPad = units.temp == .fahrenheit ? 0.5 : 0.3
-        }
-        let pad = max((hi - lo) * 0.15, floorPad)
-        return (lo - pad)...(hi + pad)
+    private func nearestValue(_ series: [(Date, Double)], to date: Date) -> Double? {
+        series.min(by: {
+            abs($0.0.timeIntervalSince(date)) < abs($1.0.timeIntervalSince(date))
+        })?.1
     }
 
     private var accuracyCard: some View {

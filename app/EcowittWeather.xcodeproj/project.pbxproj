@@ -32,6 +32,7 @@
 		6CE28492E050D1A66F0C5FCE /* AppShortcuts.strings in Resources */ = {isa = PBXBuildFile; fileRef = 433560ADAFE3092A0068DD02 /* AppShortcuts.strings */; };
 		705DAC50C7E5AEF22995D85C /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E77B92EF5666FF400C8C46E /* Store.swift */; };
 		723FBE9A2A4E88F77818BA33 /* ForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8AAFD1E1F63FA63CE90EA09 /* ForecastView.swift */; };
+		791E6536048ED34DA925A4BE /* InteractiveLineChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86C2F98F0E89E2D5B712BE6 /* InteractiveLineChart.swift */; };
 		7957CF653BA65155CAE033FF /* HowForecastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 380A98BECD02770DB54EFED4 /* HowForecastView.swift */; };
 		909DFF5F5302645C78346268 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5DDD77F0885FC066A74B4F1 /* WidgetSnapshot.swift */; };
 		94B05A4C7274201A80CAF819 /* Explainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 430EEBBA477EB5084CE84382 /* Explainer.swift */; };
@@ -108,6 +109,7 @@
 		9097799EE9974F85FBE1A8E6 /* Weather.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Weather.entitlements; sourceTree = "<group>"; };
 		9B0632041543327D14190140 /* NowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowView.swift; sourceTree = "<group>"; };
 		A8AAFD1E1F63FA63CE90EA09 /* ForecastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastView.swift; sourceTree = "<group>"; };
+		B86C2F98F0E89E2D5B712BE6 /* InteractiveLineChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractiveLineChart.swift; sourceTree = "<group>"; };
 		B98954BBF47C5AE52ABC611A /* Units.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
 		C000210FD6223265E49D2F1A /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
 		C06EF41DD114BD5AEF36D575 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
@@ -150,6 +152,7 @@
 				380A98BECD02770DB54EFED4 /* HowForecastView.swift */,
 				1B11218A21AD3A4F862A64E2 /* Insight.swift */,
 				13EA3013512D9D9AC7DAC1E4 /* Intents.swift */,
+				B86C2F98F0E89E2D5B712BE6 /* InteractiveLineChart.swift */,
 				58AE3BEDB4A3FB980D2AC6E7 /* Localization.swift */,
 				54F7F54F3F8766824732806F /* MetricChart.swift */,
 				847B75F377FD3AE58937ABF0 /* MetricDetailView.swift */,
@@ -328,6 +331,7 @@
 				7957CF653BA65155CAE033FF /* HowForecastView.swift in Sources */,
 				A2B0F9823EF489FFAE3E1759 /* Insight.swift in Sources */,
 				57CDE859573D1B16B918A3EA /* Intents.swift in Sources */,
+				791E6536048ED34DA925A4BE /* InteractiveLineChart.swift in Sources */,
 				559BDCC005CBD2F93141017E /* Localization.swift in Sources */,
 				5CDF0C100A4FF3CADE36EDA7 /* MetricChart.swift in Sources */,
 				0D2A28B394E07C3DE5EE8EB9 /* MetricDetailView.swift in Sources */,
@@ -369,14 +373,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = Resources/Weather.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 44;
+				CURRENT_PROJECT_VERSION = 45;
 				INFOPLIST_FILE = Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.4.16;
+				MARKETING_VERSION = 1.4.17;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather;
 				PRODUCT_NAME = Weather;
 				SDKROOT = iphoneos;
@@ -455,14 +459,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 44;
+				CURRENT_PROJECT_VERSION = 45;
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.16;
+				MARKETING_VERSION = 1.4.17;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather.widget;
 				PRODUCT_NAME = WeatherWidget;
 				SDKROOT = iphoneos;
@@ -479,14 +483,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = Resources/Weather.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 44;
+				CURRENT_PROJECT_VERSION = 45;
 				INFOPLIST_FILE = Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.4.16;
+				MARKETING_VERSION = 1.4.17;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather;
 				PRODUCT_NAME = Weather;
 				SDKROOT = iphoneos;
@@ -502,14 +506,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 44;
+				CURRENT_PROJECT_VERSION = 45;
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.16;
+				MARKETING_VERSION = 1.4.17;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather.widget;
 				PRODUCT_NAME = WeatherWidget;
 				SDKROOT = iphoneos;
