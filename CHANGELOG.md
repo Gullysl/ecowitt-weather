@@ -1,3 +1,14 @@
+# Changelog
+
+Versions are listed newest first. Only versions with a recorded build number are listed; earlier
+builds were not kept, so they cannot be rebuilt.
+
+## 1.4.22 (build 50)
+- Backgrounds now match the weather much more closely: cloudy nights are dark charcoal-navy with no stars (no more grey daylight look), partly cloudy nights show only a few stars, and clear nights keep the full starfield.
+- Clear/cloudy/rain/pouring/snow/sleet/fog/exceptional conditions each get their own day, dawn and dusk palette, including dark storm greys and bright icy snow tones.
+- No sun visuals are drawn; clear days remain simply blue.
+- Night conditions during dry spells now use "cloudy" when rain/snow is expected next hour instead of showing stars.
+
 ## 1.4.21 (build 49)
 - Daily summary now uses natural season phrasing for every season: "A cold winter’s day", "A mild spring day", "A warm summer’s day", "An autumn day", with matching French.
 - Fixed long weekday names wrapping in the 3-day forecast: day column widened and kept to one line with a minimum scale, and other columns tightened so it fits smaller phones.
@@ -13,11 +24,6 @@
 
 ## Unreleased
 - Repository open-source cleanup: MIT LICENSE, README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, THIRD_PARTY_NOTICES, .editorconfig, GitHub Actions syntax CI, secret-safe `.deploy.env` for releases, fixed `probe_history.py` to use the shared env loader, removed generated build artifacts from the working tree.
-
-# Changelog
-
-Versions are listed newest first. Only versions with a recorded build number are listed; earlier
-builds were not kept, so they cannot be rebuilt.
 
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.

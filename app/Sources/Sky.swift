@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum SkyKind {
-    case sun, night, clouds, rain, snow, fog
+    case sun, night, partlyNight, clouds, rain, snow, fog
 
     static func from(condition: String, phase: DayPhase) -> SkyKind {
         switch condition {
@@ -9,6 +9,8 @@ enum SkyKind {
         case "snowy", "snowy-rainy": return .snow
         case "fog": return .fog
         case "cloudy", "exceptional": return .clouds
+        case "partlycloudy":
+            return phase == .night ? .partlyNight : .sun
         default:
             if phase == .night { return .night }
             return .sun
@@ -46,7 +48,9 @@ struct SkyAnimation: View {
         case .sun:
             break
         case .night:
-            drawStars(&ctx, size: size, t: t)
+            drawStars(&ctx, size: size, t: t, count: 70, opacityScale: 1.0)
+        case .partlyNight:
+            drawStars(&ctx, size: size, t: t, count: 28, opacityScale: 0.65)
         case .clouds:
             break
         case .rain:
@@ -88,14 +92,14 @@ struct SkyAnimation: View {
         }
     }
 
-    private static func drawStars(_ ctx: inout GraphicsContext, size: CGSize, t: Double) {
-        for i in 0..<70 {
+    private static func drawStars(_ ctx: inout GraphicsContext, size: CGSize, t: Double, count: Int, opacityScale: Double) {
+        for i in 0..<count {
             let x = CGFloat(rnd(i, 11)) * size.width
             let y = CGFloat(rnd(i, 12)) * size.height * 0.6
             let twinkle = 0.5 + 0.5 * sin(t * (1 + rnd(i, 13) * 2) + Double(i))
             let r = CGFloat(1.0 + rnd(i, 15) * 0.8)
             ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
-                     with: .color(.white.opacity(0.3 + 0.6 * twinkle)))
+                     with: .color(.white.opacity((0.3 + 0.6 * twinkle) * opacityScale)))
         }
     }
 

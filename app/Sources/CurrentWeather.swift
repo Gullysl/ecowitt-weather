@@ -22,14 +22,16 @@ enum CurrentWeather {
         let next = forecast?.hours.first?.condition
         if DayPhase.at(date) == .night {
             switch next {
-            case "cloudy", "exceptional": return "cloudy"
+            case "cloudy", "exceptional", "rainy", "pouring", "lightning-rainy", "snowy", "snowy-rainy":
+                return "cloudy"
             case "partlycloudy": return "partlycloudy"
             case "fog": return "fog"
             default: return "clear-night"
             }
         }
         switch next {
-        case "cloudy", "exceptional": return "cloudy"
+        case "cloudy", "exceptional", "rainy", "pouring", "lightning-rainy", "snowy", "snowy-rainy":
+            return "cloudy"
         case "partlycloudy": return "partlycloudy"
         case "fog": return "fog"
         case "sunny": return "sunny"
