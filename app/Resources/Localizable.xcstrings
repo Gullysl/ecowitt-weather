@@ -5660,6 +5660,36 @@
           }
         }
       }
+    },
+    "Rain %lld%%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluie %lld %%"
+          }
+        }
+      }
+    },
+    "Snow %lld%%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neige %lld %%"
+          }
+        }
+      }
+    },
+    "Sleet %lld%%": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grésil %lld %%"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -33,9 +33,15 @@ final class SmokeUITests: XCTestCase {
             if tab == "Forecast" || tab == "History" {
                 app.swipeUp()
                 Thread.sleep(forTimeInterval: 1)
+                attach(shot + "-mid")
                 app.swipeUp()
                 Thread.sleep(forTimeInterval: 1)
                 attach(shot + "-lower")
+                app.swipeUp()
+                Thread.sleep(forTimeInterval: 1)
+                app.swipeUp()
+                Thread.sleep(forTimeInterval: 1)
+                attach(shot + "-charts")
             }
         }
     }

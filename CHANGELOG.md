@@ -9,6 +9,14 @@ builds were not kept, so they cannot be rebuilt.
 - Added offline unit tests for daily learning, service restart mapping and Swift/Swift hygiene (double-escaped format strings, missing French L10n keys); CI now runs them.
 - `forecaster.py` no longer needs `keys.env` at import time, so tests can import it.
 
+## 1.4.26 (build 54)
+- Hourly and 3-day forecast now always show the precipitation percentage (never blank below 10%), labelled "Rain X%", or "Snow X%"/"Sleet X%" when wintry.
+- Chart x-axis labels use compact hour/day formats, so four labels fit on iPhone 14 Pro width instead of the first one being dropped.
+- Fixed a date-conversion bug where Python date ordinals were mapped two days early in Swift, making the 3-day forecast show wrong weekday names (e.g. Wednesday/Thursday instead of Friday/Saturday).
+- History Rain chart now plots rain rate (in/h, or mm/h) instead of the cumulative daily total that dropped to zero at midnight and looked like a cliff.
+- Chart gestures now use a UIKit overlay that recognises alongside the page scroll view: vertical swipes scroll normally while horizontal drags scrub/pan and pinch zooms.
+
+
 ## 1.4.25 (build 53)
 - Added an iOS UI smoke test (Home, Forecast, History, Alerts, Settings) with screenshot attachments and an optional environment override (`WEATHER_URL`/`WEATHER_TOKEN`) so the app can be rendered against a live station in the simulator.
 - Removed two unused French App Shortcuts entries that caused build warnings.
@@ -16,6 +24,7 @@ builds were not kept, so they cannot be rebuilt.
 - UI smoke test now scrolls Forecast and History too, so lower cards and charts are captured.
 - Fixed vertical swipes that start on a graph selecting a point by accident; charts now only scrub/pan horizontally while vertical drags scroll the page.
 - Fixed the History daily-summary asterisk wrapping onto its own line for incomplete days.
+
 
 ## 1.4.24 (build 52)
 - Fixed error handling in history/forecast/stats loading: the caught `Error` was shadowing `self.error`, so "can't reach server" was suppressed when those were the only missing caches.

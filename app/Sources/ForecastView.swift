@@ -162,13 +162,16 @@ struct ForecastView: View {
                                     .symbolRenderingMode(.multicolor)
                                     .font(.title2)
                                     .frame(height: 28)
-                                Text(h.precip_prob >= 10 ? "\(h.precip_prob)%" : " ")
+                                Text(precipLabel(h.precip_prob, h.condition))
                                     .font(.caption2.weight(.semibold))
                                     .foregroundStyle(.cyan)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.65)
+                                    .frame(width: 58)
                                 Text(units.tempC(h.temp))
                                     .font(.body.weight(.semibold))
                             }
-                            .frame(width: 44)
+                            .frame(width: 58)
                         }
                     }
                     .padding(.vertical, 4)
@@ -185,21 +188,23 @@ struct ForecastView: View {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("3-day forecast", icon: "calendar")
                 ForEach(Array(days.enumerated()), id: \.element.id) { index, d in
-                    HStack(spacing: 8) {
+                    HStack(spacing: 6) {
                         Text(index == 0 ? L10n.tr("Today") : dayName(d))
                             .lineLimit(1)
                             .minimumScaleFactor(0.75)
-                            .frame(width: 88, alignment: .leading)
+                            .frame(width: 92, alignment: .leading)
                         Image(systemName: Condition.symbol(d.condition))
                             .symbolRenderingMode(.multicolor)
-                            .frame(width: 24)
-                        Text(d.precip_prob >= 10 ? "\(d.precip_prob)%" : "")
-                            .font(.footnote.weight(.semibold))
+                            .frame(width: 22)
+                        Text(precipLabel(d.precip_prob, d.condition))
+                            .font(.caption.weight(.semibold))
                             .foregroundStyle(.cyan)
-                            .frame(width: 32, alignment: .leading)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.65)
+                            .frame(width: 56, alignment: .leading)
                         Text(units.tempC(d.tmin))
                             .foregroundStyle(.white.opacity(0.7))
-                            .frame(width: 40, alignment: .trailing)
+                            .frame(width: 38, alignment: .trailing)
                         GeometryReader { geo in
                             let start = (d.tmin - gmin) / span
                             let width = (d.tmax - d.tmin) / span
@@ -214,7 +219,7 @@ struct ForecastView: View {
                         }
                         .frame(height: 22)
                         Text(units.tempC(d.tmax))
-                            .frame(width: 40, alignment: .leading)
+                            .frame(width: 38, alignment: .leading)
                     }
                     .font(.body)
                     .foregroundStyle(.white)
@@ -426,6 +431,15 @@ struct ForecastView: View {
                 }
             }
             .foregroundStyle(.white)
+        }
+    }
+
+    /// Always show the precipitation chance, and name snow/sleet instead of rain.
+    private func precipLabel(_ probability: Int, _ condition: String) -> String {
+        switch condition {
+        case "snowy": return L10n.tr("Snow %lld%%", probability)
+        case "snowy-rainy": return L10n.tr("Sleet %lld%%", probability)
+        default: return L10n.tr("Rain %lld%%", probability)
         }
     }
 

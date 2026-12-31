@@ -85,10 +85,12 @@ struct ForecastDay: Codable, Identifiable {
     var id: Int { date_ord }
 
     var date: Date {
-        let comps = DateComponents(calendar: .current, year: 1, month: 1, day: 1)
-        let base = Calendar(identifier: .gregorian).date(from: comps) ?? Date()
-        let days = date_ord - 1
-        return Calendar.current.date(byAdding: .day, value: days, to: base) ?? Date()
+        // Python's date.toordinal(): 2001-01-01 is ordinal 730486. Anchor in the modern
+        // Gregorian era (year 1 arithmetic in Foundation is off by two days).
+        let anchorOrdinal = 730486
+        let cal = Calendar.current
+        let base = cal.date(from: DateComponents(year: 2001, month: 1, day: 1, hour: 12)) ?? Date()
+        return cal.date(byAdding: .day, value: date_ord - anchorOrdinal, to: base) ?? Date()
     }
 }
 
