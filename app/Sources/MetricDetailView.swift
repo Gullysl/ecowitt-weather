@@ -199,6 +199,48 @@ struct MetricDetailView: View {
     }
 
     @ViewBuilder
+    private var forecastDirectionCard: some View {
+        let words = windDirection == "words"
+        let bearings = hours.compactMap(\.bearing)
+        let bearing = bearings.first
+        let shares = Self.forecastShares(bearings)
+        Card {
+            VStack(alignment: .leading, spacing: 10) {
+                Label(L10n.tr("Forecast direction"), systemImage: "safari")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.7))
+                if let bearing {
+                    HStack(alignment: .center, spacing: 16) {
+                        WindRose(shares: shares, current: bearing, size: 150)
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(L10n.tr("Forecast: from the %@", Compass.label(bearing, words: words)))
+                                .font(.title3.weight(.semibold))
+                            Text(L10n.tr("Blowing towards the %@", Compass.label(bearing + 180, words: words)))
+                                .font(.subheadline)
+                                .foregroundStyle(.white.opacity(0.8))
+                            Text(L10n.tr("Held at the current direction for the next 24 hours."))
+                                .font(.footnote)
+                                .foregroundStyle(.white.opacity(0.7))
+                        }
+                        Spacer(minLength: 0)
+                    }
+                } else {
+                    Text(L10n.tr("No wind direction yet"))
+                        .font(.title3.weight(.semibold))
+                }
+            }
+            .foregroundStyle(.white)
+        }
+    }
+
+    private static func forecastShares(_ bearings: [Double]) -> [Double] {
+        var counts = Array(repeating: 0.0, count: 8)
+        for b in bearings { counts[WindRoseData.index(b)] += 1 }
+        let top = counts.max() ?? 0
+        return top > 0 ? counts.map { $0 / top } : counts
+    }
+
+    @ViewBuilder
     private func recordsCard(_ r: StationRecords) -> some View {
         let entries = RecordEntries.forKind(r, kind: kind, units: units)
         if !entries.isEmpty {
@@ -255,8 +297,7 @@ struct MetricDetailView: View {
                         points: ChartPoint.from(h, "gust_mph", band: false) { units.wind.convert($0) }, decimals: 1)
             forecastChart("Forecast wind", unit: units.wind.rawValue, color: .blue, decimals: 1,
                           points: hours.compactMap { h in h.wind.map { (h.target_ts, units.wind.convert($0 * 2.23694)) } })
-            forecastChart("Forecast direction", unit: L10n.tr("Compass"), color: .mint, decimals: 0,
-                          points: hours.compactMap { h in h.bearing.map { (h.target_ts, $0) } }, direction: true)
+            forecastDirectionCard
 
         case .pressure:
             MetricChart(title: L10n.tr(units.pressureReference == .station ? "Station pressure" : "Sea-level pressure"),

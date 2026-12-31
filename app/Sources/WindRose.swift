@@ -75,10 +75,10 @@ struct WindRose: View {
                 }
             }
 
-            Text("N").offset(y: -size / 2 + 10).fontWeight(.bold)
-            Text("E").offset(x: size / 2 - 10)
-            Text("S").offset(y: size / 2 - 10)
-            Text("W").offset(x: -size / 2 + 10)
+            Text(Compass.label(0, words: false)).offset(y: -size / 2 + 10).fontWeight(.bold)
+            Text(Compass.label(90, words: false)).offset(x: size / 2 - 10)
+            Text(Compass.label(180, words: false)).offset(y: size / 2 - 10)
+            Text(Compass.label(270, words: false)).offset(x: -size / 2 + 10)
         }
         .font(.caption.weight(.semibold))
         .foregroundStyle(.white)

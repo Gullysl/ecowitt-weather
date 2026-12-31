@@ -5730,6 +5730,26 @@
           }
         }
       }
+    },
+    "Forecast: from the %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévision : du %@"
+          }
+        }
+      }
+    },
+    "Held at the current direction for the next 24 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direction maintenue à sa valeur actuelle pendant les 24 prochaines heures."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

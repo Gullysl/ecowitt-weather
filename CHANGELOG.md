@@ -9,6 +9,10 @@ builds were not kept, so they cannot be rebuilt.
 - Added offline unit tests for daily learning, service restart mapping and Swift/Swift hygiene (double-escaped format strings, missing French L10n keys); CI now runs them.
 - `forecaster.py` no longer needs `keys.env` at import time, so tests can import it.
 
+## 1.4.30 (build 58)
+- Forecast wind direction now uses the same compass-rose card style as the current wind card at the top of the Wind page: WindRose with needle, "Forecast: from the …", "Blowing towards the …", and a note that the direction is held for 24 hours.
+- Compass rose N/E/S/W labels now follow the app language (N/E/S/O in French).
+
 ## 1.4.29 (build 57)
 - Forecast wind direction is now shown as compass points instead of degrees: the chart Y-axis is N/E/S/W and the selected value shows the compass direction (e.g. SE). Compass labels now also follow the app language (SO/NO/O in French).
 - Localized "Forecast direction" in French.
