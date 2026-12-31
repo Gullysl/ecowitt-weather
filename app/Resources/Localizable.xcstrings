@@ -4406,7 +4406,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jusqu'à %lld%% sur une heure donnée au cours des prochaines 24 heures."
+            "value": "Jusqu'à %lld %% sur une heure donnée au cours des prochaines 24 heures."
           }
         }
       }
@@ -5066,7 +5066,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chance maximale %lld%% à %@."
+            "value": "Chance maximale %lld %% à %@."
           }
         }
       }
@@ -5146,7 +5146,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le plus probable de %@ à %@, avec un pic à %lld%% vers %@."
+            "value": "Le plus probable de %@ à %@, avec un pic à %lld %% vers %@."
           }
         }
       }
@@ -5157,16 +5157,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucune pluie attendue dans les prochaines 24 heures."
-          }
-        }
-      }
-    },
-    "No stretch of 40%% or more in the next 24 hours.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune période à 40 %% ou plus dans les prochaines 24 heures."
           }
         }
       }
@@ -5657,6 +5647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Journée d’automne"
+          }
+        }
+      }
+    },
+    "No stretch of 40% or more in the next 24 hours.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune période à 40 % ou plus dans les prochaines 24 heures."
           }
         }
       }

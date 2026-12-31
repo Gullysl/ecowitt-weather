@@ -287,7 +287,7 @@ struct ForecastView: View {
             text = L10n.tr("Most likely from %@ until %@, peaking at %lld%% around %@.", clock(w.start.target_ts), clock(w.end.target_ts + 3600), w.peak.precip_prob, clock(w.peak.target_ts))
         } else {
             let peak = hours.max { $0.precip_prob < $1.precip_prob }
-            text = L10n.tr("No stretch of 40%% or more in the next 24 hours.") + (peak.map { " " + L10n.tr("Highest chance %lld%% at %@.", $0.precip_prob, clock($0.target_ts)) } ?? "")
+            text = L10n.tr("No stretch of 40% or more in the next 24 hours.") + (peak.map { " " + L10n.tr("Highest chance %lld%% at %@.", $0.precip_prob, clock($0.target_ts)) } ?? "")
         }
         return Card {
             VStack(alignment: .leading, spacing: 8) {

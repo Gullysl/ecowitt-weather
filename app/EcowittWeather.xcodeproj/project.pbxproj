@@ -373,14 +373,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = Resources/Weather.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 50;
+				CURRENT_PROJECT_VERSION = 51;
 				INFOPLIST_FILE = Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.4.22;
+				MARKETING_VERSION = 1.4.23;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather;
 				PRODUCT_NAME = Weather;
 				SDKROOT = iphoneos;
@@ -459,14 +459,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 50;
+				CURRENT_PROJECT_VERSION = 51;
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.22;
+				MARKETING_VERSION = 1.4.23;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather.widget;
 				PRODUCT_NAME = WeatherWidget;
 				SDKROOT = iphoneos;
@@ -483,14 +483,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = Resources/Weather.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 50;
+				CURRENT_PROJECT_VERSION = 51;
 				INFOPLIST_FILE = Resources/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.4.22;
+				MARKETING_VERSION = 1.4.23;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather;
 				PRODUCT_NAME = Weather;
 				SDKROOT = iphoneos;
@@ -506,14 +506,14 @@
 				CODE_SIGNING_ALLOWED = NO;
 				CODE_SIGN_ENTITLEMENTS = WidgetExtension/Widget.entitlements;
 				CODE_SIGN_IDENTITY = "";
-				CURRENT_PROJECT_VERSION = 50;
+				CURRENT_PROJECT_VERSION = 51;
 				INFOPLIST_FILE = WidgetExtension/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.22;
+				MARKETING_VERSION = 1.4.23;
 				PRODUCT_BUNDLE_IDENTIFIER = com.gullysl.ecowittweather.widget;
 				PRODUCT_NAME = WeatherWidget;
 				SDKROOT = iphoneos;

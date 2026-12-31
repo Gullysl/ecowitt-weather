@@ -3,6 +3,9 @@
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
 builds were not kept, so they cannot be rebuilt.
 
+## 1.4.23 (build 51)
+- Fixed the rain-timing line showing "40%%" instead of "40%", and tidied French percent spacing in the rain wording.
+
 ## 1.4.22 (build 50)
 - Backgrounds now match the weather much more closely: cloudy nights are dark charcoal-navy with no stars (no more grey daylight look), partly cloudy nights show only a few stars, and clear nights keep the full starfield.
 - Clear/cloudy/rain/pouring/snow/sleet/fog/exceptional conditions each get their own day, dawn and dusk palette, including dark storm greys and bright icy snow tones.
