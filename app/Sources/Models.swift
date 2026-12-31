@@ -178,6 +178,8 @@ struct Accuracy: Codable {
     let method_version: Int?
     let scored_note: String?
     let benchmark_provider: String?
+    let benchmark_rows: Int?
+    let benchmark_scored_hours: Int?
 
     /// Plain-English verdict on whether rain forecasts are separating wet hours from dry ones.
     var rainVerdict: String? {

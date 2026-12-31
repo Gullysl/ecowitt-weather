@@ -4730,6 +4730,66 @@
           }
         }
       }
+    },
+    "Model credit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crédit du modèle"
+          }
+        }
+      }
+    },
+    "The local forecast model is ported from Local Weather Forecast by Leonard Pitzu and contributors (MIT).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle de prévision local est adapté de Local Weather Forecast par Leonard Pitzu et ses contributeurs (MIT)."
+          }
+        }
+      }
+    },
+    "Forecast model: Local Weather Forecast by Leonard Pitzu and contributors (MIT).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle de prévision : Local Weather Forecast par Leonard Pitzu et ses contributeurs (MIT)."
+          }
+        }
+      }
+    },
+    "The forecast model is ported from Local Weather Forecast by Leonard Pitzu and contributors (MIT).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle de prévision est adapté de Local Weather Forecast par Leonard Pitzu et ses contributeurs (MIT)."
+          }
+        }
+      }
+    },
+    "External benchmark: %@ — %lld scored hours so far. Never used in the forecast.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Référence externe : %@ — %lld heures évaluées pour l'instant. Jamais utilisée dans la prévision."
+          }
+        }
+      }
+    },
+    "External benchmark: %@ — collecting data: %lld forecast hours saved, scoring starts as hours finish. Never used in the forecast.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Référence externe : %@ — collecte en cours : %lld heures de prévision enregistrées, l'évaluation commence à mesure que les heures se terminent. Jamais utilisée dans la prévision."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

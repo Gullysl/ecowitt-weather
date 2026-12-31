@@ -116,6 +116,7 @@ struct ForecastView: View {
                 GuideRow(range: "Where it's strongest", meaning: "The next 12 hours. Beyond a day it gets less certain and leans on typical weather for the time of year."),
                 GuideRow(range: "Accuracy", meaning: "The 'How reliable' line shows how far off past forecasts were. It says 'Still learning' until enough forecasts have been checked."),
                 GuideRow(range: "Quoted figures", meaning: "The model's original tests showed temperatures off by about 1–2°C over the next 12 hours. Your station's own numbers appear in the Accuracy card as they're measured."),
+                GuideRow(range: L10n.tr("Model credit"), meaning: L10n.tr("The local forecast model is ported from Local Weather Forecast by Leonard Pitzu and contributors (MIT).")),
             ]
         )
     }

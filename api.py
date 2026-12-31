@@ -116,6 +116,7 @@ METHOD = [
     "Corrections learn fastest in the first two weeks, then settle to a slower rate so one bad day cannot throw them off.",
     "Each correction is capped at 3 °C, so a faulty sensor cannot push the forecast far.",
     "Humidity comes from the forecast temperature and dew point. Rain chance is adjusted by what has happened at this station.",
+    "The forecast model is ported from Local Weather Forecast by Leonard Pitzu and contributors (MIT).",
 ]
 BUCKET_NAMES = ["1–3 h", "4–6 h", "7–12 h", "13–24 h"]
 
@@ -264,6 +265,7 @@ def accuracy(conn):
         ).fetchall()
         benchmarks = {(int(r[0]), int(r[1])): r[2:] for r in benchmark_rows}
     except sqlite3.OperationalError:
+        benchmark_rows = []
         benchmarks = {}
 
     observed_cache = {}
@@ -478,6 +480,8 @@ def accuracy(conn):
         "scored_hours_note": "one score per forecast target hour",
         "rain_definition": "a wet hour has at least 0.2 mm of rain (at least 30 minutes of readings)",
         "benchmark_provider": "Open-Meteo",
+        "benchmark_rows": len(benchmark_rows),
+        "benchmark_scored_hours": sum(int(v.get("benchmark_hours") or 0) for v in temp.values()),
         "benchmark_note": "Open-Meteo is used only as a benchmark, never as input to the forecast.",
     }
 

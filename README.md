@@ -31,7 +31,7 @@ only stored separately and scored against the station as an optional benchmark.
 | `logger.py` | Polls Ecowitt cloud and stores readings in `weather.db`. |
 | `forecaster.py` | Runs hourly, issues the local forecast, verifies past forecasts, stores the Open-Meteo benchmark and saves state. |
 | `api.py` | HTTP API on the Pi: current, history, forecast, explain, accuracy, verify, daily, records, status, app manifest and IPA. |
-| `forecast/local_forecast/` | Local forecast model ported from `homeassistant_local_forecast` (MIT). |
+| `forecast/local_forecast/` | Local forecast model ported from [homeassistant_local_forecast](https://github.com/leonardpitzu/homeassistant_local_forecast) by Leonard Pitzu and contributors (MIT). |
 | `vendor/homeassistant_local_forecast/` | Upstream reference copy (MIT, commit `3165b7e`). |
 | `backup.py` + `ecowitt-backup.*` | Consistent SQLite/state backup and daily systemd timer. |
 | `backfill.py`, `probe_history.py` | Optional history import and Ecowitt API probe utilities. |
@@ -133,6 +133,10 @@ WEATHER_URL=https://your-server WEATHER_TOKEN=... python3 tests/api_contract.py
 
 Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 Please run the checks above and update `CHANGELOG.md` for user-visible changes.
+
+## Credits
+
+The local forecast model is ported from [Local Weather Forecast](https://github.com/leonardpitzu/homeassistant_local_forecast) by **Leonard Pitzu** and contributors, used under the MIT License. Open-Meteo is used only as an external benchmark; weather data by [Open-Meteo.com](https://open-meteo.com/).
 
 ## License
 

@@ -113,7 +113,11 @@ struct AccuracyDetails: View {
                     .foregroundStyle(.white.opacity(0.7))
             }
             if let provider = a.benchmark_provider {
-                Text(L10n.tr("External benchmark: %@. It is only scored against the station, never used in the forecast.", provider))
+                let scored = a.benchmark_scored_hours ?? 0
+                let saved = a.benchmark_rows ?? 0
+                Text(scored > 0
+                     ? L10n.tr("External benchmark: %@ — %lld scored hours so far. Never used in the forecast.", provider, scored)
+                     : L10n.tr("External benchmark: %@ — collecting data: %lld forecast hours saved, scoring starts as hours finish. Never used in the forecast.", provider, saved))
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.7))
             }

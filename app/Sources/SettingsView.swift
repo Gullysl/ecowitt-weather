@@ -171,6 +171,11 @@ struct SettingsView: View {
 
                 Section("About") {
                     LabeledContent("Version", value: "\(Updater.installedVersion) (\(Updater.installedBuild))")
+                    Text(L10n.tr("Forecast model: Local Weather Forecast by Leonard Pitzu and contributors (MIT)."))
+                        .font(.footnote)
+                    Link("Local Weather Forecast on GitHub",
+                         destination: URL(string: "https://github.com/leonardpitzu/homeassistant_local_forecast")!)
+                        .font(.footnote)
                     Text("Background checks run about every 30 minutes when iOS allows. Open the app for the latest readings.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)

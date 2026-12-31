@@ -6,7 +6,8 @@ This project is MIT licensed (see `LICENSE`). It includes or derives from the fo
 
 The local statistical forecast in `forecast/local_forecast/` is ported from
 [homeassistant_local_forecast](https://github.com/leonardpitzu/homeassistant_local_forecast)
-by the Local Weather Forecast Contributors, licensed under the MIT License.
+by **Leonard Pitzu** (`@leonardpitzu`) and the Local Weather Forecast Contributors,
+licensed under the MIT License. Thank you for making the forecast model open source.
 
 - Upstream snapshot: commit `3165b7e`
 - Reference copy: `vendor/homeassistant_local_forecast/`

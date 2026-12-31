@@ -1,1 +1,1 @@
-{"version": "1.4.18", "build": 46, "notes": "Fix literal decimals format in graph labels"}
+{"version": "1.4.19", "build": 47, "notes": "Credit forecast model author, show Open-Meteo benchmark status"}

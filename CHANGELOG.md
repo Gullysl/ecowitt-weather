@@ -1,3 +1,7 @@
+## 1.4.19 (build 47)
+- Credited the forecast model: Local Weather Forecast by Leonard Pitzu and contributors (MIT), shown in Settings, the forecast guide and "How it was made", plus README/third-party notices.
+- Open-Meteo benchmark now shows its collection status in the accuracy card even before any hours are scored: forecast hours saved and scored-hour count, with a clear note that it never feeds the forecast.
+
 ## Unreleased
 - Repository open-source cleanup: MIT LICENSE, README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, THIRD_PARTY_NOTICES, .editorconfig, GitHub Actions syntax CI, secret-safe `.deploy.env` for releases, fixed `probe_history.py` to use the shared env loader, removed generated build artifacts from the working tree.
 
