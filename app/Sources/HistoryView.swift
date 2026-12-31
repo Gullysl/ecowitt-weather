@@ -59,7 +59,7 @@ struct HistoryView: View {
                                 points: points(h, "wind_mph", band: true) { wind.convert($0) }, decimals: 1)
                     MetricChart(title: "Rain rate", unit: rain.rawValue + "/h", color: .indigo,
                                 points: points(h, "rain_rate", band: false) { rain.convert($0) },
-                                decimals: rain.digits + 1)
+                                decimals: rain.digits + 1, bars: true)
                     MetricChart(title: "Solar", unit: "W/m²", color: .yellow,
                                 points: points(h, "solar_wm2", band: false) { $0 }, decimals: 0)
                 } else {

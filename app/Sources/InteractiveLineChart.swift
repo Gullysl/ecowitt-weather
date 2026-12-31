@@ -15,6 +15,7 @@ struct InteractiveLineChart: View {
     let decimals: Int
     let minimumPad: Double
     let height: CGFloat
+    var bars: Bool = false
     @Binding var selectedDate: Date?
 
     @State private var zoom: CGFloat = 1
@@ -80,32 +81,43 @@ struct InteractiveLineChart: View {
         ZStack(alignment: .topTrailing) {
             Chart {
                 ForEach(Array(series.enumerated()), id: \.element.id) { _, s in
-                    if band {
+                    if bars {
                         ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
-                            if let low = p.low, let high = p.high {
-                                AreaMark(
-                                    x: .value("Time", p.date),
-                                    yStart: .value("Low", low),
-                                    yEnd: .value("High", high)
-                                )
-                                .foregroundStyle(s.color.opacity(0.2))
-                                .interpolationMethod(.catmullRom)
+                            BarMark(
+                                x: .value("Time", p.date),
+                                y: .value("Value", p.value)
+                            )
+                            .foregroundStyle(s.color.gradient)
+                            .cornerRadius(1.5)
+                        }
+                    } else {
+                        if band {
+                            ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
+                                if let low = p.low, let high = p.high {
+                                    AreaMark(
+                                        x: .value("Time", p.date),
+                                        yStart: .value("Low", low),
+                                        yEnd: .value("High", high)
+                                    )
+                                    .foregroundStyle(s.color.opacity(0.2))
+                                    .interpolationMethod(.monotone)
+                                }
                             }
                         }
-                    }
-                    ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
-                        LineMark(
-                            x: .value("Time", p.date),
-                            y: .value("Value", p.value),
-                            series: .value("Series", s.id)
-                        )
-                        .foregroundStyle(s.color)
-                        .interpolationMethod(.catmullRom)
-                    }
-                    if s.points.count == 1, let p = s.points.first {
-                        PointMark(x: .value("Time", p.date), y: .value("Value", p.value))
+                        ForEach(Array(s.points.enumerated()), id: \.offset) { _, p in
+                            LineMark(
+                                x: .value("Time", p.date),
+                                y: .value("Value", p.value),
+                                series: .value("Series", s.id)
+                            )
                             .foregroundStyle(s.color)
-                            .symbolSize(55)
+                            .interpolationMethod(.monotone)
+                        }
+                        if s.points.count == 1, let p = s.points.first {
+                            PointMark(x: .value("Time", p.date), y: .value("Value", p.value))
+                                .foregroundStyle(s.color)
+                                .symbolSize(55)
+                        }
                     }
                 }
                 if let selectedDate, let date = nearestDate(to: selectedDate) {
@@ -142,6 +154,9 @@ struct InteractiveLineChart: View {
                         AxisValueLabel { Text(axisLabel(date)) }
                     }
                 }
+            }
+            .chartPlotStyle { plotArea in
+                plotArea.clipped()
             }
             .frame(height: height)
             .chartOverlay { proxy in

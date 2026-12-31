@@ -267,6 +267,7 @@ struct ForecastView: View {
                 }
                 .chartXScale(domain: domainStart...domainEnd)
                 .chartYScale(domain: 0...100)
+                .chartPlotStyle { plotArea in plotArea.clipped() }
                 .chartYAxis {
                     AxisMarks(position: .leading, values: [0, 50, 100]) { value in
                         AxisGridLine().foregroundStyle(.white.opacity(0.15))

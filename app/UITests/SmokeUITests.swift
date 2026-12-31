@@ -37,6 +37,14 @@ final class SmokeUITests: XCTestCase {
                 app.swipeUp()
                 Thread.sleep(forTimeInterval: 1)
                 attach(shot + "-lower")
+                if tab == "History" {
+                    app.pinch(withScale: 3.0, velocity: 1.0)
+                    Thread.sleep(forTimeInterval: 1)
+                    attach(shot + "-zoomed")
+                    let reset = app.buttons["Reset zoom"]
+                    if reset.exists { reset.tap() }
+                    Thread.sleep(forTimeInterval: 1)
+                }
                 app.swipeUp()
                 Thread.sleep(forTimeInterval: 1)
                 app.swipeUp()

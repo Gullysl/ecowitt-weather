@@ -28,6 +28,7 @@ struct MetricChart: View {
     let color: Color
     let points: [ChartPoint]
     let decimals: Int
+    var bars: Bool = false
 
     @State private var selectedDate: Date?
     @State private var expanded = false
@@ -82,9 +83,10 @@ struct MetricChart: View {
                         decimals: decimals,
                         minimumPad: minimumPad,
                         height: 180,
+                        bars: bars,
                         selectedDate: $selectedDate
                     )
-                    if hasBand {
+                    if hasBand && !bars {
                         HStack(spacing: 16) {
                             HStack(spacing: 6) {
                                 Capsule().fill(color).frame(width: 16, height: 3)
@@ -109,7 +111,8 @@ struct MetricChart: View {
                 points: points,
                 decimals: decimals,
                 hasBand: hasBand,
-                minimumPad: minimumPad
+                minimumPad: minimumPad,
+                bars: bars
             )
         }
         .onChange(of: points.first?.date) { _ in selectedDate = nil }
@@ -124,6 +127,7 @@ private struct ExpandedChartSheet: View {
     let decimals: Int
     let hasBand: Bool
     let minimumPad: Double
+    let bars: Bool
 
     @Environment(\.dismiss) private var dismiss
     @State private var selectedDate: Date?
@@ -160,13 +164,14 @@ private struct ExpandedChartSheet: View {
                             decimals: decimals,
                             minimumPad: minimumPad,
                             height: 340,
+                            bars: bars,
                             selectedDate: $selectedDate
                         )
                     }
                     Text(L10n.tr("Pinch to zoom, drag to move around, and tap a point to inspect it."))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
-                    if hasBand {
+                    if hasBand && !bars {
                         HStack(spacing: 16) {
                             HStack(spacing: 6) {
                                 Capsule().fill(color).frame(width: 16, height: 3)
