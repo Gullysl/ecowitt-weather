@@ -3,8 +3,10 @@ import urllib.parse
 import urllib.request
 import datetime
 
-env = dict(l.strip().split("=", 1) for l in open("/home/pi/ecowitt-logger/keys.env") if "=" in l)
-now = datetime.datetime.utcnow()
+from logger import ENV_PATH, load_env
+
+env = load_env(ENV_PATH)
+now = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
 params = urllib.parse.urlencode({
     "application_key": env["ECOWITT_APPLICATION_KEY"],
     "api_key": env["ECOWITT_API_KEY"],

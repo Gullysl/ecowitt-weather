@@ -5,8 +5,15 @@ set -eu
 VERSION="$1"; BUILD="$2"; NOTE="$3"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 APP_DIR="$ROOT/app"
-PI="${PI:-pi@192.168.1.108}"
+if [ -f "$ROOT/.deploy.env" ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . "$ROOT/.deploy.env"
+  set +a
+fi
+PI="${PI:-pi@raspberrypi.local}"
 KEY="${PI_KEY:-$HOME/.ssh/weather_pi_ed25519}"
+REPO="${REPO:-$(gh repo view --json nameWithOwner -q .nameWithOwner)}"
 
 cd "$APP_DIR"
 sed -i '' "s/MARKETING_VERSION: \".*\"/MARKETING_VERSION: \"$VERSION\"/; s/CURRENT_PROJECT_VERSION: \".*\"/CURRENT_PROJECT_VERSION: \"$BUILD\"/" project.yml
@@ -24,7 +31,8 @@ cd "$ROOT"
 git add -A
 git commit -q -m "Release $VERSION (build $BUILD): $NOTE"
 git tag -a "v$VERSION" -m "Ecowitt Weather $VERSION (build $BUILD)"
-git push -q origin master --tags
-gh release create "v$VERSION" app/EcowittWeather.ipa --repo Gullysl/ecowitt-weather \
+BRANCH="$(git symbolic-ref --short HEAD)"
+git push -q origin "$BRANCH" --tags
+gh release create "v$VERSION" app/EcowittWeather.ipa --repo "$REPO" \
   --title "$VERSION (build $BUILD)" --notes "$NOTE. Install from the Update banner. See CHANGELOG.md."
 echo "released $VERSION ($BUILD)"

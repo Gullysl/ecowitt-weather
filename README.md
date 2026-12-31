@@ -1,33 +1,81 @@
 # Ecowitt Weather
 
-A personal weather app for an Ecowitt WS3900A station, with a Raspberry Pi that logs readings,
-runs a local forecast and serves a small authenticated API. The iPhone app is installed with TrollStore.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## Layout
+A personal weather station stack for an **Ecowitt WS3900A**: a Raspberry Pi logger, local
+statistical forecaster, authenticated API and an iPhone app with widgets and Siri shortcuts.
+The forecast is built from the station's own observations and historical airport-trained
+statistical models — it does **not** use an external weather model as input. Open-Meteo is
+only stored separately and scored against the station as an optional benchmark.
+
+## Features
+
+- **Logging:** polls the Ecowitt cloud API every 30 seconds and stores one reading per minute in SQLite.
+- **Local forecast:** 24 hourly leads and 3 daily leads, with early-hour persistence blending,
+  bounded station self-correction, snow/sleet wet-bulb typing, frost/snow/rain alerts and an
+  "imminent rain" warning for the next hour.
+- **Accuracy that checks itself:** scores temperature, wind, humidity, pressure, daily high/low,
+  rain-or-not and rain amount against the station. Only forecasts from the current method version
+  are scored. Open-Meteo benchmark scores are kept separate and never feed the forecast.
+- **Rain calibration:** once 100 finished hours have been scored, hourly rain probabilities are
+  calibrated with a smoothed, monotonic curve learned at the station.
+- **iOS app:** iOS 16+, SwiftUI, Apple-style dark frosted UI, interactive pinch/zoom/pan charts,
+  history records, pressure reference (station or sea-level), widget, alerts and Siri shortcuts.
+- **Operations:** systemd services, daily SQLite backups with a 30-copy rotation, and an
+  authenticated API intended to sit behind a Cloudflare Tunnel or similar reverse proxy.
+
+## Repository layout
 
 | Path | What it is |
 | --- | --- |
-| `logger.py` | Polls the Ecowitt cloud every 60 s and stores readings in `weather.db`. |
-| `api.py` | HTTP API on the Pi (behind a Cloudflare Tunnel): current, history, forecast, accuracy, verify, daily, status, app manifest and IPA. |
-| `forecaster.py` | Runs hourly, issues the local forecast, and stores it in the database. |
-| `forecast/local_forecast/` | The forecast model (ported from `homeassistant_local_forecast`, MIT). |
-| `vendor/homeassistant_local_forecast/` | Upstream source kept for reference (github.com/leonardpitzu/homeassistant_local_forecast at commit 3165b7e, MIT). |
-| `backfill.py`, `probe_history.py` | One-off utilities for history import and API probing. |
-| `*.service` | systemd units for the logger, API and forecaster. |
-| `app/` | The iOS app (XcodeGen project), widget extension and shared code. |
-| `tests/api_contract.py` | Checks that every API response has the fields the app decodes. |
-| `keys.env.example` | Names of the settings the Pi needs. Copy to `keys.env` and fill in. |
+| `logger.py` | Polls Ecowitt cloud and stores readings in `weather.db`. |
+| `forecaster.py` | Runs hourly, issues the local forecast, verifies past forecasts, stores the Open-Meteo benchmark and saves state. |
+| `api.py` | HTTP API on the Pi: current, history, forecast, explain, accuracy, verify, daily, records, status, app manifest and IPA. |
+| `forecast/local_forecast/` | Local forecast model ported from `homeassistant_local_forecast` (MIT). |
+| `vendor/homeassistant_local_forecast/` | Upstream reference copy (MIT, commit `3165b7e`). |
+| `backup.py` + `ecowitt-backup.*` | Consistent SQLite/state backup and daily systemd timer. |
+| `backfill.py`, `probe_history.py` | Optional history import and Ecowitt API probe utilities. |
+| `ecowitt-*.service`, `ecowitt-*.timer` | systemd units for the Pi. |
+| `app/` | iOS app, widget extension and shared code (XcodeGen project). |
+| `tests/api_contract.py` | Checks API responses have the fields the iOS models decode. |
+| `keys.env.example` | Required Pi settings; copy to `keys.env` and fill in. |
+| `.deploy.env.example` | Optional local release target settings for `app/tools/release.sh`. |
+
+## Requirements
+
+**Pi / server**
+- Linux with Python **3.11+** and SQLite (standard library only; no pip packages required).
+- systemd for the service units.
+- Ecowitt API credentials and an Ecowitt station.
+- Optional: Cloudflare Tunnel (or another authenticated reverse proxy) to reach the API from the phone.
+- Outbound HTTPS is needed for Ecowitt and the optional Open-Meteo benchmark; no API key is needed for Open-Meteo.
+
+**iOS app**
+- macOS with Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+- iOS 16 or later device. The app is packaged as an unsigned/signed IPA for TrollStore/sideloading;
+  it is not distributed on the App Store.
+- No third-party Swift packages; uses SwiftUI, Charts, WidgetKit, App Intents and SF Symbols.
 
 ## Pi setup
 
-1. Copy the files to `/home/pi/ecowitt-logger/` and create `keys.env` from `keys.env.example`. Set `STATION_LAT`, `STATION_LON` and `STATION_ELEV_M` to where your station is: the forecast, sunrise and sunset use them.
-2. Install the units: `sudo cp *.service /etc/systemd/system/ && sudo systemctl daemon-reload`.
-3. Enable: `sudo systemctl enable --now ecowitt-logger ecowitt-api ecowitt-forecast`.
-4. Put the app package in `app/` (`EcowittWeather.ipa` and `version.json`) so the update banner works.
+1. Copy the Python files, forecast models, `forecast/` and systemd units to a directory such as
+   `/home/pi/ecowitt-logger/`, or adjust the paths and `User=` in the units for your own user.
+2. Create `keys.env` from `keys.env.example` (mode `600`) with:
+   - `ECOWITT_APPLICATION_KEY`, `ECOWITT_API_KEY`, `ECOWITT_MAC`
+   - `WEATHER_TOKEN` — random token the app sends as `X-Token`
+   - `STATION_LAT`, `STATION_LON`, `STATION_ELEV_M` — used for the forecast, sunrise/sunset and pressure scaling
+3. Install and enable the units:
+   ```sh
+   sudo cp ecowitt-*.service ecowitt-*.timer /etc/systemd/system/
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now ecowitt-logger ecowitt-api ecowitt-forecast ecowitt-backup.timer
+   ```
+4. Expose `http://127.0.0.1:8099` through your tunnel/proxy. The API binds to localhost only.
+5. Optional: copy an app IPA and `version.json` into `app/` on the Pi so the in-app update banner works.
 
-## Building the app
+## Building the iOS app
 
-```
+```sh
 cd app
 xcodegen generate
 xcodebuild -project EcowittWeather.xcodeproj -scheme EcowittWeather -sdk iphoneos \
@@ -36,24 +84,57 @@ xcodebuild -project EcowittWeather.xcodeproj -scheme EcowittWeather -sdk iphoneo
 
 Then sign the widget and app with their entitlements and package the IPA:
 
-```
+```sh
 APP=build/Build/Products/Release-iphoneos/Weather.app
-codesign --force --sign - --timestamp=none --entitlements WidgetExtension/Widget.entitlements $APP/PlugIns/WeatherWidget.appex
-codesign --force --sign - --timestamp=none --entitlements Resources/Weather.entitlements $APP
-mkdir Payload && cp -R $APP Payload/ && zip -qr EcowittWeather.ipa Payload && rm -rf Payload
+codesign --force --sign - --timestamp=none --entitlements WidgetExtension/Widget.entitlements "$APP/PlugIns/WeatherWidget.appex"
+codesign --force --sign - --timestamp=none --entitlements Resources/Weather.entitlements "$APP"
+mkdir Payload && cp -R "$APP" Payload/ && zip -qr EcowittWeather.ipa Payload && rm -rf Payload
 ```
 
-Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `app/project.yml` (both targets) and write
-`app/version.json` with the same version and build.
+Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `app/project.yml` (both targets) and
+write the same values to `app/version.json`.
 
-## Tests
+For releasing to a Pi and GitHub, copy `.deploy.env.example` to `.deploy.env` (ignored by git) with
+your Pi host/key and GitHub `owner/repo`, then run `app/tools/release.sh VERSION BUILD "Notes"`.
+The script builds, signs, uploads the IPA/version to the Pi, commits/tags, pushes and creates a GitHub release.
 
-```
+## Tests and CI
+
+```sh
+# Offline syntax checks (also run by GitHub Actions CI)
+python3 -m compileall -q api.py forecaster.py logger.py backup.py backfill.py probe_history.py forecast/local_forecast
+sh -n app/tools/release.sh
+
+# Live API contract test (needs a running server)
 WEATHER_URL=https://your-server WEATHER_TOKEN=... python3 tests/api_contract.py
 ```
 
-## Notes
+## Forecast method and limitations
 
-- Secrets and location live only on the Pi in `keys.env` and in the app's settings. They are never committed.
-- Until the app has fetched the station location, sunrise and sunset use a placeholder (London).
-- Only the current build of the IPA is kept; old builds are listed in `CHANGELOG.md` but not stored.
+- The local model is statistical (gradient-boosted trees trained on years of airport observations),
+  corrected online against this station's own verified forecasts. It is strongest for local
+  short-range temperature and weakest for rain timing and sharp fronts; it is not a physics model.
+- No external weather model is used in the forecast. The Open-Meteo benchmark is stored in a
+  separate table and only scored for comparison.
+- Accuracy cards score the current method version only. Rain calibration waits for 100 scored
+  hours; early sample sizes are shown as provisional.
+- Snow/sleet is inferred from surface wet-bulb temperature and rain-gauge catch; snow depth and
+  exact snow line are not modelled.
+- Interactive graphs support tap/drag inspection, pinch zoom, pan while zoomed and an expand sheet.
+
+## Privacy and security
+
+- Secrets live only on the Pi in `keys.env` (mode `600`) and in the app's settings; they are never committed.
+- Station location, live database, backups, build products, IPAs and `.deploy.env` are ignored by git.
+- See [SECURITY.md](SECURITY.md) for reporting a vulnerability and revoking credentials.
+- App requests authenticate with `X-Token`; keep the API behind your tunnel/proxy and use key-only SSH.
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Please run the checks above and update `CHANGELOG.md` for user-visible changes.
+
+## License
+
+MIT — see [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the vendored
+forecast model and Open-Meteo attribution.

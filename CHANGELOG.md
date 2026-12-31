@@ -1,3 +1,6 @@
+## Unreleased
+- Repository open-source cleanup: MIT LICENSE, README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, THIRD_PARTY_NOTICES, .editorconfig, GitHub Actions syntax CI, secret-safe `.deploy.env` for releases, fixed `probe_history.py` to use the shared env loader, removed generated build artifacts from the working tree.
+
 # Changelog
 
 Versions are listed newest first. Only versions with a recorded build number are listed; earlier
