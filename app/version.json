@@ -1,1 +1,1 @@
-{"version": "1.4.20", "build": 48, "notes": "Fix English language override on French phones; rain intensity matches rainfall"}
+{"version": "1.4.21", "build": 49, "notes": "Natural seasonal day wording and one-line weekday labels"}

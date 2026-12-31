@@ -5580,6 +5580,86 @@
           }
         }
       }
+    },
+    "a %@ winter’s day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée d’hiver, temps %@"
+          }
+        }
+      }
+    },
+    "a winter’s day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée d’hiver"
+          }
+        }
+      }
+    },
+    "a %@ spring day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée de printemps, temps %@"
+          }
+        }
+      }
+    },
+    "a spring day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée de printemps"
+          }
+        }
+      }
+    },
+    "a %@ summer’s day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée d’été, temps %@"
+          }
+        }
+      }
+    },
+    "a summer’s day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée d’été"
+          }
+        }
+      }
+    },
+    "a %@ autumn day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée d’automne, temps %@"
+          }
+        }
+      }
+    },
+    "an autumn day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journée d’automne"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

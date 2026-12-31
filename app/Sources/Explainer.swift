@@ -23,11 +23,22 @@ enum Explainer {
         let month = Calendar.current.component(.month, from: Date())
         let season: String
         let baseline: Double
+        // Natural English season phrases ("a cold winter’s day"), each with a French equivalent.
+        let withFeelKey: String
+        let withoutFeelKey: String
         switch month {
-        case 12, 1, 2: season = L10n.tr("winter"); baseline = 6
-        case 3...5: season = L10n.tr("spring"); baseline = 11
-        case 6...8: season = L10n.tr("summer"); baseline = 17
-        default: season = L10n.tr("autumn"); baseline = 11
+        case 12, 1, 2:
+            season = L10n.tr("winter"); baseline = 6
+            withFeelKey = "a %@ winter’s day"; withoutFeelKey = "a winter’s day"
+        case 3...5:
+            season = L10n.tr("spring"); baseline = 11
+            withFeelKey = "a %@ spring day"; withoutFeelKey = "a spring day"
+        case 6...8:
+            season = L10n.tr("summer"); baseline = 17
+            withFeelKey = "a %@ summer’s day"; withoutFeelKey = "a summer’s day"
+        default:
+            season = L10n.tr("autumn"); baseline = 11
+            withFeelKey = "a %@ autumn day"; withoutFeelKey = "an autumn day"
         }
 
         let tempC = c.temp_out_f.map { ($0 - 32) * 5 / 9 }
@@ -60,7 +71,7 @@ enum Explainer {
             extras.append(L10n.tr("sunny"))
         }
 
-        var text = feel.isEmpty ? L10n.tr("%@ day", season) : L10n.tr("%@ %@ day", feel, season)
+        var text = feel.isEmpty ? L10n.tr(withoutFeelKey) : L10n.tr(withFeelKey, feel)
         if !extras.isEmpty {
             text += ", " + extras.joined(separator: L10n.tr(" and "))
         }

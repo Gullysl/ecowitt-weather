@@ -185,19 +185,21 @@ struct ForecastView: View {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("3-day forecast", icon: "calendar")
                 ForEach(Array(days.enumerated()), id: \.element.id) { index, d in
-                    HStack(spacing: 10) {
+                    HStack(spacing: 8) {
                         Text(index == 0 ? L10n.tr("Today") : dayName(d))
-                            .frame(width: 84, alignment: .leading)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                            .frame(width: 88, alignment: .leading)
                         Image(systemName: Condition.symbol(d.condition))
                             .symbolRenderingMode(.multicolor)
-                            .frame(width: 26)
+                            .frame(width: 24)
                         Text(d.precip_prob >= 10 ? "\(d.precip_prob)%" : "")
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(.cyan)
-                            .frame(width: 36, alignment: .leading)
+                            .frame(width: 32, alignment: .leading)
                         Text(units.tempC(d.tmin))
                             .foregroundStyle(.white.opacity(0.7))
-                            .frame(width: 44, alignment: .trailing)
+                            .frame(width: 40, alignment: .trailing)
                         GeometryReader { geo in
                             let start = (d.tmin - gmin) / span
                             let width = (d.tmax - d.tmin) / span
@@ -212,7 +214,7 @@ struct ForecastView: View {
                         }
                         .frame(height: 22)
                         Text(units.tempC(d.tmax))
-                            .frame(width: 44, alignment: .leading)
+                            .frame(width: 40, alignment: .leading)
                     }
                     .font(.body)
                     .foregroundStyle(.white)

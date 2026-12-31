@@ -1,3 +1,7 @@
+## 1.4.21 (build 49)
+- Daily summary now uses natural season phrasing for every season: "A cold winter’s day", "A mild spring day", "A warm summer’s day", "An autumn day", with matching French.
+- Fixed long weekday names wrapping in the 3-day forecast: day column widened and kept to one line with a minimum scale, and other columns tightened so it fits smaller phones.
+
 ## 1.4.20 (build 48)
 - Fixed English setting on a French phone: the app now explicitly resolves English instead of falling back to the phone's French bundle, and all remaining SwiftUI literals, navigation titles, Labels, Picker/Toggle/Section/LabeledContent items and date formatters follow the in-app language.
 - Background rain and snow intensity now follows the station's actual rain rate: drizzle is sparse and light, heavy rain is dense and faster, and snow scales the same way.
