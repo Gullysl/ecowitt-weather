@@ -85,7 +85,7 @@ only stored separately and scored against the station as an optional benchmark.
 - copies changed systemd unit files into `/etc/systemd/system`, reloads systemd, and restarts only the weather services affected by the changed files (logger, API or forecaster);
 - stays silent when already up to date.
 
-If you do not want automatic updates, simply do not enable `ecowitt-update.timer`.
+If you do not want automatic updates, simply do not enable `ecowitt-update.timer`. Check `journalctl -u ecowitt-update.service` to see pull results or any skipped update.
 
 ## Building the iOS app
 
