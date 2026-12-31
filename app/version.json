@@ -1,1 +1,1 @@
-{"version": "1.4.17", "build": 45, "notes": "Interactive pinch-zoom, pan and inspect charts with Apple-style expand sheet"}
+{"version": "1.4.18", "build": 46, "notes": "Fix literal decimals format in graph labels"}

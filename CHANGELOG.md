@@ -6,6 +6,9 @@ builds were not kept, so they cannot be rebuilt.
 ## Server (Pi), not an app release
 - Forecast temperature correction learns fast at first (rate 0.3, easing to the tuned 0.01 over two weeks of verified hours). Offline replay of the verified forecasts gave a mean error of about 1.0 °C against 1.8 °C before, with the same bounds as before.
 
+## 1.4.18 (build 46)
+- Fixed the graph tooltip/axis labels showing a literal `.(decimals)f` instead of the formatted value after tapping a graph.
+
 ## 1.4.17 (build 45)
 - Graphs are now interactive like Apple's weather/health charts: pinch to zoom the time axis, drag to pan while zoomed, tap or drag to inspect a point, and a Reset zoom control appears when zoomed.
 - The vertical axis automatically re-fits the visible data, so station pressure shows its shape and a strong wind event expands the scale without clipping.

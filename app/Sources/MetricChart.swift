@@ -60,7 +60,7 @@ struct MetricChart: View {
                     }
                     Spacer()
                     if let p = selected {
-                        Text(String(format: "%.\\(decimals)f", p.value) + " " + unit)
+                        Text(String(format: "%.\(decimals)f", p.value) + " " + unit)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(color)
                         Text(p.date, format: .dateTime.day().month(.abbreviated).hour().minute())
@@ -141,7 +141,7 @@ private struct ExpandedChartSheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(alignment: .firstTextBaseline) {
                         if let p = selected {
-                            Text(String(format: "%.\\(decimals)f", p.value) + " " + unit)
+                            Text(String(format: "%.\(decimals)f", p.value) + " " + unit)
                                 .font(.title3.weight(.semibold))
                                 .foregroundStyle(color)
                             Spacer()

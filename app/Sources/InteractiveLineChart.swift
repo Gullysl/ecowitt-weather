@@ -130,7 +130,7 @@ struct InteractiveLineChart: View {
                     AxisGridLine().foregroundStyle(.white.opacity(0.15))
                     AxisValueLabel {
                         if let v = value.as(Double.self) {
-                            Text(String(format: "%.\\(decimals)f", v))
+                            Text(String(format: "%.\(decimals)f", v))
                         }
                     }
                 }
