@@ -4640,6 +4640,56 @@
           }
         }
       }
+    },
+    "Over the last 24 hours wind speed was off by about %.1f %@ on average.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au cours des dernières 24 heures, la vitesse du vent a été erronée d'environ %.1f %@ en moyenne."
+          }
+        }
+      }
+    },
+    "Over the last 24 hours pressure was off by about %@ on average.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au cours des dernières 24 heures, la pression a été erronée d'environ %@ en moyenne."
+          }
+        }
+      }
+    },
+    "Over the last 24 hours the forecast was off by about %.1f%@ on average.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au cours des dernières 24 heures, la prévision a été erronée d'environ %.1f%@ en moyenne."
+          }
+        }
+      }
+    },
+    "The vertical axis zooms to fit the forecast and measured values, with room for spikes.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'axe vertical s'ajuste aux valeurs prévues et mesurées, avec de la marge pour les pics."
+          }
+        }
+      }
+    },
+    "Variable": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Variable"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

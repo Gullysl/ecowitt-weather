@@ -13,6 +13,7 @@ struct ForecastView: View {
 
     @AppStorage(DisplayKey.windDirection) private var windDirection = "words"
     @State private var showInfo = false
+    @State private var verifyVariable = "temperature"
 
     var body: some View {
         NavigationStack {
@@ -296,33 +297,91 @@ struct ForecastView: View {
 
     private var verifyCard: some View {
         let points = store.verify?.points ?? []
-        let forecastSeries = points.compactMap { p in
-            p.forecast_c.map { (Date(timeIntervalSince1970: TimeInterval(p.t)), units.tempDisplay(celsius: $0)) }
+        let forecastSeries: [(Date, Double)]
+        let measuredSeries: [(Date, Double)]
+        let decimals: Int
+        let unit: String
+        let average: Double?
+
+        switch verifyVariable {
+        case "wind":
+            forecastSeries = points.compactMap { p in
+                p.wind_forecast_ms.map { (Date(timeIntervalSince1970: TimeInterval(p.t)), units.wind.convert($0 * 2.23694)) }
+            }
+            measuredSeries = points.compactMap { p in
+                p.wind_measured_ms.map { (Date(timeIntervalSince1970: TimeInterval(p.t)), units.wind.convert($0 * 2.23694)) }
+            }
+            decimals = 1
+            unit = units.wind.rawValue
+            let gaps = points.compactMap { p -> Double? in
+                guard let f = p.wind_forecast_ms, let m = p.wind_measured_ms else { return nil }
+                return abs(f - m)
+            }
+            average = gaps.isEmpty ? nil : units.wind.convert((gaps.reduce(0, +) / Double(gaps.count)) * 2.23694)
+        case "pressure":
+            forecastSeries = points.compactMap { p in
+                p.pressure_forecast_hpa.map { (Date(timeIntervalSince1970: TimeInterval(p.t)), units.pressureValueFromSeaLevelHPa($0)) }
+            }
+            measuredSeries = points.compactMap { p in
+                p.pressure_measured_hpa.map { (Date(timeIntervalSince1970: TimeInterval(p.t)), units.pressureValueFromSeaLevelHPa($0)) }
+            }
+            decimals = units.pressure.digits
+            unit = units.pressure.rawValue
+            let gaps = points.compactMap { p -> Double? in
+                guard let f = p.pressure_forecast_hpa, let m = p.pressure_measured_hpa else { return nil }
+                return abs(f - m)
+            }
+            average = gaps.isEmpty ? nil : units.pressureValueFromSeaLevelHPa(gaps.reduce(0, +) / Double(gaps.count))
+        default:
+            forecastSeries = points.compactMap { p in
+                p.forecast_c.map { (Date(timeIntervalSince1970: TimeInterval(p.t)), units.tempDisplay(celsius: $0)) }
+            }
+            measuredSeries = points.compactMap { p in
+                p.measured_c.map { (Date(timeIntervalSince1970: TimeInterval(p.t)), units.tempDisplay(celsius: $0)) }
+            }
+            decimals = 1
+            unit = units.temp.rawValue
+            let gaps = points.compactMap { p -> Double? in
+                guard let f = p.forecast_c, let m = p.measured_c else { return nil }
+                return abs(f - m)
+            }
+            let averageC = gaps.isEmpty ? nil : gaps.reduce(0, +) / Double(gaps.count)
+            average = averageC.map { units.temp == .fahrenheit ? $0 * 9 / 5 : $0 }
         }
-        let measuredSeries = points.compactMap { p in
-            p.measured_c.map { (Date(timeIntervalSince1970: TimeInterval(p.t)), units.tempDisplay(celsius: $0)) }
-        }
-        let gaps = points.compactMap { p -> Double? in
-            guard let f = p.forecast_c, let m = p.measured_c else { return nil }
-            return abs(f - m)
-        }
-        let average = gaps.isEmpty ? nil : gaps.reduce(0, +) / Double(gaps.count)
+        let domain = chartDomain(forecastSeries.map(\.1) + measuredSeries.map(\.1))
         return Card {
             VStack(alignment: .leading, spacing: 10) {
                 sectionLabel("Forecast vs measured", icon: "chart.xyaxis.line")
+                Picker("Variable", selection: $verifyVariable) {
+                    Text(L10n.tr("Temperature")).tag("temperature")
+                    Text(L10n.tr("Wind")).tag("wind")
+                    Text(L10n.tr("Pressure")).tag("pressure")
+                }
+                .pickerStyle(.segmented)
                 if forecastSeries.count >= 2 || measuredSeries.count >= 2 {
                     Chart {
                         ForEach(forecastSeries.indices, id: \.self) { i in
-                            LineMark(x: .value("Time", forecastSeries[i].0), y: .value("Temperature", forecastSeries[i].1),
+                            LineMark(x: .value("Time", forecastSeries[i].0), y: .value(verifyVariable, forecastSeries[i].1),
                                      series: .value("Series", "Forecast"))
                                 .foregroundStyle(.mint)
                                 .interpolationMethod(.catmullRom)
                         }
                         ForEach(measuredSeries.indices, id: \.self) { i in
-                            LineMark(x: .value("Time", measuredSeries[i].0), y: .value("Temperature", measuredSeries[i].1),
+                            LineMark(x: .value("Time", measuredSeries[i].0), y: .value(verifyVariable, measuredSeries[i].1),
                                      series: .value("Series", "Measured"))
                                 .foregroundStyle(.orange)
                                 .interpolationMethod(.catmullRom)
+                        }
+                    }
+                    .chartYScale(domain: domain)
+                    .chartYAxis {
+                        AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
+                            AxisGridLine().foregroundStyle(.white.opacity(0.15))
+                            AxisValueLabel {
+                                if let v = value.as(Double.self) {
+                                    Text(String(format: "%.\(decimals)f", v))
+                                }
+                            }
                         }
                     }
                     .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
@@ -334,11 +393,25 @@ struct ForecastView: View {
                     .font(.caption)
                     .foregroundStyle(.white.opacity(0.7))
                     if let average {
-                        let shown = units.temp == .fahrenheit ? average * 9 / 5 : average
-                        Text(String(format: "Over the last 24 hours the forecast was off by about %.1f%@ on average.", shown, units.temp.rawValue))
-                            .font(.footnote)
-                            .foregroundStyle(.white.opacity(0.8))
+                        switch verifyVariable {
+                        case "wind":
+                            Text(L10n.tr("Over the last 24 hours wind speed was off by about %.1f %@ on average.", average, unit))
+                                .font(.footnote)
+                                .foregroundStyle(.white.opacity(0.8))
+                        case "pressure":
+                            Text(L10n.tr("Over the last 24 hours pressure was off by about %@ on average.",
+                                         String(format: "%.\(decimals)f %@", average, unit)))
+                                .font(.footnote)
+                                .foregroundStyle(.white.opacity(0.8))
+                        default:
+                            Text(L10n.tr("Over the last 24 hours the forecast was off by about %.1f%@ on average.", average, unit))
+                                .font(.footnote)
+                                .foregroundStyle(.white.opacity(0.8))
+                        }
                     }
+                    Text(L10n.tr("The vertical axis zooms to fit the forecast and measured values, with room for spikes."))
+                        .font(.caption)
+                        .foregroundStyle(.white.opacity(0.7))
                 } else {
                     Text("This chart fills in as forecasts are checked against measurements over the day.")
                         .font(.subheadline)
@@ -347,6 +420,19 @@ struct ForecastView: View {
             }
             .foregroundStyle(.white)
         }
+    }
+
+    /// Auto-zoom the y-axis to the data, with padding so spikes never clip and flat lines still show shape.
+    private func chartDomain(_ values: [Double]) -> ClosedRange<Double> {
+        guard let lo = values.min(), let hi = values.max() else { return 0...1 }
+        let floorPad: Double
+        switch verifyVariable {
+        case "wind": floorPad = 0.2
+        case "pressure": floorPad = units.pressure == .inHg ? 0.02 : 0.5
+        default: floorPad = units.temp == .fahrenheit ? 0.5 : 0.3
+        }
+        let pad = max((hi - lo) * 0.15, floorPad)
+        return (lo - pad)...(hi + pad)
     }
 
     private var accuracyCard: some View {

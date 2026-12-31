@@ -237,6 +237,12 @@ struct VerifyPoint: Codable, Identifiable {
     let lead_hours: Int
     let forecast_c: Double?
     let measured_c: Double?
+    let wind_forecast_ms: Double?
+    let wind_measured_ms: Double?
+    let pressure_forecast_hpa: Double?
+    let pressure_measured_hpa: Double?
+    let humidity_forecast: Double?
+    let humidity_measured: Double?
 
     var id: Int { t }
 }

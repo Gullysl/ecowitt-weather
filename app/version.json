@@ -1,1 +1,1 @@
-{"version": "1.4.15", "build": 43, "notes": "Benchmark scoring, wider accuracy checks, rain calibration, backups, wind summary"}
+{"version": "1.4.16", "build": 44, "notes": "Forecast vs measured wind and station pressure, auto-zoomed charts"}

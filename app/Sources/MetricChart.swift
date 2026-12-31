@@ -80,6 +80,22 @@ struct MetricChart: View {
         }
     }
 
+    /// Zoom to the data range (including the min/max band) so flat-looking variables such as
+    /// station pressure still show their shape, while a wind spike automatically expands the axis.
+    private var yDomain: ClosedRange<Double> {
+        var values: [Double] = []
+        for p in points {
+            values.append(p.value)
+            if let low = p.low { values.append(low) }
+            if let high = p.high { values.append(high) }
+        }
+        guard let lo = values.min(), let hi = values.max() else { return 0...1 }
+        let span = hi - lo
+        let pad = span > 0 ? span * 0.12 : max(abs(lo) * 0.001, 0.05)
+        let lower = lo >= 0 ? max(0, lo - pad) : lo - pad
+        return lower...(hi + pad)
+    }
+
     private var chart: some View {
         Chart {
             ForEach(points.indices, id: \.self) { i in
@@ -106,6 +122,7 @@ struct MetricChart: View {
                     .symbolSize(60)
             }
         }
+        .chartYScale(domain: yDomain)
         .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) }
         .chartOverlay { _ in
             GeometryReader { geo in

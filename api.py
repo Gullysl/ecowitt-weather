@@ -538,23 +538,34 @@ def verify(conn, hours):
     vargs = () if version is None else (version,)
     rows = conn.execute(
         """
-        SELECT target_ts, MIN(hours_ahead), temp FROM forecast_hours
+        SELECT target_ts, MIN(hours_ahead), temp, wind, pressure, humidity FROM forecast_hours
         WHERE target_ts BETWEEN ? AND ? AND target_ts % 3600 = 0{vfilter}
         GROUP BY target_ts ORDER BY target_ts
         """.format(vfilter=vfilter),
         (start, now) + vargs,
     ).fetchall()
     points = []
-    for target, lead, forecast_t in rows:
+    for target, lead, forecast_t, forecast_wind, forecast_pressure, forecast_humidity in rows:
         row = conn.execute(
-            "SELECT AVG(temp_out_f) FROM readings WHERE ts BETWEEN ? AND ?", (target - 1800, target + 1800)
+            "SELECT AVG(temp_out_f), AVG(wind_mph), AVG(pressure_inhg), AVG(hum_out) "
+            "FROM readings WHERE ts BETWEEN ? AND ?",
+            (target - 1800, target + 1800),
         ).fetchone()
         measured_c = None if row[0] is None else round((row[0] - 32) * 5 / 9, 2)
+        measured_wind_ms = None if row[1] is None else round(row[1] * 0.44704, 2)
+        measured_pressure_hpa = None if row[2] is None else round(row[2] * 33.8639 * QNH_FACTOR, 1)
+        measured_humidity = None if row[3] is None else round(row[3], 1)
         points.append({
             "t": target,
             "lead_hours": lead,
             "forecast_c": None if forecast_t is None else round(forecast_t, 2),
             "measured_c": measured_c,
+            "wind_forecast_ms": None if forecast_wind is None else round(forecast_wind, 2),
+            "wind_measured_ms": measured_wind_ms,
+            "pressure_forecast_hpa": None if forecast_pressure is None else round(forecast_pressure, 1),
+            "pressure_measured_hpa": measured_pressure_hpa,
+            "humidity_forecast": None if forecast_humidity is None else round(forecast_humidity, 1),
+            "humidity_measured": measured_humidity,
         })
     return {"hours": hours, "points": points}
 
