@@ -29,6 +29,7 @@ struct MetricChart: View {
     let points: [ChartPoint]
     let decimals: Int
     var bars: Bool = false
+    var direction: Bool = false
 
     @State private var selectedDate: Date?
     @State private var expanded = false
@@ -61,7 +62,7 @@ struct MetricChart: View {
                     }
                     Spacer()
                     if let p = selected {
-                        Text(String(format: "%.\(decimals)f", p.value) + " " + unit)
+                        Text(direction ? Compass.label(p.value, words: false) : String(format: "%.\(decimals)f", p.value) + " " + unit)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(color)
                         Text(p.date, format: .dateTime.day().month(.abbreviated).hour().minute())
@@ -84,6 +85,7 @@ struct MetricChart: View {
                         minimumPad: minimumPad,
                         height: 180,
                         bars: bars,
+                        direction: direction,
                         selectedDate: $selectedDate
                     )
                     if hasBand && !bars {
@@ -112,7 +114,8 @@ struct MetricChart: View {
                 decimals: decimals,
                 hasBand: hasBand,
                 minimumPad: minimumPad,
-                bars: bars
+                bars: bars,
+                direction: direction
             )
         }
         .onChange(of: points.first?.date) { _ in selectedDate = nil }
@@ -128,6 +131,7 @@ private struct ExpandedChartSheet: View {
     let hasBand: Bool
     let minimumPad: Double
     let bars: Bool
+    let direction: Bool
 
     @Environment(\.dismiss) private var dismiss
     @State private var selectedDate: Date?
@@ -145,7 +149,7 @@ private struct ExpandedChartSheet: View {
                 VStack(alignment: .leading, spacing: 16) {
                     HStack(alignment: .firstTextBaseline) {
                         if let p = selected {
-                            Text(String(format: "%.\(decimals)f", p.value) + " " + unit)
+                            Text(direction ? Compass.label(p.value, words: false) : String(format: "%.\(decimals)f", p.value) + " " + unit)
                                 .font(.title3.weight(.semibold))
                                 .foregroundStyle(color)
                             Spacer()
@@ -165,6 +169,7 @@ private struct ExpandedChartSheet: View {
                             minimumPad: minimumPad,
                             height: 340,
                             bars: bars,
+                            direction: direction,
                             selectedDate: $selectedDate
                         )
                     }

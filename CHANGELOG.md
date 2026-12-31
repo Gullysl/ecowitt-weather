@@ -9,6 +9,10 @@ builds were not kept, so they cannot be rebuilt.
 - Added offline unit tests for daily learning, service restart mapping and Swift/Swift hygiene (double-escaped format strings, missing French L10n keys); CI now runs them.
 - `forecaster.py` no longer needs `keys.env` at import time, so tests can import it.
 
+## 1.4.29 (build 57)
+- Forecast wind direction is now shown as compass points instead of degrees: the chart Y-axis is N/E/S/W and the selected value shows the compass direction (e.g. SE). Compass labels now also follow the app language (SO/NO/O in French).
+- Localized "Forecast direction" in French.
+
 ## 1.4.28 (build 56)
 - Fixed missing x/y axes on iOS 16 introduced by chartPlotStyle clipping; zoomed charts now draw only points inside the visible time window instead, so content stays inside the plot while axes render normally on every iOS version.
 

@@ -255,8 +255,8 @@ struct MetricDetailView: View {
                         points: ChartPoint.from(h, "gust_mph", band: false) { units.wind.convert($0) }, decimals: 1)
             forecastChart("Forecast wind", unit: units.wind.rawValue, color: .blue, decimals: 1,
                           points: hours.compactMap { h in h.wind.map { (h.target_ts, units.wind.convert($0 * 2.23694)) } })
-            forecastChart("Forecast direction", unit: "°", color: .mint, decimals: 0,
-                          points: hours.compactMap { h in h.bearing.map { (h.target_ts, $0) } })
+            forecastChart("Forecast direction", unit: L10n.tr("Compass"), color: .mint, decimals: 0,
+                          points: hours.compactMap { h in h.bearing.map { (h.target_ts, $0) } }, direction: true)
 
         case .pressure:
             MetricChart(title: L10n.tr(units.pressureReference == .station ? "Station pressure" : "Sea-level pressure"),
@@ -299,14 +299,15 @@ struct MetricDetailView: View {
     }
 
     @ViewBuilder
-    private func forecastChart(_ title: String, unit: String, color: Color, decimals: Int, points: [(Int, Double)]) -> some View {
+    private func forecastChart(_ title: String, unit: String, color: Color, decimals: Int, points: [(Int, Double)], direction: Bool = false) -> some View {
         if !points.isEmpty {
             MetricChart(
                 title: title,
                 unit: unit,
                 color: color,
                 points: points.map { ChartPoint(date: Date(timeIntervalSince1970: TimeInterval($0.0)), value: $0.1, low: nil, high: nil) },
-                decimals: decimals
+                decimals: decimals,
+                direction: direction
             )
         }
     }

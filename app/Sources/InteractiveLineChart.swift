@@ -16,6 +16,7 @@ struct InteractiveLineChart: View {
     let minimumPad: Double
     let height: CGFloat
     var bars: Bool = false
+    var direction: Bool = false
     @Binding var selectedDate: Date?
 
     @State private var zoom: CGFloat = 1
@@ -49,6 +50,7 @@ struct InteractiveLineChart: View {
     private var zoomed: Bool { zoom > 1.02 }
 
     private var yDomain: ClosedRange<Double> {
+        if direction { return 0...360 }
         let visible = visibleDomain
         let margin = visible.upperBound.timeIntervalSince(visible.lowerBound) * 0.1
         let loDate = visible.lowerBound.addingTimeInterval(-margin)
@@ -147,11 +149,22 @@ struct InteractiveLineChart: View {
             .chartXScale(domain: visibleDomain)
             .chartYScale(domain: yDomain)
             .chartYAxis {
-                AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
-                    AxisGridLine().foregroundStyle(.white.opacity(0.15))
-                    AxisValueLabel {
-                        if let v = value.as(Double.self) {
-                            Text(String(format: "%.\(decimals)f", v))
+                if direction {
+                    AxisMarks(position: .leading, values: [0.0, 90.0, 180.0, 270.0, 360.0]) { value in
+                        AxisGridLine().foregroundStyle(.white.opacity(0.15))
+                        AxisValueLabel {
+                            if let v = value.as(Double.self) {
+                                Text(Compass.label(v, words: false))
+                            }
+                        }
+                    }
+                } else {
+                    AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
+                        AxisGridLine().foregroundStyle(.white.opacity(0.15))
+                        AxisValueLabel {
+                            if let v = value.as(Double.self) {
+                                Text(String(format: "%.\(decimals)f", v))
+                            }
                         }
                     }
                 }

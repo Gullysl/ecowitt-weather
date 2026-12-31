@@ -30,7 +30,11 @@ enum Compass {
 
     static func label(_ degrees: Double, words useWords: Bool) -> String {
         let index = Int(((degrees.truncatingRemainder(dividingBy: 360) + 360 + 22.5) / 45).rounded(.down)) % 8
-        return useWords ? words[index] : short[index]
+        if useWords { return L10n.tr(words[index]) }
+        switch short[index] {
+        case "SW", "W", "NW": return L10n.tr(short[index])
+        default: return short[index]
+        }
     }
 }
 
